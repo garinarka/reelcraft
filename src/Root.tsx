@@ -8,9 +8,36 @@ import {
 import { toStaticAssetPath } from './components/AudioMixer.js';
 import { buildEpisodeTimeline } from './motion/timeline.js';
 import { EpisodeSchema, type Episode } from './schema/episode.schema.js';
+import {
+  getSerialDurationInFrames,
+  SerialPartSchema,
+  type SerialPart,
+} from './schema/serial-chat.schema.js';
+import {
+  SerialChatComposition,
+  type SerialChatCompositionProps,
+} from './serial-chat/SerialChatComposition.js';
 import defaultSampleJson from '../content/samples/2026-12-dana-darurat-dasar/episode.json';
+import defaultSerialPart1Json from '../content/serials/notifikasi-nomor-sendiri/part-1.json';
 
 const DEFAULT_STUDIO_EPISODE: Episode = EpisodeSchema.parse(defaultSampleJson);
+const DEFAULT_SERIAL_PART: SerialPart = SerialPartSchema.parse(defaultSerialPart1Json);
+
+const calculateSerialMetadata: CalculateMetadataFunction<SerialChatCompositionProps> = async ({
+  props,
+}) => {
+  const parsed = SerialPartSchema.parse(props.part);
+  return {
+    durationInFrames: getSerialDurationInFrames(parsed),
+    fps: parsed.fps,
+    width: parsed.width,
+    height: parsed.height,
+    props: {
+      ...props,
+      part: parsed,
+    },
+  };
+};
 
 const calculateEpisodeMetadata: CalculateMetadataFunction<ReelcraftEpisodeProps> = async ({
   props,
@@ -48,20 +75,37 @@ const calculateEpisodeMetadata: CalculateMetadataFunction<ReelcraftEpisodeProps>
 
 export const RemotionRoot: React.FC = () => {
   const defaultTimeline = buildEpisodeTimeline(DEFAULT_STUDIO_EPISODE);
+  const defaultSerialFrames = getSerialDurationInFrames(DEFAULT_SERIAL_PART);
 
   return (
-    <Composition
-      id="ReelcraftEpisode"
-      component={ReelcraftEpisode}
-      durationInFrames={defaultTimeline.totalFrames}
-      fps={DEFAULT_STUDIO_EPISODE.canvas.fps}
-      width={DEFAULT_STUDIO_EPISODE.canvas.width}
-      height={DEFAULT_STUDIO_EPISODE.canvas.height}
-      defaultProps={{
-        episode: DEFAULT_STUDIO_EPISODE,
-        showSafeZone: true,
-      }}
-      calculateMetadata={calculateEpisodeMetadata}
-    />
+    <>
+      <Composition
+        id="ReelcraftEpisode"
+        component={ReelcraftEpisode}
+        durationInFrames={defaultTimeline.totalFrames}
+        fps={DEFAULT_STUDIO_EPISODE.canvas.fps}
+        width={DEFAULT_STUDIO_EPISODE.canvas.width}
+        height={DEFAULT_STUDIO_EPISODE.canvas.height}
+        defaultProps={{
+          episode: DEFAULT_STUDIO_EPISODE,
+          showSafeZone: true,
+        }}
+        calculateMetadata={calculateEpisodeMetadata}
+      />
+      <Composition
+        id="SerialChatPart"
+        component={SerialChatComposition}
+        durationInFrames={defaultSerialFrames}
+        fps={DEFAULT_SERIAL_PART.fps}
+        width={DEFAULT_SERIAL_PART.width}
+        height={DEFAULT_SERIAL_PART.height}
+        defaultProps={{
+          part: DEFAULT_SERIAL_PART,
+          showSafeZone: true,
+          includeAudio: true,
+        }}
+        calculateMetadata={calculateSerialMetadata}
+      />
+    </>
   );
 };

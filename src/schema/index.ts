@@ -5,4 +5,5 @@ export * from './brand.schema.js';
 export * from './caption.schema.js';
 export * from './subtitle-parser.js';
 export * from './episode.schema.js';
+export * from './serial-chat.schema.js';
 export * from './assets.js';
