@@ -37,6 +37,7 @@ This matrix maps every MVP requirement (`FR-*` and `NFR-*`) to governing domain 
 | `FR-020` | Safe-zone CTA end-beat & affiliate disclosure | `FUN-002`, `FUN-004` | `ADR-0002`, `ADR-0005` | `AFFILIATE_FUNNEL_RULES.md` | `MOTION-003`, `ARCH-001..003` |
 | `FR-021` | Episode scaffolding CLI (`new:episode`) | `DOM-Episode` | `ADR-0005`, `ADR-0006` | `LOCAL_PRODUCTION_WORKFLOW.md` | `CLI-001` |
 | `FR-022` | Episode validate, still, and render CLI | `COMP-003`, `COMP-005` | `ADR-0006` | `ENGINE_ARCHITECTURE.md`, `LOCAL_PRODUCTION_WORKFLOW.md` | `CLI-001`, `CLI-002` |
+| `FR-023` | First-party `CreatorWatermark` (`scene-shift` / `corner-safe`) | `COMP-005`, `COMP-006` | `ADR-0002`, `ADR-0003` | `DESIGN.md`, `BANGMOTION_REMOTION_SPEC.md` | `BRAND-001`, `MOTION-001` |
 | `NFR-001` | Zero fixed local render cost | - | `ADR-0006` | `ENGINE_ARCHITECTURE.md` | `FOUND-001`, `CLI-002` |
 | `NFR-002` | Free solo/small-team commercial license | - | `ADR-0001` | `PRODUCT_CONSTITUTION.md` | `FOUND-001` |
 | `NFR-003` | Deterministic frame rendering (seeded only) | - | `ADR-0001`, `ADR-0002` | `RENDER_AND_QA_BASELINE.md` | `MOTION-002`, `QA-001` |

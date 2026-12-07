@@ -37,6 +37,7 @@
 - Optional pluggable `TtsAdapter` CLI script (zero-cost baseline adapter + clean ElevenLabs extension point)
 - Three narrative archetypes (`explainer-hook`, `vs-comparison`, `spec-breakdown`) + Remotion `Root.tsx` with `calculateMetadata`
 - Local CLI commands (`new:episode`, `validate:episode`, `render`, `verify:stills`) emitting clean `.mp4` + `publish-manifest.json`
+- Creator Mode workflow (`.agents/workflows/create-episode.md`, `OPS-001`) enabling brain-dump-to-MP4 daily production by AI agent without engineering bundle overhead
 - Reference sample episodes (2+ Indonesian affiliate examples) + full MVP visual & render verification
 
 ---

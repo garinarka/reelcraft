@@ -34,9 +34,10 @@ Both TikTok Shop and Shopee prohibit exaggerating a product's size, color, bundl
 - **Engine Mandate:** `ProductFrame` and `HybridMediaLayer` components must preserve natural aspect ratios (`object-fit: contain` or honest crop without warping) and must never apply deceptive beauty/color-distortion filters to product photos or footage.
 - **Production Mandate:** `provenance.productClaimsVerified` must be explicitly set to `true` only after the creator confirms prices, specs, and claims match the official product detail page (PDP). Episode scripts must never invent fictional tragedies or medical miracles.
 
-### `COMP-005` Clean Cross-Platform Export (Zero Watermarks)
-Cross-posting a video carrying a TikTok, CapCut, Instagram, or Douyin watermark onto Shopee Video or rival platforms triggers immediate unoriginal-content suppression or penalty points.
-- **Engine Mandate:** All Reelcraft renders export directly from local Remotion to clean `.mp4` masters free of any platform or editor watermarks. Creators publish each platform directly from the clean master file.
+### `COMP-005` Clean Cross-Platform Export (Zero Third-Party Watermarks; First-Party Handle Allowed)
+Cross-posting a video carrying a TikTok, CapCut, Instagram, Shopee, or Douyin watermark onto rival platforms triggers immediate unoriginal-content suppression or penalty points.
+- **Engine Mandate:** All Reelcraft renders export directly from local Remotion to clean `.mp4` masters free of any rival platform or third-party editor watermarks.
+- **First-Party Ownership Mark (`FR-023`):** To deter unauthorized scraping and reposting, compositions may render a subtle, text-only **first-party creator handle** (e.g., `@catatanfinansial`, zero social platform logos) strictly inside the Universal Safe Zone using Brand Pack watermark settings (`scene-shift` default or `corner-safe`). Creators publish each platform directly from this single clean master.
 
 ### `COMP-006` Mobile Legibility & Safe-Zone Compliance
 Obscured captions, unreadable micro-text, or product callouts hidden behind TikTok's yellow basket or Like/Comment buttons destroy watch retention and viewer trust.

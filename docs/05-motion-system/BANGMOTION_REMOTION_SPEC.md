@@ -69,6 +69,15 @@ All components consume coordinates exclusively from `src/motion/safe-zone.ts`:
 - Available as a dev toggle inside Remotion Studio showing semi-transparent crimson masks over unsafe areas and labeled guides (`TikTok/Shopee Cart`, `Right Action Rail`, `Top Tabs`).
 - Strictly disabled (`false`) during CLI production renders.
 
+### `CreatorWatermark` Anti-Repost Placement Contract (`FR-023`)
+- `corner-safe`: Anchored cleanly at top-left Safe Zone edge (`x: 64`, `y: 248`) above primary scene headlines.
+- `scene-shift` (default): Rotates deterministically by `sceneIndex % 3` across three negative-space slots strictly inside the Safe Zone:
+  1. Slot 0: Top-left Safe Zone header band (`x: 64`, `y: 248`)
+  2. Slot 1: Top-right Safe Zone header band (`right edge x: 912`, `y: 248`)
+  3. Slot 2: Lower negative-space rail right above the Caption Band (`right edge x: 912`, `y: 1152`)
+- `off`: Renders nothing.
+- Never includes third-party platform logos (TikTok/IG/YouTube/Shopee/CapCut) so one master `.mp4` remains safe for cross-posting.
+
 ---
 
 ## 4. MVP Composition Archetypes

@@ -16,7 +16,8 @@ This document establishes the numbered, traceable functional (`FR-*`) and non-fu
 ### Engine & Canvas Foundation
 - **`FR-001` Vertical 9:16 Master Canvas:** The engine shall render short-form compositions at `1080x1920` resolution at `30fps` (with configurable `60fps` per episode) to H.264 `.mp4` with AAC stereo audio.
 - **`FR-002` Dynamic Duration Calculation:** Episode total duration in frames shall be calculated deterministically from audio track duration and scene timing cues (via Remotion `calculateMetadata`), eliminating hardcoded clip truncation or dead trailing silence.
-- **`FR-003` Clean Watermark-Free Output:** Rendered `.mp4` files shall contain zero third-party editor or rival social platform watermarks.
+- **`FR-003` Clean Third-Party Watermark-Free Output:** Rendered `.mp4` files shall contain zero third-party editor or rival social platform watermarks (e.g., CapCut, TikTok, Douyin, or Shopee logos).
+- **`FR-023` First-Party Creator Ownership Watermark:** Compositions shall support an optional, clean first-party creator handle mark (`CreatorWatermark`, zero rival platform icons) rendered strictly inside the Universal 9:16 Safe Zone with `scene-shift` (anti-repost default), `corner-safe`, and `off` modes configured per Brand Pack.
 
 ### Multi-Niche Brand Pack System
 - **`FR-004` Swappable Brand Packs:** Every composition shall consume all visual styling (colors, fonts, surface texture, motion personality, watermark/handle mark) exclusively from a typed `BrandPack` resolved by `brandId`.

@@ -90,6 +90,13 @@ Background visuals, atmospheric elements, and full-bleed B-roll extend across th
 
 A built-in `SafeZoneOverlay` toggle MUST be available in Remotion Studio preview mode and MUST automatically disable during production MP4 renders.
 
+### First-Party Creator Ownership Watermark (`CreatorWatermark`)
+
+To deter unauthorized reposting without violating cross-platform watermark rules (`COMP-005`) or obstructing primary visuals:
+- Renders text-only creator handle (e.g., `@catatanfinansial`) with zero social platform icons, calibrated opacity (`0.30` to `0.45` default), and crisp `22px` typography.
+- Placed strictly inside dedicated negative-space slots within the Active Safe Content Box (`x: 64..920`, `y: 240..1440`).
+- Supports three Brand Pack modes: `scene-shift` (default anti-repost mode rotating cleanly across safe negative-space anchors per scene), `corner-safe` (fixed top-left Safe Zone edge), and `off`.
+
 ---
 
 ## 5. Copywriting & Indonesian Language Discipline
