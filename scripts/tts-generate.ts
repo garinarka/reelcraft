@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import path from 'node:path';
 import { loadAndValidateEpisode } from './lib/episode-loader.js';
 import { EdgeTtsAdapter } from './tts/edge-tts.adapter.js';
@@ -45,6 +46,16 @@ async function main(): Promise<void> {
   });
 
   console.log(`TTS generated via ${result.provider}: ${result.audioPath}`);
+
+  if (result.cues && result.cues.length > 0) {
+    const captionsPath = path.join(loaded.episodeDir, 'captions.json');
+    fs.writeFileSync(captionsPath, `${JSON.stringify(result.cues, null, 2)}\n`, 'utf8');
+    console.log(`Synced captions written (${result.cues.length} cues): ${captionsPath}`);
+    console.log(
+      'Caption tip: set "captions": { "source": "file", "file": "captions.json" } in episode.json to use synced TTS word timing.',
+    );
+  }
+
   console.log(
     `Compliance reminder: ensure episode.json has provenance.voiceoverSource="tts" and provenance.ttsProvider="${result.provider}".`,
   );

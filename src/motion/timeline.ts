@@ -25,7 +25,12 @@ export function secToFrames(seconds: number, fps: number): number {
   return Math.max(1, Math.round(seconds * fps));
 }
 
-export function buildEpisodeTimeline(episode: Episode): EpisodeTimeline {
+const AUDIO_BREATHING_ROOM_SEC = 0.3;
+
+export function buildEpisodeTimeline(
+  episode: Episode,
+  audioDurationSec?: number,
+): EpisodeTimeline {
   const fps = episode.canvas.fps;
   const sfxTriggers: SfxTrigger[] = [];
 
@@ -41,11 +46,30 @@ export function buildEpisodeTimeline(episode: Episode): EpisodeTimeline {
     sfxTriggers.push({ sfx: episode.hook.sfxOnEnter, fromFrame: 0 });
   }
 
+  const baseSceneDurations = episode.scenes.map((scene) => secToFrames(scene.durationSec, fps));
+  const ctaDuration = secToFrames(episode.affiliateOffer.ctaDurationSec, fps);
+  const plannedTotalFrames =
+    hookDuration + baseSceneDurations.reduce((sum, frames) => sum + frames, 0) + ctaDuration;
+
+  let extraFrames = 0;
+  if (
+    typeof audioDurationSec === 'number' &&
+    Number.isFinite(audioDurationSec) &&
+    audioDurationSec > 0
+  ) {
+    const minFramesForAudio = secToFrames(audioDurationSec + AUDIO_BREATHING_ROOM_SEC, fps);
+    if (minFramesForAudio > plannedTotalFrames) {
+      extraFrames = minFramesForAudio - plannedTotalFrames;
+    }
+  }
+
   let cursor = hookWindow.endFrame;
   const sceneWindows: Array<FrameWindow & { scene: SceneBeat; index: number }> = [];
 
   episode.scenes.forEach((scene, index) => {
-    const durationInFrames = secToFrames(scene.durationSec, fps);
+    const isFinalScene = index === episode.scenes.length - 1;
+    // Absorb extra VO duration on the final content beat so speech is never clipped before CTA.
+    const durationInFrames = (baseSceneDurations[index] ?? 1) + (isFinalScene ? extraFrames : 0);
     const startFrame = cursor;
     const endFrame = startFrame + durationInFrames;
     sceneWindows.push({
@@ -62,7 +86,6 @@ export function buildEpisodeTimeline(episode: Episode): EpisodeTimeline {
     cursor = endFrame;
   });
 
-  const ctaDuration = secToFrames(episode.affiliateOffer.ctaDurationSec, fps);
   const ctaWindow: FrameWindow = {
     id: 'cta',
     startFrame: cursor,

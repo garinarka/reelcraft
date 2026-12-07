@@ -19,16 +19,21 @@ import { VsComparison } from './VsComparison.js';
 export type ReelcraftEpisodeProps = {
   episode: Episode;
   resolvedCaptions?: CaptionCue[];
+  audioDurationSec?: number;
   showSafeZone?: boolean;
 };
 
 export const ReelcraftEpisode: React.FC<ReelcraftEpisodeProps> = ({
   episode,
   resolvedCaptions,
+  audioDurationSec,
   showSafeZone = false,
 }) => {
   const brand = useMemo(() => getBrandPack(episode.brandId), [episode.brandId]);
-  const timeline = useMemo(() => buildEpisodeTimeline(episode), [episode]);
+  const timeline = useMemo(
+    () => buildEpisodeTimeline(episode, audioDurationSec),
+    [episode, audioDurationSec],
+  );
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
 

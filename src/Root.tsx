@@ -1,20 +1,37 @@
 import React from 'react';
-import { Composition, type CalculateMetadataFunction } from 'remotion';
+import { getAudioDurationInSeconds } from '@remotion/media-utils';
+import { Composition, staticFile, type CalculateMetadataFunction } from 'remotion';
 import {
   ReelcraftEpisode,
   type ReelcraftEpisodeProps,
 } from './archetypes/ReelcraftEpisode.js';
+import { toStaticAssetPath } from './components/AudioMixer.js';
 import { buildEpisodeTimeline } from './motion/timeline.js';
 import { EpisodeSchema, type Episode } from './schema/episode.schema.js';
 import defaultSampleJson from '../content/samples/2026-12-dana-darurat-dasar/episode.json';
 
 const DEFAULT_STUDIO_EPISODE: Episode = EpisodeSchema.parse(defaultSampleJson);
 
-const calculateEpisodeMetadata: CalculateMetadataFunction<ReelcraftEpisodeProps> = ({
+const calculateEpisodeMetadata: CalculateMetadataFunction<ReelcraftEpisodeProps> = async ({
   props,
 }) => {
   const parsed = EpisodeSchema.parse(props.episode);
-  const timeline = buildEpisodeTimeline(parsed);
+  let audioDurationSec = props.audioDurationSec;
+
+  if (audioDurationSec === undefined && parsed.audio.voiceoverFile) {
+    try {
+      const voiceoverUrl = staticFile(toStaticAssetPath(parsed.audio.voiceoverFile));
+      const measured = await getAudioDurationInSeconds(voiceoverUrl);
+      if (Number.isFinite(measured) && measured > 0) {
+        audioDurationSec = measured;
+      }
+    } catch {
+      // Fall back to planned scene duration when voiceover media is not yet recorded or unreachable.
+      audioDurationSec = undefined;
+    }
+  }
+
+  const timeline = buildEpisodeTimeline(parsed, audioDurationSec);
 
   return {
     durationInFrames: timeline.totalFrames,
@@ -24,6 +41,7 @@ const calculateEpisodeMetadata: CalculateMetadataFunction<ReelcraftEpisodeProps>
     props: {
       ...props,
       episode: parsed,
+      audioDurationSec,
     },
   };
 };

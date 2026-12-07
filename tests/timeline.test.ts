@@ -46,4 +46,42 @@ describe('Episode Timeline & Scene Index Progression', () => {
     );
     expect(getActiveCameraMove(timeline.ctaWindow.startFrame, timeline)).toBe('steady-drift');
   });
+
+  it('extends only the final content scene (+0.3s breathing room) when audioDurationSec exceeds planned duration', () => {
+    const episode = loadSample('2026-12-dana-darurat-dasar');
+    const baseTimeline = buildEpisodeTimeline(episode);
+    const fps = episode.canvas.fps;
+    const baseSec = baseTimeline.totalFrames / fps;
+
+    // Shorter VO stays identical to planned scene timeline.
+    const shortVoTimeline = buildEpisodeTimeline(episode, baseSec - 2.0);
+    expect(shortVoTimeline.totalFrames).toBe(baseTimeline.totalFrames);
+
+    // Longer VO extends only the last content scene and shifts CTA smoothly.
+    const longAudioSec = baseSec + 4.0;
+    const extended = buildEpisodeTimeline(episode, longAudioSec);
+    const expectedMinFrames = Math.round((longAudioSec + 0.3) * fps);
+
+    expect(extended.totalFrames).toBe(expectedMinFrames);
+    expect(extended.hookWindow).toEqual(baseTimeline.hookWindow);
+    expect(extended.sceneWindows[0]).toEqual(baseTimeline.sceneWindows[0]);
+
+    const baseLast = baseTimeline.sceneWindows[baseTimeline.sceneWindows.length - 1]!;
+    const extLast = extended.sceneWindows[extended.sceneWindows.length - 1]!;
+    expect(extLast.startFrame).toBe(baseLast.startFrame);
+    expect(extLast.durationInFrames).toBeGreaterThan(baseLast.durationInFrames);
+    expect(extended.ctaWindow.startFrame).toBe(extLast.endFrame);
+    expect(extended.ctaWindow.durationInFrames).toBe(baseTimeline.ctaWindow.durationInFrames);
+    expect(extended.totalFrames).toBe(extended.ctaWindow.endFrame);
+  });
+
+  it('ignores non-positive or non-finite audioDurationSec safely', () => {
+    const episode = loadSample('2026-12-dana-darurat-dasar');
+    const base = buildEpisodeTimeline(episode);
+
+    expect(buildEpisodeTimeline(episode, undefined).totalFrames).toBe(base.totalFrames);
+    expect(buildEpisodeTimeline(episode, 0).totalFrames).toBe(base.totalFrames);
+    expect(buildEpisodeTimeline(episode, -5).totalFrames).toBe(base.totalFrames);
+    expect(buildEpisodeTimeline(episode, Number.NaN).totalFrames).toBe(base.totalFrames);
+  });
 });
