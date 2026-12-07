@@ -60,6 +60,14 @@ To prove multi-niche separation in MVP without bloating scope, Phase 2 ships wit
 
 Additional Brand Packs (such as Skincare/Health or Lifestyle) are added purely as new data/token modules without changing engine code.
 
+### Orthogonal Visual Style Presets (`ADR-0007`)
+
+Independent of `BrandPack` colors and typography, each episode chooses a `visualStyle` preset so one channel can vary its visual rhythm across daily uploads:
+
+1. **`neo-window` (Neo-Editorial Motion UI):** Persistent top window bar (`● ● ● | Topik | @handle`), tactile bordered cards with crisp hard offset shadow, numbered steppers (`1 -> 2 -> 3`), 2-tone diagonal slash wipe transitions, crisp bordered caption pill, and interactive 3-step checklist CTA.
+2. **`clean-showcase` (Centered Editorial Showcase):** Symmetric centered composition, refined soft-elevation showcase cards, compact progress dots (`1/3`), floating pill captions (2 to 4 words with accent active word), and comment-reply mockup CTA.
+3. **`punchy-kinetic` (Fast Kinetic & Pop-Out):** High-energy accent-striped framing, bouncing numbered step badges, tilted pop-out verdict stamps, bold compact 1 to 3 word captions, and snappy beat cuts.
+
 ---
 
 ## 3. Typography & Mobile Legibility Rules

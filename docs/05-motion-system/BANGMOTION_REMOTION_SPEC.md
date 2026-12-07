@@ -69,6 +69,11 @@ All components consume coordinates exclusively from `src/motion/safe-zone.ts`:
 - Available as a dev toggle inside Remotion Studio showing semi-transparent crimson masks over unsafe areas and labeled guides (`TikTok/Shopee Cart`, `Right Action Rail`, `Top Tabs`).
 - Strictly disabled (`false`) during CLI production renders.
 
+### Zero-Overflow Camera & HUD Layer Separation (`BUNDLE-004`)
+- `CameraStage` splits rendering into two strictly isolated layers:
+  1. **Camera Layer (Clipped `SAFE_ZONE` viewport):** Contains scene visuals inside `STAGE_INNER` (`24px` inner bleed margin on left/right -> `x: 88..896`, `width: 808px`) with restrained camera scale (`1.00..1.02`) and pan (`±8px`) so zero pixels ever cross `SAFE_ZONE` boundaries.
+  2. **Static HUD Layer (`hudOverlay`):** Contains `TopWindowBar`, `DynamicCaptions`, episode progress bar, `CreatorWatermark`, and `SafeZoneOverlay`. HUD elements never zoom or pan with the camera and always enforce `boxSizing: 'border-box'`.
+
 ### `CreatorWatermark` Anti-Repost Placement Contract (`FR-023`)
 - `corner-safe`: Anchored cleanly at top-left Safe Zone edge (`x: 64`, `y: 248`) above primary scene headlines.
 - `scene-shift` (default): Rotates deterministically by `sceneIndex % 3` across three negative-space slots strictly inside the Safe Zone:

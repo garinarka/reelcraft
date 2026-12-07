@@ -38,6 +38,7 @@ Naming convention for `<episode-id>`: lowercase kebab-case `YYYY-MM-<short-topic
   "id": "2026-12-tws-200k-compare",
   "brandId": "studio-slate",
   "archetype": "vs-comparison",
+  "visualStyle": "clean-showcase",
   "canvas": {
     "width": 1080,
     "height": 1920,

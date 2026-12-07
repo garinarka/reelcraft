@@ -10,12 +10,19 @@ Do NOT create a `BUNDLE-NNN.md` engineering task spec or modify `src/` engine fi
 
 ---
 
-## Step 1: Parse Brain-Dump & Lock Editorial Plan
-From the user's raw idea ("unek-unek"), determine:
-1. **Target Brand Pack (`brandId`):** Choose the matching registered pack from `src/brands/` (`editorial-paper`, `studio-slate`, etc.).
-2. **Narrative Archetype:** Pick the best fit (`explainer-hook`, `vs-comparison`, or `spec-breakdown`) to prevent channel monotony.
-3. **Funnel Stage & CTA:** Assign `tofu-education`, `mofu-comparison`, or `bofu-recommendation` plus a single clear CTA (`link-bio`, `keranjang-kuning`, `comment-keyword`, or `showcase`).
-4. **Fact Check & Honesty:** If product specs, prices, or claims are mentioned, verify them against official sources or explicitly mark `productClaimsVerified: false` until the user confirms against the live PDP. Never invent prices, ratings, or exaggerated outcomes (`COMP-004`).
+## Step 1: Parse Brain-Dump & Interactive Style Recommendation
+From the user's raw idea ("unek-unek"), analyze the best creative fit and **present an interactive choice** (using multiple-choice options when available, always marking one `(Recommended)` option with a 1-sentence reason tailored to the user's topic):
+
+1. **Visual Style (`visualStyle`):**
+   - `neo-window`: Tactile Neo-Editorial Motion UI (top window bar with `@handle`, crisp bordered cards, steppers, diagonal slash wipe, interactive checklist CTA). Best for tutorials, step-by-step explainers, financial/AI concepts, and SaaS workflows.
+   - `clean-showcase`: Centered Editorial Showcase (symmetric clean layout, progress dots, compact floating pill captions, comment-reply CTA). Best for product comparisons, curated gadget/skincare recommendations, and Link Bio showcases.
+   - `punchy-kinetic`: High-Energy Kinetic & Pop-Out (accent-striped cards, bouncing step badges, bold 1 to 3 word captions, snappy cuts). Best for fast 15 to 25 second hooks, myth-busting, and ToFu reach growth.
+2. **Brand Pack (`brandId`):** Recommend matching registered pack from `src/brands/` (`editorial-paper`, `studio-slate`, etc.).
+3. **Narrative Archetype (`archetype`):** Recommend `explainer-hook`, `vs-comparison`, or `spec-breakdown`.
+4. **Audio Mode:** Human VO (recommended for Shopee/TikTok AI compliance safety) vs TTS (`edge-tts` / `elevenlabs`).
+5. **Fact Check & Honesty:** Verify product specs/prices against official sources or explicitly mark `productClaimsVerified: false` until the user confirms against the live PDP (`COMP-004`).
+
+Wait for the user's quick pick (unless they explicitly specified style, brand, and audio mode upfront in their prompt).
 
 ## Step 2: Draft Indonesian Hook, Script & Scene Plan
 Write a crisp 25 to 45 second Indonesian script following `DESIGN.md` and `antislop-copywriting`:
@@ -23,14 +30,13 @@ Write a crisp 25 to 45 second Indonesian script following `DESIGN.md` and `antis
 - Zero banned AI-slop hooks ("Di era digital saat ini...", "Tahukah kamu...", "Game changer!").
 - Sharp 3-second opening friction/comparison hook (`<= 65` chars).
 - Balanced pros/cons or honest caveat (`FUN-005`) on product episodes.
-- Confirm the script and factual details briefly with the user (or proceed directly if the user asked for full autopilot draft).
 
 ## Step 3: Scaffold & Populate `episode.json`
 1. Run:
    ```bash
-   npm run new:episode -- <YYYY-MM-topic-slug> --brand=<brand-id> --archetype=<archetype>
+   npm run new:episode -- <YYYY-MM-topic-slug> --brand=<brand-id> --archetype=<archetype> --style=<visual-style>
    ```
-2. Fill `content/episodes/<episode-id>/episode.json` with tight scene timing, varied `cameraMove` directions, beat-aligned `sfxOnEnter`, short mobile-friendly caption cues (`<= 42` chars per cue), and accurate `provenance`.
+2. Fill `content/episodes/<episode-id>/episode.json` with tight scene timing, varied `cameraMove` directions, beat-aligned `sfxOnEnter`, short mobile-friendly caption cues (`<= 42` chars per cue, targeting 2 to 4 words for compact pills), and accurate `provenance`.
 
 ## Step 4: Audio & Visual Assets (Hybrid Support)
 - **Human Voiceover (Recommended Default):** Share the clean narration script for the user to record (25 to 45 sec) into `content/episodes/<episode-id>/assets/vo.mp3` and set `provenance.voiceoverSource = "human"`.
