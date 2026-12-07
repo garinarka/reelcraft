@@ -6,3 +6,5 @@ export * from './VerdictBadge.js';
 export * from './CtaEndCard.js';
 export * from './ProductFrame.js';
 export * from './HybridMediaLayer.js';
+export * from './AudioMixer.js';
+export * from './DynamicCaptions.js';
