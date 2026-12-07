@@ -47,6 +47,14 @@ export const BrandAtmosphereSchema = z.enum([
   'editorial-gradient',
 ]);
 
+export const WatermarkModeSchema = z.enum(['scene-shift', 'corner-safe', 'off']);
+
+export const BrandWatermarkSchema = z.object({
+  mode: WatermarkModeSchema.default('scene-shift'),
+  opacity: z.number().min(0.15).max(0.65).default(0.38),
+  label: z.string().min(1).max(32).optional(),
+});
+
 export const BrandPackSchema = z
   .object({
     id: BrandIdSchema,
@@ -64,6 +72,10 @@ export const BrandPackSchema = z
       defaultTransition: BrandTransitionStyleSchema,
     }),
     atmosphere: BrandAtmosphereSchema,
+    watermark: BrandWatermarkSchema.default({
+      mode: 'scene-shift',
+      opacity: 0.38,
+    }),
     defaultDisclosureLabel: z.string().min(1).max(40),
   })
   .superRefine((brand, ctx) => {
@@ -88,3 +100,5 @@ export const BrandPackSchema = z
 export type BrandPack = z.infer<typeof BrandPackSchema>;
 export type BrandMotionProfile = z.infer<typeof BrandMotionProfileSchema>;
 export type BrandAtmosphere = z.infer<typeof BrandAtmosphereSchema>;
+export type WatermarkMode = z.infer<typeof WatermarkModeSchema>;
+export type BrandWatermark = z.infer<typeof BrandWatermarkSchema>;

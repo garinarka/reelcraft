@@ -12,8 +12,9 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest",
+    "validate:brands": "tsx scripts/validate-brands.ts",
     "verify:hygiene": "tsx scripts/verify-hygiene.ts",
-    "verify": "npm run typecheck && npm run lint && npm run test && npm run verify:hygiene"
+    "verify": "npm run typecheck && npm run lint && npm run validate:brands && npm run test && npm run verify:hygiene"
   },
   "dependencies": {
     "@remotion/bundler": "4.0.548",
