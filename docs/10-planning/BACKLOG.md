@@ -50,13 +50,13 @@
 | `SCHEMA-001` | Phase 1 | P0 | `COMPLETE` | Canonical Zod schemas (`brand.schema.ts`, `episode.schema.ts`, `caption.schema.ts`) | `FR-002`, `FR-007`, `FR-018`, `ADR-0005` |
 | `SCHEMA-002` | Phase 1 | P0 | `COMPLETE` | Asset existence check, path-traversal guard, em-dash guard, and WCAG contrast checker | `FR-006`, `FR-008`, `FR-009`, `COMP-006`, `COMP-007` |
 | `SCHEMA-003` | Phase 1 | P0 | `COMPLETE` | Pure `PublishManifest` compliance generator (`shopeeAiToggleRequired`, disclosure flags) + unit tests | `FR-018`, `FR-019`, `COMP-003`, `ADR-0004` |
-| `BRAND-001` | Phase 2 | P0 | `PLANNED` | `BrandPack` registry, `BrandContext`, and contrast test suite | `FR-004`, `FR-006`, `NFR-006`, `ADR-0003` |
-| `BRAND-002` | Phase 2 | P1 | `PLANNED` | Reference Brand Pack 1: `editorial-paper` (Edukasi, Keuangan, Buku) | `FR-005`, `DESIGN.md` |
-| `BRAND-003` | Phase 2 | P1 | `PLANNED` | Reference Brand Pack 2: `studio-slate` (Tech, Gadget, SaaS) | `FR-005`, `DESIGN.md` |
-| `MOTION-001` | Phase 2 | P0 | `PLANNED` | Universal 9:16 Safe Zone constants (`safe-zone.ts`) and preview-only `SafeZoneOverlay` | `FR-010`, `FR-011`, `COMP-006` |
-| `MOTION-002` | Phase 2 | P0 | `PLANNED` | BangMotion core: `CameraStage`, spring presets, seeded PRNG, and staggered beat helpers | `FR-012`, `NFR-003`, `ADR-0002` |
-| `MOTION-003` | Phase 2 | P1 | `PLANNED` | Kinetic & data primitives (`KineticHeadline`, `AnimatedBarCompare`, `VerdictBadge`, `CtaEndCard`) | `FR-012`, `FR-020`, `FUN-002`, `FUN-004` |
-| `MOTION-004` | Phase 2 | P1 | `PLANNED` | `HybridMediaLayer` and `ProductFrame` (aspect-safe real B-roll & product framing) | `FR-014`, `COMP-001`, `COMP-004`, `FUN-003` |
+| `BRAND-001` | Phase 2 | P0 | `COMPLETE` | `BrandPack` registry, `BrandContext`, and contrast test suite | `FR-004`, `FR-006`, `NFR-006`, `ADR-0003` |
+| `BRAND-002` | Phase 2 | P1 | `COMPLETE` | Reference Brand Pack 1: `editorial-paper` (Edukasi, Keuangan, Buku) | `FR-005`, `DESIGN.md` |
+| `BRAND-003` | Phase 2 | P1 | `COMPLETE` | Reference Brand Pack 2: `studio-slate` (Tech, Gadget, SaaS) | `FR-005`, `DESIGN.md` |
+| `MOTION-001` | Phase 2 | P0 | `COMPLETE` | Universal 9:16 Safe Zone constants (`safe-zone.ts`) and preview-only `SafeZoneOverlay` | `FR-010`, `FR-011`, `COMP-006` |
+| `MOTION-002` | Phase 2 | P0 | `COMPLETE` | BangMotion core: `CameraStage`, spring presets, seeded PRNG, and staggered beat helpers | `FR-012`, `NFR-003`, `ADR-0002` |
+| `MOTION-003` | Phase 2 | P1 | `COMPLETE` | Kinetic & data primitives (`KineticHeadline`, `AnimatedBarCompare`, `VerdictBadge`, `CtaEndCard`) | `FR-012`, `FR-020`, `FUN-002`, `FUN-004` |
+| `MOTION-004` | Phase 2 | P1 | `COMPLETE` | `HybridMediaLayer` and `ProductFrame` (aspect-safe real B-roll & product framing) | `FR-014`, `COMP-001`, `COMP-004`, `FUN-003` |
 | `AUDIO-001` | Phase 3 | P0 | `PLANNED` | Multi-track `AudioMixer` (Human VO priority, BGM speech ducking, beat-synced SFX) + base SFX pack | `FR-002`, `FR-015`, `FR-016`, `ADR-0004` |
 | `AUDIO-002` | Phase 3 | P0 | `PLANNED` | Synchronized word-highlighted `DynamicCaptions` inside Safe Zone | `FR-017`, `COMP-006` |
 | `AUDIO-003` | Phase 3 | P1 | `PLANNED` | Pluggable `TtsAdapter` interface + zero-cost CLI adapter hook and `.env` ElevenLabs extension | `FR-015`, `NFR-005`, `ADR-0004` |
@@ -67,6 +67,7 @@
 | `CLI-002` | Phase 3 | P0 | `PLANNED` | Local `render` CLI (forces `showSafeZone: false`, outputs clean `.mp4` + `publish-manifest.json`) | `FR-001`, `FR-003`, `FR-019`, `FR-022`, `ADR-0006` |
 | `QA-001` | Phase 3 | P0 | `PLANNED` | Hygiene verification script (`verify:hygiene`) and full `npm run verify` integration | `FR-009`, `NFR-003`, `NFR-004` |
 | `QA-002` | Phase 3 | P0 | `PLANNED` | 2 Indonesian reference sample episodes (`editorial-paper` + `studio-slate`) and `verify:stills` visual smoke test | `FR-003`, `FR-005`, `FR-011`, `NFR-007` |
+| `OPS-001` | Phase 3 | P1 | `PLANNED` | Creator Mode workflow (`.agents/workflows/create-episode.md`) for daily brain-dump-to-MP4 production | `LOCAL_PRODUCTION_WORKFLOW.md` |
 | `V1-001` | Phase 4 | P2 | `DEFERRED` | Local Whisper / forced-alignment CLI for automatic Human VO word timestamps | `ADR-0004`, `SCOPE.md` |
 | `V1-002` | Phase 4 | P2 | `DEFERRED` | Additional Brand Packs (`clean-botanical` skincare/wellness) & archetypes (`myth-vs-fact`, `top-3-curated`) | `ADR-0003`, `SCOPE.md` |
 | `V1-003` | Phase 4 | P2 | `DEFERRED` | Sequential local batch render queue (`render:batch`) | `ADR-0006`, `SCOPE.md` |

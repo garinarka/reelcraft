@@ -2,7 +2,7 @@
 
 **Document Type:** AI Session Recovery Guide
 **Authority:** Non-authoritative
-**Current Phase:** Phase 1 - Foundation & Canonical Contracts: BUNDLE-001 VERIFIED DONE (Next: BUNDLE-002 Phase 2 Brand Packs & Motion Primitives)
+**Current Phase:** Phase 2 - Brand Packs, Creator Watermark & BangMotion Core Primitives: BUNDLE-002 VERIFIED DONE (Next: BUNDLE-003 Phase 3 MVP Release)
 
 > This file exists so any new human or AI session can recover exact project state
 > from the repository instead of relying on chat history.
@@ -29,16 +29,16 @@ Do not reconstruct requirements from memory or chat transcripts when repository 
 
 ## Current Project Position
 
-- Phase 0 specification and governance baseline (`DOC-001`..`DOC-006`) is complete and pushed on `origin/main`.
-- Phase 1 (`BUNDLE-001`: `FOUND-001`, `FOUND-002`, `SCHEMA-001`..`SCHEMA-003`) is VERIFIED DONE on `main`.
-- Architecture decisions `ADR-0001` through `ADR-0006` are accepted and enforced by Zod schemas, unit tests, and `npm run verify`.
+- Phase 0 specification and governance baseline (`DOC-001`..`DOC-006`) and Phase 1 (`BUNDLE-001`) are pushed on `origin/main`.
+- Phase 2 (`BUNDLE-002`: `BRAND-001`..`BRAND-003`, `MOTION-001`..`MOTION-004`) is VERIFIED DONE on `main`.
+- Architecture decisions `ADR-0001` through `ADR-0006` and spec amendment `FR-023` (`CreatorWatermark`) are implemented and enforced by the 5-stage `npm run verify` pipeline.
 - No task specification in `docs/10-planning/tasks/` is currently `READY`.
 
 ## Immediate Next Steps (Upon Human Approval)
 
-1. User pushes `BUNDLE-001` signed commits to `origin/main`.
-2. Draft master task specification `docs/10-planning/tasks/BUNDLE-002.md` covering Phase 2 (`BRAND-001`..`BRAND-003` and `MOTION-001`..`MOTION-004`): Brand Pack registry & `BrandContext`, reference packs (`editorial-paper`, `studio-slate`), Universal 9:16 Safe Zones + `SafeZoneOverlay`, `CameraStage`, spring presets, kinetic typography, data primitives, and `HybridMediaLayer`.
-3. Present `BUNDLE-002` for explicit human approval before implementing Phase 2 code.
+1. User pushes `BUNDLE-002` signed commits to `origin/main`.
+2. Draft master task specification `docs/10-planning/tasks/BUNDLE-003.md` covering Phase 3 MVP (`AUDIO-001`..`AUDIO-003`, `ARCH-001`..`ARCH-003`, `CLI-001`, `CLI-002`, `QA-001`, `QA-002`, `OPS-001`): `AudioMixer`, `DynamicCaptions`, `TtsAdapter` hook, `ExplainerHook`, `VsComparison`, `SpecBreakdown`, Remotion `Root.tsx`, `new:episode` / `validate:episode` / `render` / `verify:stills` CLIs, 2 reference Indonesian sample episodes, and Creator Mode `.agents/workflows/create-episode.md`.
+3. Present `BUNDLE-003` for explicit human approval before implementing Phase 3 MVP code.
 
 ## Recent Lifecycle Checkpoints
 
@@ -49,3 +49,7 @@ Do not reconstruct requirements from memory or chat transcripts when repository 
 ### Checkpoint 001 - BUNDLE-001 Verified Done (2026-12-07)
 - **Outcome:** Phase 1 Foundation & Canonical Contracts (`FOUND-001`, `FOUND-002`, `SCHEMA-001`..`SCHEMA-003`) implemented and verified with `npm run verify` (20/20 tests passing, zero lint/type/hygiene errors).
 - **Blocked / Waiting On:** Human push to `origin/main` and authorization to draft `BUNDLE-002` (Phase 2: Brand Packs & BangMotion Core Primitives).
+
+### Checkpoint 002 - BUNDLE-002 Verified Done (2026-12-07)
+- **Outcome:** Phase 2 Brand Packs, Creator Watermark (`scene-shift` anti-repost default), and BangMotion x Remotion core primitives (`BRAND-001`..`BRAND-003`, `MOTION-001`..`MOTION-004`) implemented and verified with 5-stage `npm run verify` (2/2 Brand Packs WCAG AA verified, 29/29 tests passing, zero lint/type/hygiene errors).
+- **Blocked / Waiting On:** Human push to `origin/main` and authorization to draft `BUNDLE-003` (Phase 3 MVP Release + Creator Mode `/create-episode`).
