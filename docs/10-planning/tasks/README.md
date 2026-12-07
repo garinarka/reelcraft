@@ -9,7 +9,8 @@ This directory holds master bundle specifications (`BUNDLE-NNN.md`) governed by 
   - [BUNDLE-002.md](BUNDLE-002.md): `DONE` - Phase 2 Brand Packs, Creator Watermark & BangMotion Core Primitives (`BRAND-001`..`BRAND-003`, `MOTION-001`..`MOTION-004`).
   - [BUNDLE-003.md](BUNDLE-003.md): `DONE` - Phase 3 MVP Release: Archetypes, Audio/Captions, CLI, Samples, Visual QA & Creator Mode (`AUDIO-001`..`AUDIO-003`, `ARCH-001`..`ARCH-003`, `CLI-001`, `CLI-002`, `QA-001`, `QA-002`, `OPS-001`).
   - [BUNDLE-004.md](BUNDLE-004.md): `DONE` - Phase 3.5 Visual Engine Overhaul, Multi-Style Presets (`neo-window`, `clean-showcase`, `punchy-kinetic`), Zero-Overflow Containment & Interactive Creator Mode (`STYLE-001`..`STYLE-004`, `ADR-0007`).
-- **Active `READY` Tasks:** None. Reelcraft MVP (`v0.1.0`) is ready for daily Creator Mode (`/create-episode`) production.
+  - [BUNDLE-005.md](BUNDLE-005.md): `DONE` - Phase 3.6 Production Readiness Polish (`v0.3.0`): Real Google Fonts (`@remotion/google-fonts@4.0.548`), Auto-Audio Duration & SRT/VTT Caption Sync (`captions:sync`, `edge-tts`), and Zod `4.6.7` Zero-Warning CLI (`POLISH-001`..`POLISH-003`).
+- **Active `READY` Tasks:** None. Reelcraft `v0.3.0` is production-ready for daily multi-style Creator Mode (`/create-episode`) publishing.
 - **Deferred V1 Workstreams (Evidence-Driven Post-MVP):** `V1-001` (Whisper forced alignment), `V1-002` (additional Brand Packs/archetypes), `V1-003` (batch render queue).
 
 Do not begin implementation until a task specification exists in this directory and has been explicitly approved by the human (`READY`).

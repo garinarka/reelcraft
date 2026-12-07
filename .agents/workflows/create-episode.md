@@ -38,13 +38,19 @@ Write a crisp 25 to 45 second Indonesian script following `DESIGN.md` and `antis
    ```
 2. Fill `content/episodes/<episode-id>/episode.json` with tight scene timing, varied `cameraMove` directions, beat-aligned `sfxOnEnter`, short mobile-friendly caption cues (`<= 42` chars per cue, targeting 2 to 4 words for compact pills), and accurate `provenance`.
 
-## Step 4: Audio & Visual Assets (Hybrid Support)
+## Step 4: Audio, Caption Sync & Visual Assets (Hybrid Support)
 - **Human Voiceover (Recommended Default):** Share the clean narration script for the user to record (25 to 45 sec) into `content/episodes/<episode-id>/assets/vo.mp3` and set `provenance.voiceoverSource = "human"`.
+  - If you have an `.srt` or `.vtt` transcript (from CapCut, Premiere, or Whisper), sync it cleanly into word-timed mobile chunks (`captions.json`) with:
+    ```bash
+    npm run captions:sync -- <episode-id> --from=<path.srt|path.vtt>
+    ```
+    Then point `episode.json` `"captions"` to `{ "source": "file", "file": "captions.json" }`.
 - **Optional TTS Mode:** If the user asks for TTS, run:
   ```bash
   npm run tts -- <episode-id> --provider=edge-tts
   ```
-  (or `--provider=elevenlabs` when `.env` is configured) and set `provenance.voiceoverSource = "tts"` and `provenance.ttsProvider`.
+  (or `--provider=elevenlabs` when `.env` is configured). With `edge-tts`, Reelcraft automatically generates both `assets/vo.mp3` and synced `captions.json` in one pass. Set `provenance.voiceoverSource = "tts"`, `provenance.ttsProvider`, and `"captions": { "source": "file", "file": "captions.json" }`.
+- **Auto-Audio Duration Sync:** During `npm run studio` and `npm run render`, `calculateMetadata` automatically probes the real duration of `assets/vo.mp3` and extends the final content scene (+ `0.3s` breathing room) whenever the recording runs longer than planned scene durations, so voiceover audio is never cut off mid-sentence.
 - **Hybrid Real Media:** If the user provides product photos, screenshots, or short hands-on B-roll clips in `assets/`, wire them into scene `media` slots (`fit: "contain"` for product cutouts, `muted: true` for B-roll).
 
 ## Step 5: Validate Before Rendering

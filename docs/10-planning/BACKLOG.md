@@ -18,6 +18,8 @@
 - `AUDIO`: Hybrid voiceover mixing, BGM ducking, SFX, dynamic captions, and optional TTS adapter
 - `CLI`: Local episode scaffolding, validation, still-frame QA, and MP4 rendering scripts
 - `QA`: Sample episodes, visual smoke checks, and MVP readiness verification
+- `STYLE`: Orthogonal visual style presets and zero-overflow containment
+- `POLISH`: Production-readiness polish (real typography, audio/subtitle sync, CLI hygiene)
 
 ## 2. Backlog States
 
@@ -72,6 +74,9 @@
 | `STYLE-002` | Phase 3.5 | P0 | `COMPLETE` | Zero-overflow `CameraStage` HUD/stage separation, `STAGE_INNER` bleed containment, and `border-box` caption fix | `FR-010`, `FR-011`, `COMP-006` |
 | `STYLE-003` | Phase 3.5 | P0 | `COMPLETE` | Pro visual components (`TopWindowBar`, `TactileCard`, `StepIndicator`, `DiagonalWipe`) and multi-style upgrade across captions, CTA, and all 3 archetypes | `FR-012`, `FR-013`, `FR-017`, `FR-020` |
 | `STYLE-004` | Phase 3.5 | P0 | `COMPLETE` | CLI `--style` flag, 3 reference samples covering all 3 styles & archetypes, expanded `verify:stills`, and `tests/styles.test.ts` | `FR-005`, `NFR-007` |
+| `POLISH-001` | Phase 3.6 | P1 | `COMPLETE` | Real Google Fonts bundling & loading (`Fraunces`, `Plus Jakarta Sans`, `Space Grotesk`, `Inter`, `JetBrains Mono`) via `@remotion/google-fonts@4.0.548` | `FR-004`, `DESIGN.md` |
+| `POLISH-002` | Phase 3.6 | P1 | `COMPLETE` | Auto-audio duration sync (`buildEpisodeTimeline` + `getAudioDurationInSeconds`), `.srt`/`.vtt` parser (`npm run captions:sync`), and auto-captions in `edge-tts` | `FR-002`, `FR-015`, `FR-017`, `FR-022` |
+| `POLISH-003` | Phase 3.6 | P1 | `COMPLETE` | Pin `zod@4.6.7`, migrate Zod v4 schema APIs, eliminate Remotion CLI version-mismatch warnings, and add parser/timeline unit tests | `NFR-003`, `NFR-004`, `ADR-0005` |
 | `V1-001` | Phase 4 | P2 | `DEFERRED` | Local Whisper / forced-alignment CLI for automatic Human VO word timestamps | `ADR-0004`, `SCOPE.md` |
 | `V1-002` | Phase 4 | P2 | `DEFERRED` | Additional Brand Packs (`clean-botanical` skincare/wellness) & archetypes (`myth-vs-fact`, `top-3-curated`) | `ADR-0003`, `SCOPE.md` |
 | `V1-003` | Phase 4 | P2 | `DEFERRED` | Sequential local batch render queue (`render:batch`) | `ADR-0006`, `SCOPE.md` |

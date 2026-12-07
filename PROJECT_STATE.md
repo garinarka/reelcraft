@@ -2,7 +2,7 @@
 
 **Document Type:** Operational Snapshot
 **Authority:** Non-authoritative
-**Snapshot Phase:** Phase 3.5 - Visual Engine Overhaul & Multi-Style Presets (`v0.2.0`): BUNDLE-004 VERIFIED DONE
+**Snapshot Phase:** Phase 3.6 - Production Readiness Polish (`v0.3.0`): BUNDLE-005 VERIFIED DONE
 **Repository Branch:** main
 **Remote Origin:** `https://github.com/garinarka/reelcraft.git` (Private)
 **Canonical Working Tree:** `/home/garin/projects/reelcraft`
@@ -43,6 +43,7 @@ The local programmatic short-form video engine is fully operational: two WCAG AA
 - **Phase 2 (`BUNDLE-002`: `BRAND-001`..`BRAND-003`, `MOTION-001`..`MOTION-004`):** Spec amendments for `FR-023` Creator Watermark & `OPS-001` Creator Mode, `editorial-paper` & `studio-slate` Brand Packs, Universal 9:16 Safe Zones, `CreatorWatermark` (`scene-shift` default), `CameraStage`, kinetic/data/CTA/hybrid media components, and `validate:brands` verified done.
 - **Phase 3 (`BUNDLE-003`: `AUDIO-001`..`AUDIO-003`, `ARCH-001`..`ARCH-003`, `CLI-001`, `CLI-002`, `QA-001`, `QA-002`, `OPS-001`):** Full MVP `v0.1.0` completed with `AudioMixer` + base WAV SFX, `DynamicCaptions`, pluggable TTS adapters, 3 archetypes + Remotion `Root.tsx`, local CLI tooling, 2 Indonesian reference samples, real PNG still-frame smoke test + 1080x1920 MP4 smoke render, 6-stage `npm run verify`, and Creator Mode (`/create-episode`).
 - **Phase 3.5 (`BUNDLE-004`: `STYLE-001`..`STYLE-004`, `ADR-0007`):** Zero-overflow `CameraStage` HUD/stage separation, 3 orthogonal `visualStyle` presets (`neo-window`, `clean-showcase`, `punchy-kinetic`), `TopWindowBar`, `TactileCard`, `StepIndicator`, `DiagonalWipe`, interactive style recommendation in `/create-episode`, 3 full reference samples, and 12 still frames visually verified with zero Safe Zone bleed.
+- **Phase 3.6 (`BUNDLE-005`: `POLISH-001`..`POLISH-003`, `v0.3.0`):** Authentic Google Fonts (`Fraunces`, `Plus Jakarta Sans`, `Space Grotesk`, `Inter`, `JetBrains Mono`) via `@remotion/google-fonts@4.0.548` wired cleanly into Brand Packs and `BrandProvider`, auto-audio duration sync in `buildEpisodeTimeline` + `src/Root.tsx` (`getAudioDurationInSeconds`), `.srt`/`.vtt` parser (`src/schema/subtitle-parser.ts`) + `npm run captions:sync` CLI + automatic `captions.json` generation in `edge-tts`, and `zod@4.6.7` alignment eliminating all Remotion CLI version-mismatch warnings.
 
 ## Current Execution Boundary
 
@@ -76,3 +77,8 @@ The local programmatic short-form video engine is fully operational: two WCAG AA
 - **Scope:** Added `ADR-0007` (*Orthogonal Visual Style Presets*) and `src/styles/` (`neo-window`, `clean-showcase`, `punchy-kinetic`); fixed Safe Zone overflow via clipped `CameraStage` + `STAGE_INNER` + static `hudOverlay`; built `TopWindowBar`, `TactileCard`, `StepIndicator`, `DiagonalWipe`; upgraded `DynamicCaptions`, `CtaEndCard`, `CreatorWatermark`, and all 3 archetypes; added interactive style recommendation to `.agents/workflows/create-episode.md`; added 3rd sample (`2026-12-stand-laptop-review`) and `tests/styles.test.ts`.
 - **Verification:** Full 6-stage `npm run verify` passed (11 Vitest files / 39 tests passing, 3/3 samples validated, 12/12 PNG stills rendered & inspected including `SafeZoneOverlay` zero-bleed check, zero em dashes), upgraded `dana-darurat` MP4 rendered cleanly (2.43 MB), and `git diff --check` clean.
 - **Next Gate:** Human push to `origin/main`; ready for daily multi-style Creator Mode (`/create-episode`) production.
+
+### Checkpoint 005 - Phase 3.6 Production Readiness Polish (`BUNDLE-005`, 2026-12-07)
+- **Scope:** Installed `@remotion/google-fonts@4.0.548` and implemented offline-safe variable Google Fonts loading (`Fraunces`, `Plus Jakarta Sans`, `Space Grotesk`, `Inter`, `JetBrains Mono`) in `src/brands/fonts.ts` wired into `editorial-paper`, `studio-slate`, and `BrandProvider`; extended `buildEpisodeTimeline(episode, audioDurationSec?)` + `src/Root.tsx` (`getAudioDurationInSeconds`) so longer VO tracks auto-extend the final content scene (+ `0.3s` breathing room); built `src/schema/subtitle-parser.ts` (`.srt`/`.vtt` -> 2 to 4 word mobile `CaptionCue[]` with word timings and em-dash normalization), `scripts/sync-captions.ts` (`npm run captions:sync`), and auto-`captions.json` output in `edge-tts.adapter.ts` + `tts-generate.ts`; pinned `zod@4.6.7` and migrated Zod v4 schema APIs; updated `.agents/workflows/create-episode.md`; bumped package version to `0.3.0`.
+- **Verification:** Full 6-stage `npm run verify` passed uninterrupted (12 Vitest files / 48 tests passing, 3/3 samples validated, 12/12 PNG stills rendered & visually inspected confirming real Google Fonts active across both Brand Packs, zero em dashes), `npx remotion still` emitted zero version-mismatch warnings, and `git diff --check` clean.
+- **Next Gate:** Human push to `origin/main`; Reelcraft `v0.3.0` is production-ready for daily multi-style Creator Mode (`/create-episode`) publishing.

@@ -2,7 +2,7 @@
 
 **Document Type:** AI Session Recovery Guide
 **Authority:** Non-authoritative
-**Current Phase:** Phase 3.5 - Visual Engine Overhaul & Multi-Style Presets (`BUNDLE-004` VERIFIED DONE - Ready for Daily Multi-Style Creator Mode Production)
+**Current Phase:** Phase 3.6 - Production Readiness Polish (`v0.3.0`, `BUNDLE-005` VERIFIED DONE - Ready for Daily Production Publishing)
 
 > This file exists so any new human or AI session can recover exact project state
 > from the repository instead of relying on chat history.
@@ -29,14 +29,14 @@ Do not reconstruct requirements from memory or chat transcripts when repository 
 
 ## Current Project Position
 
-- Phase 0 (`DOC-001`..`DOC-006`), Phase 1 (`BUNDLE-001`), Phase 2 (`BUNDLE-002`), and Phase 3 (`BUNDLE-003`) are ALL COMPLETE. Reelcraft MVP (`v0.1.0`) is operational end-to-end.
-- Full 6-stage `npm run verify` (typecheck, lint, validate:all, 35 unit tests, real Remotion still-frame smoke test, hygiene) passes cleanly.
+- Phase 0 (`DOC-001`..`DOC-006`), Phase 1 (`BUNDLE-001`), Phase 2 (`BUNDLE-002`), Phase 3 (`BUNDLE-003`), Phase 3.5 (`BUNDLE-004`), and Phase 3.6 (`BUNDLE-005`) are ALL COMPLETE. Reelcraft `v0.3.0` is production-ready end-to-end.
+- Full 6-stage `npm run verify` (typecheck, lint, validate:all, 48 unit tests across 12 test files, 12-still Remotion visual smoke test with authentic Google Fonts, hygiene) passes cleanly with zero Remotion CLI warnings.
 - Dual-mode agent routing is live: daily content creation ("bikin konten...") routes automatically to Creator Mode (`.agents/workflows/create-episode.md`), while engine/code upgrades route to Engineering Mode (`.agents/workflows/full-chat-workflow.md`).
 
 ## Immediate Next Steps
 
-1. User pushes `BUNDLE-003` signed commits to `origin/main`.
-2. Start creating real social media & affiliate videos immediately using Creator Mode (`/create-episode`) by sharing raw topic ideas ("unek-unek").
+1. User pushes `BUNDLE-005` (`v0.3.0`) signed commits to `origin/main`.
+2. Start creating real social media & affiliate videos immediately using Creator Mode (`/create-episode`) by sharing raw topic ideas ("unek-unek"), using either Human VO + `npm run captions:sync` or `npm run tts -- <id> --provider=edge-tts`.
 3. After publishing initial test episodes, use real retention and click data to prioritize V1 enhancements (`V1-001` Whisper alignment, `V1-002` new Brand Packs/archetypes, `V1-003` batch render queue).
 
 ## Recent Lifecycle Checkpoints
@@ -60,3 +60,7 @@ Do not reconstruct requirements from memory or chat transcripts when repository 
 ### Checkpoint 004 - BUNDLE-004 Visual Overhaul & Multi-Style Presets Verified Done (2026-12-07)
 - **Outcome:** Fixed Safe Zone overflow with clipped `CameraStage` + static `hudOverlay`, implemented 3 orthogonal visual styles (`neo-window`, `clean-showcase`, `punchy-kinetic`), upgraded all 3 archetypes + captions + CTA + interactive `/create-episode` style recommender, and verified 39/39 unit tests + 12/12 PNG stills + zero Safe Zone bleed.
 - **Blocked / Waiting On:** Human push to `origin/main`; ready for daily multi-style Creator Mode production.
+
+### Checkpoint 005 - BUNDLE-005 Production Readiness Polish `v0.3.0` Verified Done (2026-12-07)
+- **Outcome:** Loaded authentic Google Fonts (`Fraunces`, `Plus Jakarta Sans`, `Space Grotesk`, `Inter`, `JetBrains Mono`) via `@remotion/google-fonts@4.0.548`, added auto-audio duration sync (`buildEpisodeTimeline` + `getAudioDurationInSeconds` in `src/Root.tsx`), built `.srt`/`.vtt` parser (`src/schema/subtitle-parser.ts`) + `npm run captions:sync` + auto-`captions.json` in `edge-tts`, pinned `zod@4.6.7` eliminating Remotion CLI version-mismatch warnings, bumped package version to `0.3.0`, and verified 48/48 unit tests + 12/12 PNG stills with real Google Fonts + zero CLI warnings.
+- **Blocked / Waiting On:** Human push to `origin/main`; Reelcraft `v0.3.0` is ready for daily Creator Mode publishing.
