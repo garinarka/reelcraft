@@ -31,7 +31,20 @@ export class ElevenLabsTtsAdapter implements TtsAdapter {
     );
 
     if (!response.ok) {
-      throw new Error(`ElevenLabs TTS request failed with HTTP ${response.status}`);
+      let detail = '';
+      try {
+        const errJson = (await response.json()) as {
+          detail?: { status?: string; message?: string } | string;
+        };
+        if (typeof errJson.detail === 'string') {
+          detail = `: ${errJson.detail}`;
+        } else if (errJson.detail?.message) {
+          detail = `: ${errJson.detail.message}`;
+        }
+      } catch {
+        // Ignore non-JSON error bodies.
+      }
+      throw new Error(`ElevenLabs TTS request failed with HTTP ${response.status}${detail}`);
     }
 
     const bytes = Buffer.from(await response.arrayBuffer());

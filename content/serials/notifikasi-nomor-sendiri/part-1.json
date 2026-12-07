@@ -1,0 +1,367 @@
+{
+  "seriesId": "notifikasi-nomor-sendiri",
+  "seriesTitle": "Notifikasi dari Nomor Sendiri",
+  "part": 1,
+  "totalParts": 5,
+  "partTitle": "Dua Aku",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "clock": "21.47",
+  "contactNameA": "Rani (Aku)",
+  "vignetteLevel": 0.44,
+  "provenance": {
+    "voiceoverSource": "tts",
+    "ttsProvider": "elevenlabs",
+    "visualSource": "code-motion",
+    "notes": "VO Part 1 memakai voice asli Indonesia dari ElevenLabs Web (eleven_multilingual_v2) dengan efek akustik balik pintu pada adegan akhir + SFX dan drone prosedural orisinal."
+  },
+  "music": {
+    "file": "sfx/serial/drone-p1.wav",
+    "startSec": 3,
+    "volume": 0.26,
+    "duckedVolume": 0.13,
+    "description": "Drone sub-bass gelap tanpa melodi, masuk setelah hening hook 0:03 dan naik perlahan hingga 0:55."
+  },
+  "scenes": [
+    {
+      "id": "p1-s1",
+      "startSec": 0,
+      "endSec": 3,
+      "type": "notification",
+      "label": "Hook",
+      "messages": [],
+      "typingGhosts": [],
+      "sfx": [
+        {
+          "file": "sfx/serial/vibrate.wav",
+          "atSec": 0.15,
+          "volume": 0.9,
+          "note": "Getar HP pertama di layar hitam"
+        },
+        {
+          "file": "sfx/serial/vibrate.wav",
+          "atSec": 0.95,
+          "volume": 0.9,
+          "note": "Getar HP kedua diikuti hening"
+        }
+      ],
+      "effects": [
+        "shake"
+      ],
+      "notification": {
+        "senderName": "Rani (Aku)",
+        "previewLabel": "Pesan baru",
+        "heroText": "Ini nomorku. Tapi bukan aku yang kirim.",
+        "heroAtSec": 1
+      },
+      "roomState": "none"
+    },
+    {
+      "id": "p1-s2",
+      "startSec": 3,
+      "endSec": 12,
+      "type": "chat",
+      "label": "Setup",
+      "messages": [
+        {
+          "from": "nomor_a",
+          "text": "Jangan buka pintu. Sekarang.",
+          "atSec": 9.5,
+          "typingSec": 1.5
+        }
+      ],
+      "typingGhosts": [],
+      "narration": {
+        "text": "Jam 21.47. Aku lagi rebahan. Tiba-tiba ada SMS dari nomorku sendiri.",
+        "atSec": 3.05,
+        "endSec": 8.15,
+        "audioFile": "sfx/serial/vo-p1-narration-1.mp3",
+        "speakerLabel": "Rani"
+      },
+      "sfx": [
+        {
+          "file": "sfx/serial/vibrate.wav",
+          "atSec": 9.45,
+          "volume": 0.75,
+          "note": "Getar masuk pesan pertama"
+        },
+        {
+          "file": "sfx/serial/notif.wav",
+          "atSec": 9.5,
+          "volume": 0.85,
+          "note": "Notifikasi SMS Nomor A"
+        }
+      ],
+      "effects": [
+        "shake"
+      ],
+      "roomState": "bed-lamp-on",
+      "reactionNote": "Rani tertawa kecil, mengira pesan iseng."
+    },
+    {
+      "id": "p1-s3a",
+      "startSec": 12,
+      "endSec": 16.5,
+      "type": "countdown",
+      "label": "Bukti - Hitung Mundur",
+      "messages": [
+        {
+          "from": "nomor_a",
+          "text": "3 detik lagi lampu mati.",
+          "atSec": 12.3,
+          "typingSec": 0.8
+        }
+      ],
+      "typingGhosts": [],
+      "sfx": [
+        {
+          "file": "sfx/serial/notif.wav",
+          "atSec": 12.3,
+          "volume": 0.85,
+          "note": "Notifikasi ramalan lampu mati"
+        },
+        {
+          "file": "sfx/serial/tick.wav",
+          "atSec": 13.5,
+          "volume": 0.7,
+          "note": "Hitung mundur 3"
+        },
+        {
+          "file": "sfx/serial/tick.wav",
+          "atSec": 14.5,
+          "volume": 0.78,
+          "note": "Hitung mundur 2"
+        },
+        {
+          "file": "sfx/serial/tick.wav",
+          "atSec": 15.5,
+          "volume": 0.88,
+          "note": "Hitung mundur 1"
+        }
+      ],
+      "effects": [
+        "vignette_pulse"
+      ],
+      "countdown": {
+        "from": 3,
+        "startSec": 13.5,
+        "endSec": 16.5
+      },
+      "roomState": "bed-lamp-on"
+    },
+    {
+      "id": "p1-s3b",
+      "startSec": 16.5,
+      "endSec": 18.2,
+      "type": "blackout",
+      "label": "Bukti - Lampu Mati",
+      "messages": [],
+      "typingGhosts": [],
+      "sfx": [
+        {
+          "file": "sfx/serial/lamp-off.wav",
+          "atSec": 16.5,
+          "volume": 0.95,
+          "note": "Saklar dan daya kamar padam total 1 detik"
+        },
+        {
+          "file": "sfx/serial/glitch.wav",
+          "atSec": 17.5,
+          "volume": 0.85,
+          "note": "Glitch merah saat lampu kembali menyala"
+        }
+      ],
+      "effects": [
+        "blackout",
+        "glitch_red"
+      ],
+      "roomState": "bed-lamp-off"
+    },
+    {
+      "id": "p1-s3c",
+      "startSec": 18.2,
+      "endSec": 25,
+      "type": "chat",
+      "label": "Bukti - Balasan Rani",
+      "messages": [
+        {
+          "from": "rani",
+          "text": "Kamu siapa?",
+          "atSec": 20.3
+        }
+      ],
+      "typingGhosts": [
+        {
+          "from": "nomor_a",
+          "startSec": 21.1,
+          "endSec": 24.4
+        }
+      ],
+      "narration": {
+        "text": "Itu bukan kebetulan.",
+        "atSec": 18.4,
+        "endSec": 19.92,
+        "audioFile": "sfx/serial/vo-p1-narration-2.mp3",
+        "speakerLabel": "Rani"
+      },
+      "sfx": [
+        {
+          "file": "sfx/serial/notif.wav",
+          "atSec": 20.3,
+          "volume": 0.55,
+          "note": "Pesan Rani terkirim"
+        },
+        {
+          "file": "sfx/serial/breath.wav",
+          "atSec": 22,
+          "volume": 0.65,
+          "note": "Napas gugup saat indikator mengetik muncul lama lalu hilang"
+        }
+      ],
+      "effects": [
+        "vignette_pulse"
+      ],
+      "roomState": "bed-lamp-on"
+    },
+    {
+      "id": "p1-s4",
+      "startSec": 25,
+      "endSec": 38,
+      "type": "chat",
+      "label": "Eskalasi",
+      "messages": [
+        {
+          "from": "nomor_a",
+          "text": "Aku kamu. Dari besok malam.",
+          "atSec": 25.4,
+          "typingSec": 0.6
+        },
+        {
+          "from": "nomor_a",
+          "text": "Itu bukan aku di luar. Jangan buka.",
+          "atSec": 34.8,
+          "typingSec": 1.4
+        }
+      ],
+      "typingGhosts": [],
+      "sfx": [
+        {
+          "file": "sfx/serial/notif.wav",
+          "atSec": 25.4,
+          "volume": 0.85,
+          "note": "Notifikasi pesan lintas waktu"
+        },
+        {
+          "file": "sfx/serial/glitch.wav",
+          "atSec": 25.45,
+          "volume": 0.55,
+          "note": "Glitch ringan saat pesan 'Dari besok malam' masuk"
+        },
+        {
+          "file": "sfx/serial/knock.wav",
+          "atSec": 28,
+          "volume": 0.9,
+          "note": "Ketukan pintu pelan ke-1"
+        },
+        {
+          "file": "sfx/serial/knock.wav",
+          "atSec": 29.1,
+          "volume": 0.92,
+          "note": "Ketukan pintu pelan ke-2"
+        },
+        {
+          "file": "sfx/serial/knock.wav",
+          "atSec": 30.2,
+          "volume": 0.95,
+          "note": "Ketukan pintu pelan ke-3 diikuti jeda panjang"
+        },
+        {
+          "file": "sfx/serial/vibrate.wav",
+          "atSec": 34.75,
+          "volume": 0.8,
+          "note": "Getar peringatan mendesak"
+        },
+        {
+          "file": "sfx/serial/notif.wav",
+          "atSec": 34.8,
+          "volume": 0.9,
+          "note": "Notifikasi larangan membuka pintu"
+        }
+      ],
+      "effects": [
+        "glitch",
+        "door_knock"
+      ],
+      "roomState": "bed-lamp-on"
+    },
+    {
+      "id": "p1-s5",
+      "startSec": 38,
+      "endSec": 45,
+      "type": "blackout",
+      "label": "Petunjuk Tersembunyi",
+      "messages": [],
+      "typingGhosts": [],
+      "sfx": [
+        {
+          "file": "sfx/serial/breath.wav",
+          "atSec": 38.6,
+          "volume": 0.7,
+          "note": "Napas tertahan saat kamera menyorot Rani yang membeku"
+        },
+        {
+          "file": "sfx/serial/glitch.wav",
+          "atSec": 41,
+          "volume": 0.48,
+          "note": "Desis glitch samar tepat selama 12 frame pantulan '22.00'"
+        }
+      ],
+      "effects": [
+        "window_clue",
+        "glitch_red"
+      ],
+      "windowClue": {
+        "text": "22.00",
+        "atSec": 41,
+        "durationFrames": 12
+      },
+      "roomState": "window-freeze"
+    },
+    {
+      "id": "p1-s6",
+      "startSec": 45,
+      "endSec": 55,
+      "type": "endcard",
+      "label": "Cliffhanger dan CTA",
+      "messages": [],
+      "typingGhosts": [],
+      "doorVoice": {
+        "text": "Rani? Ini aku. Buka dong.",
+        "atSec": 45.2,
+        "endSec": 47.72,
+        "audioFile": "sfx/serial/vo-p1-door-voice.mp3",
+        "speakerLabel": "Dari balik pintu"
+      },
+      "sfx": [
+        {
+          "file": "sfx/serial/glitch.wav",
+          "atSec": 49,
+          "volume": 0.58,
+          "note": "Potongan hitam ke pertanyaan cliffhanger"
+        }
+      ],
+      "effects": [
+        "glitch"
+      ],
+      "endcard": {
+        "questionText": "Dua 'aku'. Mana yang asli?",
+        "questionAtSec": 49,
+        "ctaText": "Part 2 besok jam 19.00. Buka pintu atau jangan? Tulis BUKA atau JANGAN. Pilihan terbanyak jadi alur Part 2.",
+        "ctaAtSec": 51.8,
+        "nextScheduleLabel": "Part 2 besok jam 19.00"
+      },
+      "roomState": "none"
+    }
+  ]
+}
