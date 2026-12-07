@@ -7,11 +7,14 @@ import {
   createStagedPublicDir,
   loadAndValidateEpisode,
 } from './lib/episode-loader.js';
+import { resolveRenderProfile } from './lib/render-profile.js';
 import { webpackOverride } from './lib/webpack-override.js';
 
 async function main(): Promise<void> {
   const repoRoot = process.cwd();
-  const episodeId = process.argv.slice(2).find((arg) => !arg.startsWith('--'));
+  const args = process.argv.slice(2);
+  const episodeId = args.find((arg) => !arg.startsWith('--'));
+  const profile = resolveRenderProfile(args);
 
   if (!episodeId) {
     console.error('Usage: npm run render -- <episode-id>');
@@ -23,7 +26,8 @@ async function main(): Promise<void> {
 
   const outDir = path.join(repoRoot, 'out', episodeId);
   fs.mkdirSync(outDir, { recursive: true });
-  const videoPath = path.join(outDir, `${episodeId}.mp4`);
+  const suffix = profile.mode === 'draft' ? '-draft' : '';
+  const videoPath = path.join(outDir, `${episodeId}${suffix}.mp4`);
   const manifestPath = path.join(outDir, 'publish-manifest.json');
 
   try {
@@ -47,18 +51,28 @@ async function main(): Promise<void> {
       inputProps,
     });
 
+    const outWidth = Math.round(composition.width * profile.scale);
+    const outHeight = Math.round(composition.height * profile.scale);
     console.log(
-      `Rendering ${composition.width}x${composition.height} @ ${composition.fps}fps (${composition.durationInFrames} frames)...`,
+      `Rendering [${profile.mode}] ${outWidth}x${outHeight} @ ${composition.fps}fps (${composition.durationInFrames} frames, format=${profile.imageFormat}, preset=${profile.x264Preset}, concurrency=${profile.concurrency})...`,
     );
 
+    const startedAt = Date.now();
     await renderMedia({
       composition,
       serveUrl,
       codec: 'h264',
       audioCodec: 'aac',
+      imageFormat: profile.imageFormat,
+      jpegQuality: profile.jpegQuality,
+      scale: profile.scale,
+      x264Preset: profile.x264Preset,
+      crf: profile.crf,
+      concurrency: profile.concurrency,
       outputLocation: videoPath,
       inputProps,
     });
+    const elapsedSec = ((Date.now() - startedAt) / 1000).toFixed(1);
 
     const stat = fs.statSync(videoPath);
     const durationSec = composition.durationInFrames / composition.fps;
@@ -72,7 +86,7 @@ async function main(): Promise<void> {
     fs.writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`, 'utf8');
 
     console.log('');
-    console.log('=== RENDER COMPLETE ===');
+    console.log(`=== RENDER COMPLETE (${elapsedSec}s, mode=${profile.mode}) ===`);
     console.log(`MP4      : ${videoPath} (${(stat.size / (1024 * 1024)).toFixed(2)} MB)`);
     console.log(`Manifest : ${manifestPath}`);
     console.log(`Shopee AI Toggle Required : ${manifest.complianceChecklist.shopeeAiToggleRequired}`);
