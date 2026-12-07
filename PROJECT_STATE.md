@@ -2,7 +2,7 @@
 
 **Document Type:** Operational Snapshot
 **Authority:** Non-authoritative
-**Snapshot Phase:** Phase 0 - Engineering Governance, PRD, Domain Compliance, Architecture & ADR Baseline COMPLETE (Pre-Code)
+**Snapshot Phase:** Phase 1 - Foundation & Canonical Contracts: BUNDLE-001 VERIFIED DONE (`v0.0.1`)
 **Repository Branch:** main
 **Remote Origin:** `https://github.com/garinarka/reelcraft.git` (Private)
 **Canonical Working Tree:** `/home/garin/projects/reelcraft`
@@ -15,9 +15,9 @@
 
 ## Current Status
 
-Reelcraft has completed its **Phase 0 Specification and Governance Foundation**.
+Reelcraft has completed **Phase 0 (Specification & Governance Baseline)** and **Phase 1 (`BUNDLE-001`: Foundation & Canonical Contracts)**.
 
-No application code, Remotion dependencies, or build scripts have been created yet, in strict adherence to specification-first engineering. All founding product, compliance, motion, schema, architecture, ADR, and planning documents are authored and cross-referenced for human review.
+The strict TypeScript + Remotion 4.x + Zod + ESLint + Vitest workspace is operational, all canonical `BrandPack`, `CaptionCue`, `Episode`, and `PublishManifest` contracts are implemented and verified with 20 passing unit tests, and the automated hygiene check enforces zero em dashes and zero tracked `.env` files.
 
 ## Founding Decisions Locked (Human-Confirmed)
 
@@ -37,12 +37,13 @@ No application code, Remotion dependencies, or build scripts have been created y
 
 ## Completed Execution Lifecycles
 
-- **Phase 0 (`DOC-001` through `DOC-006`):** Complete specification and governance baseline authored.
+- **Phase 0 (`DOC-001` through `DOC-006`):** Complete specification and governance baseline authored and signed.
+- **Phase 1 (`BUNDLE-001`: `FOUND-001`, `FOUND-002`, `SCHEMA-001`, `SCHEMA-002`, `SCHEMA-003`):** TypeScript/Remotion workspace, canonical Zod schemas, WCAG AA contrast check, path-traversal asset validator, compliance manifest generator, and `npm run verify` pipeline verified done.
 
 ## Current Execution Boundary
 
 - **Active READY Tasks:** None.
-- **Next Unblocked Workstream (Pending Human Review & Approval):** Phase 1 Foundation (`FOUND-001` - Git & Remotion TypeScript workspace bootstrap, lint/typecheck/test harness, and Zod schema validation setup).
+- **Next Unblocked Workstream (Pending Human Approval):** Phase 2 (`BUNDLE-002`: `BRAND-001`..`BRAND-003` and `MOTION-001`..`MOTION-004` - Multi-niche Brand Pack registry, `editorial-paper` & `studio-slate` packs, Universal Safe Zones + `SafeZoneOverlay`, and BangMotion x Remotion primitives).
 
 ## Recent Lifecycle Checkpoints
 
@@ -51,3 +52,8 @@ No application code, Remotion dependencies, or build scripts have been created y
 - **Code Touched:** None (pre-code Phase 0 gate).
 - **Verification:** Cross-document ID consistency and zero-em-dash audit passed.
 - **Next Gate:** Human review of Phase 0 documents and explicit authorization to draft the first `READY` task specification (`BUNDLE-001` / Phase 1 Foundation).
+
+### Checkpoint 001 - Phase 1 Foundation & Canonical Contracts (`BUNDLE-001`, 2026-12-07)
+- **Scope:** Bootstrapped Node/TypeScript strict + Remotion `4.0.548` + React 19 + Zod + ESLint + Vitest workspace (`FOUND-001`, `FOUND-002`); implemented `BrandPackSchema`, `CaptionsBlockSchema`, `EpisodeSchema`, WCAG AA contrast checker, recursive em-dash guard, path-traversal-safe asset validator (`SCHEMA-001`, `SCHEMA-002`), pure `PublishManifest` compliance generator (`SCHEMA-003`), and `scripts/verify-hygiene.ts`.
+- **Verification:** `npm run verify` passed all 4 stages (`tsc --noEmit`, `eslint .`, 4 Vitest files / 20 tests passing, `verify:hygiene` passing) and `git diff --check` clean.
+- **Next Gate:** Human push to `origin/main` and authorization to draft `BUNDLE-002` (Phase 2: Brand Packs & BangMotion Core Primitives).

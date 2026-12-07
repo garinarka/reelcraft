@@ -45,11 +45,11 @@
 | `DOC-004` | Phase 0 | P0 | `COMPLETE` | Engine architecture, episode contract, motion spec, QA, and workflow | `ADR-0001..0006` |
 | `DOC-005` | Phase 0 | P0 | `COMPLETE` | Architecture Decision Records (`ADR-0001` through `ADR-0006`) | `ADR-0001..0006` |
 | `DOC-006` | Phase 0 | P0 | `COMPLETE` | AI constitution, task protocol, MVP, roadmap, backlog, and `.agents/` | `TASK_PROTOCOL.md` |
-| `FOUND-001` | Phase 1 | P0 | `PLANNED` | Git init, `.gitignore`, `.env.example`, Node/TS/Remotion package bootstrap | `FR-001`, `NFR-001`, `NFR-002`, `ADR-0001` |
-| `FOUND-002` | Phase 1 | P0 | `PLANNED` | Strict TypeScript, ESLint, Vitest, and `npm run verify` skeleton | `NFR-004`, `NFR-005` |
-| `SCHEMA-001` | Phase 1 | P0 | `PLANNED` | Canonical Zod schemas (`brand.schema.ts`, `episode.schema.ts`, `caption.schema.ts`) | `FR-002`, `FR-007`, `FR-018`, `ADR-0005` |
-| `SCHEMA-002` | Phase 1 | P0 | `PLANNED` | Asset existence check, path-traversal guard, em-dash guard, and WCAG contrast checker | `FR-006`, `FR-008`, `FR-009`, `COMP-006`, `COMP-007` |
-| `SCHEMA-003` | Phase 1 | P0 | `PLANNED` | Pure `PublishManifest` compliance generator (`shopeeAiToggleRequired`, disclosure flags) + unit tests | `FR-018`, `FR-019`, `COMP-003`, `ADR-0004` |
+| `FOUND-001` | Phase 1 | P0 | `COMPLETE` | Git init, `.gitignore`, `.env.example`, Node/TS/Remotion package bootstrap | `FR-001`, `NFR-001`, `NFR-002`, `ADR-0001` |
+| `FOUND-002` | Phase 1 | P0 | `COMPLETE` | Strict TypeScript, ESLint, Vitest, and `npm run verify` skeleton | `NFR-004`, `NFR-005` |
+| `SCHEMA-001` | Phase 1 | P0 | `COMPLETE` | Canonical Zod schemas (`brand.schema.ts`, `episode.schema.ts`, `caption.schema.ts`) | `FR-002`, `FR-007`, `FR-018`, `ADR-0005` |
+| `SCHEMA-002` | Phase 1 | P0 | `COMPLETE` | Asset existence check, path-traversal guard, em-dash guard, and WCAG contrast checker | `FR-006`, `FR-008`, `FR-009`, `COMP-006`, `COMP-007` |
+| `SCHEMA-003` | Phase 1 | P0 | `COMPLETE` | Pure `PublishManifest` compliance generator (`shopeeAiToggleRequired`, disclosure flags) + unit tests | `FR-018`, `FR-019`, `COMP-003`, `ADR-0004` |
 | `BRAND-001` | Phase 2 | P0 | `PLANNED` | `BrandPack` registry, `BrandContext`, and contrast test suite | `FR-004`, `FR-006`, `NFR-006`, `ADR-0003` |
 | `BRAND-002` | Phase 2 | P1 | `PLANNED` | Reference Brand Pack 1: `editorial-paper` (Edukasi, Keuangan, Buku) | `FR-005`, `DESIGN.md` |
 | `BRAND-003` | Phase 2 | P1 | `PLANNED` | Reference Brand Pack 2: `studio-slate` (Tech, Gadget, SaaS) | `FR-005`, `DESIGN.md` |
