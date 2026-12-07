@@ -1,0 +1,139 @@
+{
+  "schemaVersion": "1.0",
+  "id": "2026-12-dana-darurat-dasar",
+  "brandId": "editorial-paper",
+  "archetype": "explainer-hook",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "provenance": {
+    "voiceoverSource": "human",
+    "ttsProvider": null,
+    "visualSource": "code-motion",
+    "productClaimsVerified": true,
+    "notes": "Sample edukasi keuangan dasar (tanpa klaim produk fisik spesifik)."
+  },
+  "hook": {
+    "durationSec": 2.8,
+    "kicker": "KEUANGAN HARIAN",
+    "headline": "Gaji habis tiap bulan bukan cuma soal nominal",
+    "highlightWord": "nominal",
+    "sfxOnEnter": "riser"
+  },
+  "scenes": [
+    {
+      "id": "satu-rekening",
+      "kind": "concept-beat",
+      "durationSec": 5.5,
+      "cameraMove": "push-in",
+      "sfxOnEnter": "whoosh",
+      "payload": {
+        "kicker": "KESALAHAN UMUM",
+        "title": "Semua uang mengendap di satu rekening aktif",
+        "body": "Saat saldo kebutuhan dan jajan bercampur, otak selalu merasa masih aman."
+      }
+    },
+    {
+      "id": "target-awal",
+      "kind": "stat-callout",
+      "durationSec": 5.2,
+      "cameraMove": "pan-left",
+      "sfxOnEnter": "pop",
+      "payload": {
+        "label": "TARGET DANA DARURAT AWAL",
+        "value": "3x",
+        "unit": "biaya hidup bulanan",
+        "comparisonNote": "Tidak harus langsung penuh. Mulai dari 10 persen gaji setiap tanggal gajian.",
+        "barPercent": 65
+      }
+    },
+    {
+      "id": "solusi-pos",
+      "kind": "bridge-solution",
+      "durationSec": 5.5,
+      "cameraMove": "steady-drift",
+      "sfxOnEnter": "tick",
+      "payload": {
+        "problemSummary": "Supaya tidak bocor di minggu kedua:",
+        "solutionLabel": "Pisahkan otomatis sejak hari gajian",
+        "keyPoints": [
+          "Rekening 1 khusus tagihan & kebutuhan wajib",
+          "Rekening 2 khusus dana darurat tanpa kartu ATM",
+          "Catat batas jajan mingguan di tracker sederhana"
+        ]
+      }
+    }
+  ],
+  "audio": {
+    "voiceoverFile": null,
+    "voiceoverVolume": 1.0,
+    "bgmFile": null,
+    "bgmVolume": 0.14,
+    "bgmDuckedVolume": 0.05
+  },
+  "captions": {
+    "source": "inline",
+    "cues": [
+      {
+        "startSec": 0.0,
+        "endSec": 2.6,
+        "text": "Gaji habis bukan cuma soal nominal",
+        "words": [
+          { "word": "Gaji", "startSec": 0.0, "endSec": 0.4 },
+          { "word": "habis", "startSec": 0.4, "endSec": 0.8 },
+          { "word": "bukan", "startSec": 0.8, "endSec": 1.2 },
+          { "word": "cuma", "startSec": 1.2, "endSec": 1.6 },
+          { "word": "soal", "startSec": 1.6, "endSec": 2.0 },
+          { "word": "nominal", "startSec": 2.0, "endSec": 2.6 }
+        ]
+      },
+      {
+        "startSec": 2.8,
+        "endSec": 6.2,
+        "text": "Kalau semua saldo di satu rekening",
+        "words": [
+          { "word": "Kalau", "startSec": 2.8, "endSec": 3.3 },
+          { "word": "semua", "startSec": 3.3, "endSec": 3.9 },
+          { "word": "saldo", "startSec": 3.9, "endSec": 4.5 },
+          { "word": "di", "startSec": 4.5, "endSec": 4.8 },
+          { "word": "satu", "startSec": 4.8, "endSec": 5.4 },
+          { "word": "rekening", "startSec": 5.4, "endSec": 6.2 }
+        ]
+      },
+      {
+        "startSec": 8.4,
+        "endSec": 12.2,
+        "text": "Target awal cukup 3x biaya bulanan",
+        "words": [
+          { "word": "Target", "startSec": 8.4, "endSec": 9.0 },
+          { "word": "awal", "startSec": 9.0, "endSec": 9.5 },
+          { "word": "cukup", "startSec": 9.5, "endSec": 10.1 },
+          { "word": "3x", "startSec": 10.1, "endSec": 10.7 },
+          { "word": "biaya", "startSec": 10.7, "endSec": 11.4 },
+          { "word": "bulanan", "startSec": 11.4, "endSec": 12.2 }
+        ]
+      },
+      {
+        "startSec": 13.6,
+        "endSec": 17.8,
+        "text": "Pisahkan pos sejak hari pertama gajian"
+      },
+      {
+        "startSec": 19.1,
+        "endSec": 22.0,
+        "text": "Cek buku & tracker pilihan di Link Bio"
+      }
+    ]
+  },
+  "affiliateOffer": {
+    "funnelStage": "tofu-education",
+    "ctaType": "link-bio",
+    "ctaDurationSec": 3.5,
+    "ctaHeadline": "Cek rekomendasi buku & tracker di Link Bio",
+    "ctaSubtext": "Kategori: Finansial Pemula",
+    "disclosureText": "Tautan afiliasi",
+    "referenceProductName": "Kurasi Buku & Template Keuangan Dasar"
+  }
+}

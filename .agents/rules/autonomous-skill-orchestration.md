@@ -8,11 +8,16 @@ trigger: always_on
 
 This rule is always active alongside `.agents/rules/task-lifecycle-governance.md`. It defines persistent constraints, skill routing, visual motion guardrails, platform compliance boundaries, and handoff discipline for Reelcraft.
 
-The executable development workflow is defined in:
+The executable workflows are split strictly by intent:
 
-@../workflows/full-chat-workflow.md
+1. **Engineering Mode (building or modifying engine code, schemas, Brand Packs, archetypes, or CLI):**
+   @../workflows/full-chat-workflow.md
+2. **Creator Mode (producing a new video episode from a topic idea or raw brain-dump without modifying engine code):**
+   @../workflows/create-episode.md
 
-When the USER says `Lanjutkan pekerjaan`, `Lanjut`, `Kerjakan berikutnya`, or an equivalent continuation instruction, automatically follow the referenced workflow.
+When the USER asks to create a new video or episode (e.g., `Bikin konten ...`, `Buat video ...`, `/create-episode`), automatically follow `@../workflows/create-episode.md` without creating an engineering `BUNDLE` task spec.
+
+When the USER says `Lanjutkan pekerjaan`, `Lanjut`, `Kerjakan berikutnya`, or requests engine/code changes, automatically follow `@../workflows/full-chat-workflow.md`.
 
 Precedence:
 1. Explicit USER instructions.

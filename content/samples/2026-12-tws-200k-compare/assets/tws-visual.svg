@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320">
+  <rect width="640" height="320" rx="16" fill="#181B22"/>
+  <rect x="44" y="48" width="240" height="224" rx="20" fill="#232834" stroke="#2563EB" stroke-width="3"/>
+  <circle cx="164" cy="136" r="44" fill="#2563EB" fill-opacity="0.2" stroke="#2563EB" stroke-width="4"/>
+  <text x="164" y="144" text-anchor="middle" fill="#F4F4F5" font-family="sans-serif" font-size="22" font-weight="700">OPSI A</text>
+  <text x="164" y="232" text-anchor="middle" fill="#A1A1AA" font-family="monospace" font-size="18">28 JAM | RINGKAS</text>
+
+  <rect x="356" y="48" width="240" height="224" rx="20" fill="#232834" stroke="#EA580C" stroke-width="3"/>
+  <circle cx="476" cy="136" r="44" fill="#EA580C" fill-opacity="0.2" stroke="#EA580C" stroke-width="4"/>
+  <text x="476" y="144" text-anchor="middle" fill="#F4F4F5" font-family="sans-serif" font-size="22" font-weight="700">OPSI B</text>
+  <text x="476" y="232" text-anchor="middle" fill="#A1A1AA" font-family="monospace" font-size="18">40 JAM | BASS</text>
+</svg>

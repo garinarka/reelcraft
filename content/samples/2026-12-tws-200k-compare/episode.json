@@ -1,0 +1,126 @@
+{
+  "schemaVersion": "1.0",
+  "id": "2026-12-tws-200k-compare",
+  "brandId": "studio-slate",
+  "archetype": "vs-comparison",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "provenance": {
+    "voiceoverSource": "human",
+    "ttsProvider": null,
+    "visualSource": "hybrid-real-footage",
+    "productClaimsVerified": true,
+    "notes": "Sample komparasi ilustrasi Opsi A vs Opsi B untuk smoke test archetype vs-comparison."
+  },
+  "hook": {
+    "durationSec": 2.8,
+    "kicker": "KOMPARASI TWS 200 RIBUAN",
+    "headline": "Jangan salah pilih cuma karena lihat 1 spek ini",
+    "highlightWord": "1 spek",
+    "sfxOnEnter": "riser"
+  },
+  "scenes": [
+    {
+      "id": "baterai-total",
+      "kind": "comparison-row",
+      "durationSec": 5.5,
+      "cameraMove": "push-in",
+      "sfxOnEnter": "whoosh",
+      "media": {
+        "type": "image",
+        "file": "assets/tws-visual.svg",
+        "fit": "contain",
+        "muted": true,
+        "captionLabel": "Ilustrasi perbandingan ukuran & daya tahan"
+      },
+      "payload": {
+        "criterion": "Daya Tahan Baterai Total",
+        "left": { "label": "TWS Opsi A", "valueText": "28 Jam", "score": 70 },
+        "right": { "label": "TWS Opsi B", "valueText": "40 Jam", "score": 95 },
+        "winner": "right"
+      }
+    },
+    {
+      "id": "kualitas-mic",
+      "kind": "comparison-row",
+      "durationSec": 4.8,
+      "cameraMove": "pan-right",
+      "sfxOnEnter": "pop",
+      "payload": {
+        "criterion": "Kejernihan Mic Meeting",
+        "left": { "label": "TWS Opsi A", "valueText": "8.4 / 10", "score": 84 },
+        "right": { "label": "TWS Opsi B", "valueText": "7.2 / 10", "score": 72 },
+        "winner": "left"
+      }
+    },
+    {
+      "id": "kesimpulan-jujur",
+      "kind": "verdict-split",
+      "durationSec": 5.4,
+      "cameraMove": "pull-back",
+      "sfxOnEnter": "tick",
+      "payload": {
+        "leftBestFor": "Sering meeting online dan butuh case tipis masuk saku",
+        "rightBestFor": "Butuh baterai super awet dan karakter bass lebih tebal",
+        "honestCaveat": "Di kelas 200 ribuan, keduanya belum punya ANC aktif yang kedap di jalan raya."
+      }
+    }
+  ],
+  "audio": {
+    "voiceoverFile": null,
+    "voiceoverVolume": 1.0,
+    "bgmFile": null,
+    "bgmVolume": 0.14,
+    "bgmDuckedVolume": 0.05
+  },
+  "captions": {
+    "source": "inline",
+    "cues": [
+      {
+        "startSec": 0.0,
+        "endSec": 2.6,
+        "text": "Jangan salah pilih TWS 200 ribuan",
+        "words": [
+          { "word": "Jangan", "startSec": 0.0, "endSec": 0.45 },
+          { "word": "salah", "startSec": 0.45, "endSec": 0.9 },
+          { "word": "pilih", "startSec": 0.9, "endSec": 1.35 },
+          { "word": "TWS", "startSec": 1.35, "endSec": 1.8 },
+          { "word": "200", "startSec": 1.8, "endSec": 2.15 },
+          { "word": "ribuan", "startSec": 2.15, "endSec": 2.6 }
+        ]
+      },
+      {
+        "startSec": 2.9,
+        "endSec": 7.5,
+        "text": "Opsi B unggul jauh di baterai 40 jam"
+      },
+      {
+        "startSec": 8.4,
+        "endSec": 12.6,
+        "text": "Tapi Opsi A lebih bersih buat meeting"
+      },
+      {
+        "startSec": 13.3,
+        "endSec": 18.0,
+        "text": "Pilih sesuai prioritas harian kamu"
+      },
+      {
+        "startSec": 18.6,
+        "endSec": 21.8,
+        "text": "Link daftar TWS pilihan ada di Bio"
+      }
+    ]
+  },
+  "affiliateOffer": {
+    "funnelStage": "mofu-comparison",
+    "ctaType": "link-bio",
+    "ctaDurationSec": 3.5,
+    "ctaHeadline": "Cek daftar TWS 200 ribuan di Link Bio",
+    "ctaSubtext": "Kategori: Audio & Gadget Pilihan",
+    "disclosureText": "Tautan afiliasi",
+    "referenceProductName": "Komparasi TWS 200 Ribuan (Opsi A vs Opsi B)"
+  }
+}
