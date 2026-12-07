@@ -14,7 +14,7 @@ export const PublishManifestSchema = z.object({
   episodeId: EpisodeIdSchema,
   brandId: BrandIdSchema,
   archetype: ArchetypeSchema,
-  renderedAt: z.string().datetime(),
+  renderedAt: z.iso.datetime(),
   videoPath: z.string().min(1),
   durationSec: z.number().positive(),
   resolution: z.string().regex(/^\d+x\d+$/),

@@ -82,7 +82,7 @@ export const BrandPackSchema = z
     const contrast = validateBrandContrast(brand.colors);
     for (const violation of contrast.violations) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: 'custom',
         path: ['colors'],
         message: `WCAG AA contrast failed for ${violation.pair}: ${violation.ratio}:1 (minimum ${violation.required}:1)`,
       });
@@ -90,7 +90,7 @@ export const BrandPackSchema = z
 
     for (const hitPath of findEmDashes(brand)) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: 'custom',
         path: ['brand'],
         message: `Em dash character is forbidden at ${hitPath}`,
       });

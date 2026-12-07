@@ -21,7 +21,7 @@ export const CaptionCueSchema = z
   .superRefine((cue, ctx) => {
     if (cue.endSec <= cue.startSec) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: 'custom',
         path: ['endSec'],
         message: 'Caption cue endSec must be greater than startSec',
       });
@@ -38,7 +38,7 @@ export const CaptionCueSchema = z
       }
       if (current.startSec < cue.startSec - 0.05 || current.endSec > cue.endSec + 0.05) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: 'custom',
           path: ['words', i],
           message: 'Caption word timestamp falls outside parent cue window',
         });
@@ -47,7 +47,7 @@ export const CaptionCueSchema = z
         const previous = cue.words[i - 1];
         if (previous && current.startSec < previous.endSec - 0.05) {
           ctx.addIssue({
-            code: z.ZodIssueCode.custom,
+            code: 'custom',
             path: ['words', i, 'startSec'],
             message: 'Caption word timestamps must not overlap negatively',
           });
@@ -62,7 +62,7 @@ export const CaptionCueListSchema = z.array(CaptionCueSchema).superRefine((cues,
     const current = cues[i];
     if (previous && current && current.startSec < previous.endSec - 0.05) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: 'custom',
         path: [i, 'startSec'],
         message: 'Consecutive caption cues must not overlap beyond 0.05s tolerance',
       });

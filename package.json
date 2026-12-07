@@ -1,6 +1,6 @@
 {
   "name": "reelcraft",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "description": "Multi-niche programmatic short-form video and affiliate content engine (Remotion + BangMotion)",
@@ -15,6 +15,7 @@
     "validate:brands": "tsx scripts/validate-brands.ts",
     "render": "tsx scripts/render-episode.ts",
     "tts": "tsx scripts/tts-generate.ts",
+    "captions:sync": "tsx scripts/sync-captions.ts",
     "sfx:generate": "tsx scripts/generate-base-sfx.ts",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
@@ -27,12 +28,13 @@
   "dependencies": {
     "@remotion/bundler": "4.0.548",
     "@remotion/cli": "4.0.548",
+    "@remotion/google-fonts": "4.0.548",
     "@remotion/media-utils": "4.0.548",
     "@remotion/renderer": "4.0.548",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "remotion": "4.0.548",
-    "zod": "^3.24.2"
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@eslint/js": "^9.20.0",

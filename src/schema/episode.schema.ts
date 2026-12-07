@@ -42,7 +42,7 @@ export const ProvenanceSchema = z
   .superRefine((provenance, ctx) => {
     if (provenance.voiceoverSource !== 'human' && !provenance.ttsProvider) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: 'custom',
         path: ['ttsProvider'],
         message: 'ttsProvider is required when voiceoverSource is tts or hybrid',
       });
@@ -231,14 +231,14 @@ export const EpisodeSchema = z
       }
       if (!allowedKinds.has(scene.kind)) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: 'custom',
           path: ['scenes', i, 'kind'],
           message: `Scene kind "${scene.kind}" is not compatible with archetype "${episode.archetype}"`,
         });
       }
       if (seenSceneIds.has(scene.id)) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: 'custom',
           path: ['scenes', i, 'id'],
           message: `Duplicate scene id "${scene.id}"`,
         });
@@ -249,7 +249,7 @@ export const EpisodeSchema = z
     const totalSec = computePlannedDurationSec(episode);
     if (totalSec < 10 || totalSec > 90) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: 'custom',
         path: ['scenes'],
         message: `Total planned episode duration (${totalSec}s) must be between 10s and 90s`,
       });
@@ -257,7 +257,7 @@ export const EpisodeSchema = z
 
     for (const hitPath of findEmDashes(episode)) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: 'custom',
         path: ['episode'],
         message: `Em dash character is forbidden at ${hitPath}`,
       });
