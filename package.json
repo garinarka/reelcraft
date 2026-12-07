@@ -1,6 +1,6 @@
 {
   "name": "reelcraft",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
   "description": "Multi-niche programmatic short-form video and affiliate content engine (Remotion + BangMotion)",
@@ -8,13 +8,21 @@
     "node": ">=20.0.0"
   },
   "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "new:episode": "tsx scripts/new-episode.ts",
+    "validate:episode": "tsx scripts/validate-episode.ts",
+    "validate:all": "tsx scripts/validate-episode.ts --all",
+    "validate:brands": "tsx scripts/validate-brands.ts",
+    "render": "tsx scripts/render-episode.ts",
+    "tts": "tsx scripts/tts-generate.ts",
+    "sfx:generate": "tsx scripts/generate-base-sfx.ts",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "validate:brands": "tsx scripts/validate-brands.ts",
+    "verify:stills": "tsx scripts/verify-stills.ts",
     "verify:hygiene": "tsx scripts/verify-hygiene.ts",
-    "verify": "npm run typecheck && npm run lint && npm run validate:brands && npm run test && npm run verify:hygiene"
+    "verify": "npm run typecheck && npm run lint && npm run validate:all && npm run test && npm run verify:stills && npm run verify:hygiene"
   },
   "dependencies": {
     "@remotion/bundler": "4.0.548",
