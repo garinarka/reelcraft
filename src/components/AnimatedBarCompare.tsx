@@ -71,22 +71,22 @@ export const AnimatedBarCompare: React.FC<AnimatedBarCompareProps> = ({
   ];
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 36, width: '100%' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 24, width: '100%' }}>
       <div
         style={{
           opacity: headerSpring,
-          transform: `translateY(${(1 - headerSpring) * 18}px)`,
+          transform: `translateY(${(1 - headerSpring) * 14}px)`,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
           borderBottom: `1px solid ${brand.colors.inkPrimary}24`,
-          paddingBottom: 16,
+          paddingBottom: 12,
         }}
       >
         <span
           style={{
             fontFamily: brand.typography.displayFont,
-            fontSize: 48,
+            fontSize: 38,
             fontWeight: 700,
             color: brand.colors.inkPrimary,
           }}
@@ -123,7 +123,7 @@ export const AnimatedBarCompare: React.FC<AnimatedBarCompareProps> = ({
                 <span
                   style={{
                     fontFamily: brand.typography.bodyFont,
-                    fontSize: 38,
+                    fontSize: 32,
                     fontWeight: 700,
                     color: brand.colors.inkPrimary,
                   }}
@@ -138,7 +138,7 @@ export const AnimatedBarCompare: React.FC<AnimatedBarCompareProps> = ({
               <span
                 style={{
                   fontFamily: brand.typography.monoFont,
-                  fontSize: 40,
+                  fontSize: 34,
                   fontWeight: 700,
                   fontVariantNumeric: 'tabular-nums',
                   color,

@@ -1,18 +1,23 @@
 import React from 'react';
 import { Sequence, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { useBrand } from '../brands/BrandContext.js';
+import { toStaticAssetPath } from '../components/AudioMixer.js';
 import { CtaEndCard } from '../components/CtaEndCard.js';
+import { DiagonalWipe } from '../components/DiagonalWipe.js';
 import { HybridMediaLayer } from '../components/HybridMediaLayer.js';
 import { KineticHeadline } from '../components/KineticHeadline.js';
-import { toStaticAssetPath } from '../components/AudioMixer.js';
-import { SAFE_ZONE, STAGE_BANDS } from '../motion/safe-zone.js';
+import { StepIndicator } from '../components/StepIndicator.js';
+import { TactileCard } from '../components/TactileCard.js';
+import { STAGE_INNER, STAGE_INSET } from '../motion/safe-zone.js';
 import { enterSpring, exitFactor, staggerFrame } from '../motion/springs.js';
 import type { EpisodeTimeline } from '../motion/timeline.js';
 import type { Episode, SceneBeat } from '../schema/episode.schema.js';
+import type { VisualStyleId } from '../schema/style.schema.js';
 
 export interface ArchetypeProps {
   episode: Episode;
   timeline: EpisodeTimeline;
+  visualStyle: VisualStyleId;
 }
 
 const StageBox: React.FC<{ children: React.ReactNode; durationInFrames: number }> = ({
@@ -20,20 +25,21 @@ const StageBox: React.FC<{ children: React.ReactNode; durationInFrames: number }
   durationInFrames,
 }) => {
   const frame = useCurrentFrame();
-  const fadeOut = exitFactor({ frame, durationInFrames, exitFrames: 6 });
+  const fadeOut = exitFactor({ frame, durationInFrames, exitFrames: 5 });
 
   return (
     <div
       style={{
         position: 'absolute',
-        left: SAFE_ZONE.left,
-        top: STAGE_BANDS.main.top,
-        width: SAFE_ZONE.width,
-        height: STAGE_BANDS.main.height,
+        left: STAGE_INSET,
+        top: 108,
+        width: STAGE_INNER.width,
+        height: 784,
+        boxSizing: 'border-box',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'center',
-        gap: 32,
+        gap: 24,
         opacity: fadeOut,
       }}
     >
@@ -42,15 +48,19 @@ const StageBox: React.FC<{ children: React.ReactNode; durationInFrames: number }
   );
 };
 
-const ExplainerScene: React.FC<{ scene: SceneBeat; durationInFrames: number }> = ({
-  scene,
-  durationInFrames,
-}) => {
+const ExplainerScene: React.FC<{
+  scene: SceneBeat;
+  sceneIndex: number;
+  totalScenes: number;
+  durationInFrames: number;
+  visualStyle: VisualStyleId;
+}> = ({ scene, sceneIndex, totalScenes, durationInFrames, visualStyle }) => {
   const brand = useBrand();
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
   const mediaSrc = scene.media ? staticFile(toStaticAssetPath(scene.media.file)) : null;
+  const align = visualStyle === 'clean-showcase' ? 'center' : 'left';
 
   if (scene.kind === 'concept-beat') {
     const bodySpring = enterSpring({
@@ -61,57 +71,70 @@ const ExplainerScene: React.FC<{ scene: SceneBeat; durationInFrames: number }> =
     });
 
     return (
-      <StageBox durationInFrames={durationInFrames}>
-        <KineticHeadline
-          kicker={scene.payload.kicker}
-          headline={scene.payload.title}
-          size="section"
-        />
-
-        {scene.payload.highlightStat ? (
-          <div
-            style={{
-              fontFamily: brand.typography.monoFont,
-              fontSize: 78,
-              fontWeight: 800,
-              fontVariantNumeric: 'tabular-nums',
-              color: brand.colors.accentPrimary,
-              opacity: bodySpring,
-              transform: `translateY(${(1 - bodySpring) * 20}px)`,
-            }}
-          >
-            {scene.payload.highlightStat}
-          </div>
-        ) : null}
-
-        <p
-          style={{
-            margin: 0,
-            fontFamily: brand.typography.bodyFont,
-            fontSize: 40,
-            lineHeight: 1.4,
-            color: brand.colors.inkSecondary,
-            borderLeft: `4px solid ${brand.colors.accentPrimary}`,
-            paddingLeft: 24,
-            opacity: bodySpring,
-            transform: `translateY(${(1 - bodySpring) * 18}px)`,
-          }}
-        >
-          {scene.payload.body}
-        </p>
-
-        {scene.media && mediaSrc ? (
-          <HybridMediaLayer
-            type={scene.media.type}
-            src={mediaSrc}
-            fit={scene.media.fit}
-            startFromSec={scene.media.startFromSec}
-            muted={scene.media.muted}
-            captionLabel={scene.media.captionLabel}
-            height={300}
+      <>
+        <StageBox durationInFrames={durationInFrames}>
+          <StepIndicator
+            visualStyle={visualStyle}
+            currentStep={sceneIndex + 1}
+            totalSteps={totalScenes}
+            stepLabel={scene.payload.kicker}
           />
-        ) : null}
-      </StageBox>
+
+          <TactileCard
+            visualStyle={visualStyle}
+            headerTag={scene.payload.kicker}
+            headerMeta={`0${sceneIndex + 1} / 0${totalScenes}`}
+          >
+            <KineticHeadline headline={scene.payload.title} size="section" align={align} />
+
+            {scene.payload.highlightStat ? (
+              <div
+                style={{
+                  fontFamily: brand.typography.monoFont,
+                  fontSize: 70,
+                  fontWeight: 800,
+                  fontVariantNumeric: 'tabular-nums',
+                  color: brand.colors.accentPrimary,
+                  textAlign: align,
+                  opacity: bodySpring,
+                }}
+              >
+                {scene.payload.highlightStat}
+              </div>
+            ) : null}
+
+            <p
+              style={{
+                margin: 0,
+                fontFamily: brand.typography.bodyFont,
+                fontSize: 34,
+                lineHeight: 1.4,
+                color: brand.colors.inkSecondary,
+                borderLeft: align === 'left' ? `4px solid ${brand.colors.accentPrimary}` : undefined,
+                paddingLeft: align === 'left' ? 18 : 0,
+                textAlign: align,
+                opacity: bodySpring,
+                transform: `translateY(${(1 - bodySpring) * 14}px)`,
+              }}
+            >
+              {scene.payload.body}
+            </p>
+
+            {scene.media && mediaSrc ? (
+              <HybridMediaLayer
+                type={scene.media.type}
+                src={mediaSrc}
+                fit={scene.media.fit}
+                startFromSec={scene.media.startFromSec}
+                muted={scene.media.muted}
+                captionLabel={scene.media.captionLabel}
+                height={260}
+              />
+            ) : null}
+          </TactileCard>
+        </StageBox>
+        <DiagonalWipe visualStyle={visualStyle} />
+      </>
     );
   }
 
@@ -131,165 +154,210 @@ const ExplainerScene: React.FC<{ scene: SceneBeat; durationInFrames: number }> =
     const barTarget = scene.payload.barPercent ?? 0;
 
     return (
-      <StageBox durationInFrames={durationInFrames}>
-        <span
-          style={{
-            fontFamily: brand.typography.monoFont,
-            fontSize: 28,
-            fontWeight: 700,
-            letterSpacing: '0.08em',
-            textTransform: 'uppercase',
-            color: brand.colors.inkSecondary,
-          }}
-        >
-          {scene.payload.label}
-        </span>
+      <>
+        <StageBox durationInFrames={durationInFrames}>
+          <StepIndicator
+            visualStyle={visualStyle}
+            currentStep={sceneIndex + 1}
+            totalSteps={totalScenes}
+            stepLabel="DATA"
+          />
 
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'baseline',
-            gap: 20,
-            opacity: numSpring,
-            transform: `translateY(${(1 - numSpring) * 28}px)`,
-          }}
-        >
-          <span
-            style={{
-              fontFamily: brand.typography.displayFont,
-              fontSize: 136,
-              fontWeight: 800,
-              lineHeight: 1,
-              fontVariantNumeric: 'tabular-nums',
-              color: brand.colors.accentPrimary,
-            }}
-          >
-            {scene.payload.value}
-          </span>
-          {scene.payload.unit ? (
-            <span
-              style={{
-                fontFamily: brand.typography.bodyFont,
-                fontSize: 40,
-                fontWeight: 600,
-                color: brand.colors.inkPrimary,
-              }}
-            >
-              {scene.payload.unit}
-            </span>
-          ) : null}
-        </div>
-
-        {scene.payload.barPercent !== undefined ? (
-          <div
-            style={{
-              width: '100%',
-              height: 22,
-              backgroundColor: `${brand.colors.inkPrimary}1A`,
-              borderRadius: 4,
-              overflow: 'hidden',
-            }}
+          <TactileCard
+            visualStyle={visualStyle}
+            headerTag={scene.payload.label}
+            headerMeta={barTarget > 0 ? `${Math.round(barTarget * numSpring)}%` : undefined}
           >
             <div
               style={{
-                width: `${(barTarget * numSpring).toFixed(2)}%`,
-                height: '100%',
-                backgroundColor: brand.colors.accentPrimary,
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'baseline',
+                justifyContent: align === 'center' ? 'center' : 'flex-start',
+                gap: 16,
+                opacity: numSpring,
+                transform: `translateY(${(1 - numSpring) * 20}px)`,
               }}
-            />
-          </div>
-        ) : null}
+            >
+              <span
+                style={{
+                  fontFamily: brand.typography.displayFont,
+                  fontSize: 118,
+                  fontWeight: 800,
+                  lineHeight: 1,
+                  fontVariantNumeric: 'tabular-nums',
+                  color: brand.colors.accentPrimary,
+                }}
+              >
+                {scene.payload.value}
+              </span>
+              {scene.payload.unit ? (
+                <span
+                  style={{
+                    fontFamily: brand.typography.bodyFont,
+                    fontSize: 34,
+                    fontWeight: 700,
+                    color: brand.colors.inkPrimary,
+                  }}
+                >
+                  {scene.payload.unit}
+                </span>
+              ) : null}
+            </div>
 
-        {scene.payload.comparisonNote ? (
-          <p
-            style={{
-              margin: 0,
-              fontFamily: brand.typography.bodyFont,
-              fontSize: 38,
-              lineHeight: 1.4,
-              color: brand.colors.inkSecondary,
-              opacity: noteSpring,
-              transform: `translateY(${(1 - noteSpring) * 16}px)`,
-            }}
-          >
-            {scene.payload.comparisonNote}
-          </p>
-        ) : null}
-      </StageBox>
+            {scene.payload.barPercent !== undefined ? (
+              <div
+                style={{
+                  width: '100%',
+                  height: 22,
+                  backgroundColor: `${brand.colors.inkPrimary}16`,
+                  borderRadius: 8,
+                  border:
+                    visualStyle === 'neo-window'
+                      ? `2px solid ${brand.colors.inkPrimary}`
+                      : undefined,
+                  overflow: 'hidden',
+                  boxSizing: 'border-box',
+                }}
+              >
+                <div
+                  style={{
+                    width: `${(barTarget * numSpring).toFixed(2)}%`,
+                    height: '100%',
+                    backgroundColor: brand.colors.accentPrimary,
+                  }}
+                />
+              </div>
+            ) : null}
+
+            {scene.payload.comparisonNote ? (
+              <p
+                style={{
+                  margin: 0,
+                  fontFamily: brand.typography.bodyFont,
+                  fontSize: 32,
+                  lineHeight: 1.4,
+                  color: brand.colors.inkSecondary,
+                  textAlign: align,
+                  opacity: noteSpring,
+                }}
+              >
+                {scene.payload.comparisonNote}
+              </p>
+            ) : null}
+          </TactileCard>
+        </StageBox>
+        <DiagonalWipe visualStyle={visualStyle} />
+      </>
     );
   }
 
   if (scene.kind === 'bridge-solution') {
     return (
-      <StageBox durationInFrames={durationInFrames}>
-        <p
-          style={{
-            margin: 0,
-            fontFamily: brand.typography.bodyFont,
-            fontSize: 36,
-            color: brand.colors.inkSecondary,
-          }}
-        >
-          {scene.payload.problemSummary}
-        </p>
+      <>
+        <StageBox durationInFrames={durationInFrames}>
+          <StepIndicator
+            visualStyle={visualStyle}
+            currentStep={sceneIndex + 1}
+            totalSteps={totalScenes}
+            stepLabel="SOLUSI"
+          />
 
-        <KineticHeadline headline={scene.payload.solutionLabel} size="section" />
+          <TactileCard
+            visualStyle={visualStyle}
+            headerTag="LANGKAH PRAKTIS"
+            headerMeta={`${scene.payload.keyPoints.length} POIN`}
+          >
+            <p
+              style={{
+                margin: 0,
+                fontFamily: brand.typography.bodyFont,
+                fontSize: 28,
+                color: brand.colors.inkSecondary,
+              }}
+            >
+              {scene.payload.problemSummary}
+            </p>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-          {scene.payload.keyPoints.map((point, idx) => {
-            const pSpring = enterSpring({
-              frame,
-              fps,
-              profile: brand.motion.profile,
-              delayFrames: staggerFrame(idx + 2, 5),
-            });
-            return (
-              <div
-                key={point}
-                style={{
-                  display: 'flex',
-                  alignItems: 'flex-start',
-                  gap: 18,
-                  borderTop: `1px solid ${brand.colors.inkPrimary}1F`,
-                  paddingTop: 18,
-                  opacity: pSpring,
-                  transform: `translateY(${(1 - pSpring) * 16}px)`,
-                }}
-              >
-                <span
-                  style={{
-                    fontFamily: brand.typography.monoFont,
-                    fontSize: 28,
-                    fontWeight: 700,
-                    fontVariantNumeric: 'tabular-nums',
-                    color: brand.colors.accentPrimary,
-                  }}
-                >
-                  0{idx + 1}
-                </span>
-                <span
-                  style={{
-                    fontFamily: brand.typography.bodyFont,
-                    fontSize: 38,
-                    fontWeight: 600,
-                    lineHeight: 1.3,
-                    color: brand.colors.inkPrimary,
-                  }}
-                >
-                  {point}
-                </span>
-              </div>
-            );
-          })}
-        </div>
-      </StageBox>
+            <KineticHeadline headline={scene.payload.solutionLabel} size="section" align={align} />
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+              {scene.payload.keyPoints.map((point, idx) => {
+                const pSpring = enterSpring({
+                  frame,
+                  fps,
+                  profile: brand.motion.profile,
+                  delayFrames: staggerFrame(idx + 2, 4),
+                });
+                return (
+                  <div
+                    key={point}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 16,
+                      padding: '12px 16px',
+                      borderRadius: 10,
+                      backgroundColor: brand.colors.canvas,
+                      border:
+                        visualStyle === 'neo-window'
+                          ? `2px solid ${brand.colors.inkPrimary}`
+                          : `1px solid ${brand.colors.inkPrimary}1E`,
+                      opacity: pSpring,
+                      transform: `translateY(${(1 - pSpring) * 14}px)`,
+                    }}
+                  >
+                    <span
+                      style={{
+                        width: 38,
+                        height: 38,
+                        borderRadius: 8,
+                        backgroundColor: brand.colors.accentPrimary,
+                        color: '#FFFFFF',
+                        fontFamily: brand.typography.monoFont,
+                        fontSize: 22,
+                        fontWeight: 800,
+                        fontVariantNumeric: 'tabular-nums',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        flexShrink: 0,
+                      }}
+                    >
+                      0{idx + 1}
+                    </span>
+                    <span
+                      style={{
+                        fontFamily: brand.typography.bodyFont,
+                        fontSize: 30,
+                        fontWeight: 600,
+                        lineHeight: 1.28,
+                        color: brand.colors.inkPrimary,
+                      }}
+                    >
+                      {point}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </TactileCard>
+        </StageBox>
+        <DiagonalWipe visualStyle={visualStyle} />
+      </>
     );
   }
 
   return null;
 };
 
-export const ExplainerHook: React.FC<ArchetypeProps> = ({ episode, timeline }) => {
+export const ExplainerHook: React.FC<ArchetypeProps> = ({
+  episode,
+  timeline,
+  visualStyle,
+}) => {
+  const align = visualStyle === 'clean-showcase' ? 'center' : 'left';
+
   return (
     <>
       <Sequence
@@ -297,18 +365,30 @@ export const ExplainerHook: React.FC<ArchetypeProps> = ({ episode, timeline }) =
         durationInFrames={timeline.hookWindow.durationInFrames}
       >
         <StageBox durationInFrames={timeline.hookWindow.durationInFrames}>
-          <KineticHeadline
-            kicker={episode.hook.kicker}
-            headline={episode.hook.headline}
-            highlightWord={episode.hook.highlightWord}
-            size="hook"
-          />
+          <TactileCard
+            visualStyle={visualStyle}
+            headerTag={episode.hook.kicker}
+            headerMeta="00"
+          >
+            <KineticHeadline
+              headline={episode.hook.headline}
+              highlightWord={episode.hook.highlightWord}
+              size="hook"
+              align={align}
+            />
+          </TactileCard>
         </StageBox>
       </Sequence>
 
       {timeline.sceneWindows.map((win) => (
         <Sequence key={win.id} from={win.startFrame} durationInFrames={win.durationInFrames}>
-          <ExplainerScene scene={win.scene} durationInFrames={win.durationInFrames} />
+          <ExplainerScene
+            scene={win.scene}
+            sceneIndex={win.index}
+            totalScenes={timeline.sceneWindows.length}
+            durationInFrames={win.durationInFrames}
+            visualStyle={visualStyle}
+          />
         </Sequence>
       ))}
 
@@ -316,7 +396,8 @@ export const ExplainerHook: React.FC<ArchetypeProps> = ({ episode, timeline }) =
         from={timeline.ctaWindow.startFrame}
         durationInFrames={timeline.ctaWindow.durationInFrames}
       >
-        <CtaEndCard offer={episode.affiliateOffer} />
+        <CtaEndCard offer={episode.affiliateOffer} visualStyle={visualStyle} />
+        <DiagonalWipe visualStyle={visualStyle} />
       </Sequence>
     </>
   );

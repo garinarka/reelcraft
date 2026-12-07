@@ -8,6 +8,7 @@ export interface KineticHeadlineProps {
   headline: string;
   highlightWord?: string;
   size?: 'hook' | 'section';
+  align?: 'left' | 'center';
   delayFrames?: number;
 }
 
@@ -16,6 +17,7 @@ export const KineticHeadline: React.FC<KineticHeadlineProps> = ({
   headline,
   highlightWord,
   size = 'hook',
+  align = 'left',
   delayFrames = 0,
 }) => {
   const brand = useBrand();
@@ -31,15 +33,23 @@ export const KineticHeadline: React.FC<KineticHeadlineProps> = ({
 
   const words = headline.trim().split(/\s+/);
   const highlightLower = highlightWord?.trim().toLowerCase();
-  const fontSize = size === 'hook' ? 84 : 62;
+  const fontSize = size === 'hook' ? 74 : 52;
+  const isCentered = align === 'center';
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: isCentered ? 'center' : 'flex-start',
+        gap: 18,
+      }}
+    >
       {kicker ? (
         <div
           style={{
             opacity: kickerProgress,
-            transform: `translateY(${(1 - kickerProgress) * 16}px)`,
+            transform: `translateY(${(1 - kickerProgress) * 14}px)`,
             display: 'inline-flex',
             alignItems: 'center',
             gap: 12,
@@ -47,7 +57,7 @@ export const KineticHeadline: React.FC<KineticHeadlineProps> = ({
         >
           <span
             style={{
-              width: 28,
+              width: 24,
               height: 3,
               backgroundColor: brand.colors.accentPrimary,
               display: 'inline-block',
@@ -56,7 +66,7 @@ export const KineticHeadline: React.FC<KineticHeadlineProps> = ({
           <span
             style={{
               fontFamily: brand.typography.monoFont,
-              fontSize: 26,
+              fontSize: 24,
               fontWeight: 700,
               letterSpacing: '0.08em',
               textTransform: 'uppercase',
@@ -72,8 +82,9 @@ export const KineticHeadline: React.FC<KineticHeadlineProps> = ({
         style={{
           display: 'flex',
           flexWrap: 'wrap',
-          columnGap: 18,
-          rowGap: 10,
+          justifyContent: isCentered ? 'center' : 'flex-start',
+          columnGap: 16,
+          rowGap: 8,
           fontFamily: brand.typography.displayFont,
           fontSize,
           fontWeight: 700,
@@ -92,7 +103,7 @@ export const KineticHeadline: React.FC<KineticHeadlineProps> = ({
           const isHighlighted =
             Boolean(highlightLower) &&
             (word.toLowerCase().includes(highlightLower!) ||
-              highlightLower!.includes(cleanWord) && cleanWord.length > 1);
+              (highlightLower!.includes(cleanWord) && cleanWord.length > 1));
 
           const wipePercent = isHighlighted
             ? interpolate(wordSpring, [0.35, 1], [0, 100], {
@@ -114,7 +125,7 @@ export const KineticHeadline: React.FC<KineticHeadlineProps> = ({
                 style={{
                   position: 'relative',
                   display: 'inline-block',
-                  transform: `translateY(${(1 - wordSpring) * 44}px)`,
+                  transform: `translateY(${(1 - wordSpring) * 40}px)`,
                   opacity: wordSpring,
                   color: isHighlighted ? brand.colors.accentPrimary : brand.colors.inkPrimary,
                 }}

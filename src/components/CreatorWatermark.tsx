@@ -9,19 +9,21 @@ export interface CreatorWatermarkProps {
   sceneIndex?: number;
   modeOverride?: WatermarkMode;
   labelOverride?: string;
+  reserveTopChrome?: boolean;
 }
 
 export const CreatorWatermark: React.FC<CreatorWatermarkProps> = ({
   sceneIndex = 0,
   modeOverride,
   labelOverride,
+  reserveTopChrome = false,
 }) => {
   const brand = useBrand();
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
   const mode = modeOverride ?? brand.watermark.mode;
-  const anchor = getWatermarkAnchor(mode, sceneIndex);
+  const anchor = getWatermarkAnchor(mode, sceneIndex, reserveTopChrome);
   if (!anchor) {
     return null;
   }

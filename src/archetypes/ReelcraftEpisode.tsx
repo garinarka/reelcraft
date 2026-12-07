@@ -3,6 +3,7 @@ import { useCurrentFrame, useVideoConfig } from 'remotion';
 import { BrandProvider, getBrandPack } from '../brands/index.js';
 import { AudioMixer } from '../components/AudioMixer.js';
 import { DynamicCaptions } from '../components/DynamicCaptions.js';
+import { TopWindowBar } from '../components/TopWindowBar.js';
 import { CameraStage } from '../motion/CameraStage.js';
 import {
   buildEpisodeTimeline,
@@ -38,9 +39,18 @@ export const ReelcraftEpisode: React.FC<ReelcraftEpisodeProps> = ({
     return episode.captions.source === 'inline' ? episode.captions.cues : [];
   }, [episode.captions, resolvedCaptions]);
 
+  const visualStyle = episode.visualStyle;
   const activeSceneIndex = getActiveSceneIndex(frame, timeline);
   const activeCameraMove = getActiveCameraMove(frame, timeline);
   const progress = Math.min(1, frame / Math.max(1, durationInFrames - 1));
+  const usesTopWindowBar = visualStyle === 'neo-window';
+
+  const hudOverlay = (
+    <>
+      {usesTopWindowBar ? <TopWindowBar topicLabel={episode.hook.kicker} /> : null}
+      <DynamicCaptions cues={cues} visualStyle={visualStyle} />
+    </>
+  );
 
   return (
     <BrandProvider brand={brand}>
@@ -50,16 +60,17 @@ export const ReelcraftEpisode: React.FC<ReelcraftEpisodeProps> = ({
         sceneIndex={activeSceneIndex}
         episodeProgress={progress}
         showSafeZone={showSafeZone}
+        reserveTopChrome={usesTopWindowBar}
+        hudOverlay={hudOverlay}
       >
         {episode.archetype === 'explainer-hook' ? (
-          <ExplainerHook episode={episode} timeline={timeline} />
+          <ExplainerHook episode={episode} timeline={timeline} visualStyle={visualStyle} />
         ) : episode.archetype === 'vs-comparison' ? (
-          <VsComparison episode={episode} timeline={timeline} />
+          <VsComparison episode={episode} timeline={timeline} visualStyle={visualStyle} />
         ) : (
-          <SpecBreakdown episode={episode} timeline={timeline} />
+          <SpecBreakdown episode={episode} timeline={timeline} visualStyle={visualStyle} />
         )}
 
-        <DynamicCaptions cues={cues} />
         <AudioMixer
           audio={episode.audio}
           cues={cues}
