@@ -2,7 +2,7 @@
 
 **Document Type:** AI Session Recovery Guide
 **Authority:** Non-authoritative
-**Current Phase:** Phase 3.6 - Production Readiness Polish (`v0.3.0`, `BUNDLE-005` VERIFIED DONE - Ready for Daily Production Publishing)
+**Current Phase:** Phase 4.1 - Serial Chat Thriller Engine & Part 1 ("Dua Aku") (`BUNDLE-006` VERIFIED DONE)
 
 > This file exists so any new human or AI session can recover exact project state
 > from the repository instead of relying on chat history.
@@ -64,3 +64,7 @@ Do not reconstruct requirements from memory or chat transcripts when repository 
 ### Checkpoint 005 - BUNDLE-005 Production Readiness Polish `v0.3.0` Verified Done (2026-12-07)
 - **Outcome:** Loaded authentic Google Fonts (`Fraunces`, `Plus Jakarta Sans`, `Space Grotesk`, `Inter`, `JetBrains Mono`) via `@remotion/google-fonts@4.0.548`, added auto-audio duration sync (`buildEpisodeTimeline` + `getAudioDurationInSeconds` in `src/Root.tsx`), built `.srt`/`.vtt` parser (`src/schema/subtitle-parser.ts`) + `npm run captions:sync` + auto-`captions.json` in `edge-tts`, pinned `zod@4.6.7` eliminating Remotion CLI version-mismatch warnings, bumped package version to `0.3.0`, and verified 48/48 unit tests + 12/12 PNG stills with real Google Fonts + zero CLI warnings.
 - **Blocked / Waiting On:** Human push to `origin/main`; Reelcraft `v0.3.0` is ready for daily Creator Mode publishing.
+
+### Checkpoint 006 - BUNDLE-006 Serial Chat Thriller Engine & Part 1 ("Dua Aku") Verified Done (2026-12-07)
+- **Outcome:** Implemented vertical 9:16 serial chat-thriller module (`src/schema/serial-chat.schema.ts`, `src/serial-chat/**`, `SerialChatPart` in `src/Root.tsx`, `scripts/generate-serial-sfx.ts`, `scripts/tts-serial.ts`, `scripts/render-serial.ts`, `scripts/lib/render-profile.ts`) and executed Part 1 ("Dua Aku") of *Notifikasi dari Nomor Sendiri* (`content/serials/notifikasi-nomor-sendiri/part-1.json`, `part-1-audio-cues.md`, 8 procedural thriller WAV stems + 3 synced Indonesian ElevenLabs VO clips with behind-door acoustic filter). Verified 53/53 unit tests, 12/12 existing stills + 8/8 Part 1 stills visually inspected (including exact 12-frame `"22.00"` window reflection at frames `1230..1241`), fast RAM-safe MP4 render (`54.1s` draft / `88.4s` Full HD `4.79 MB`) + `publish-manifest.json`, and zero em dashes.
+- **Blocked / Waiting On:** Human SSH-signed local commit (and optional push) + go-ahead for Part 2 ("Yang di Lorong").

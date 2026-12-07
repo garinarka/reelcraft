@@ -20,6 +20,7 @@
 - `QA`: Sample episodes, visual smoke checks, and MVP readiness verification
 - `STYLE`: Orthogonal visual style presets and zero-overflow containment
 - `POLISH`: Production-readiness polish (real typography, audio/subtitle sync, CLI hygiene)
+- `SERIAL`: Vertical 9:16 serialized chat-thriller Remotion compositions and procedural audio stems
 
 ## 2. Backlog States
 
@@ -77,6 +78,9 @@
 | `POLISH-001` | Phase 3.6 | P1 | `COMPLETE` | Real Google Fonts bundling & loading (`Fraunces`, `Plus Jakarta Sans`, `Space Grotesk`, `Inter`, `JetBrains Mono`) via `@remotion/google-fonts@4.0.548` | `FR-004`, `DESIGN.md` |
 | `POLISH-002` | Phase 3.6 | P1 | `COMPLETE` | Auto-audio duration sync (`buildEpisodeTimeline` + `getAudioDurationInSeconds`), `.srt`/`.vtt` parser (`npm run captions:sync`), and auto-captions in `edge-tts` | `FR-002`, `FR-015`, `FR-017`, `FR-022` |
 | `POLISH-003` | Phase 3.6 | P1 | `COMPLETE` | Pin `zod@4.6.7`, migrate Zod v4 schema APIs, eliminate Remotion CLI version-mismatch warnings, and add parser/timeline unit tests | `NFR-003`, `NFR-004`, `ADR-0005` |
+| `SERIAL-001` | Phase 4.1 | P1 | `COMPLETE` | Canonical `SerialPartSchema` Zod contract (`src/schema/serial-chat.schema.ts`) and Part 1 ("Dua Aku") validated scene JSON (`part-1.json`) | `FR-002`, `FR-008`, `FR-009`, `ADR-0005` |
+| `SERIAL-002` | Phase 4.1 | P1 | `COMPLETE` | Reusable `src/serial-chat/` Remotion components (`ChatBubble`, `TypingIndicator`, `GlitchOverlay`, `PhoneShakeStage`, `ClockHud`, `WordSubtitle`, `RoomBackdrop`), `SerialChatPart` in `src/Root.tsx`, and `render:serial` CLI | `FR-001`, `FR-010`, `FR-012`, `ADR-0001`, `ADR-0002` |
+| `SERIAL-003` | Phase 4.1 | P1 | `COMPLETE` | Part 1 SFX & drone cue sheet (`part-1-audio-cues.md`), procedural thriller WAV generator (`sfx:serial`), Indonesian preview TTS clips, and `tests/serial-chat.test.ts` | `FR-015`, `FR-018`, `FR-019`, `COMP-003`, `ADR-0004` |
 | `V1-001` | Phase 4 | P2 | `DEFERRED` | Local Whisper / forced-alignment CLI for automatic Human VO word timestamps | `ADR-0004`, `SCOPE.md` |
 | `V1-002` | Phase 4 | P2 | `DEFERRED` | Additional Brand Packs (`clean-botanical` skincare/wellness) & archetypes (`myth-vs-fact`, `top-3-curated`) | `ADR-0003`, `SCOPE.md` |
 | `V1-003` | Phase 4 | P2 | `DEFERRED` | Sequential local batch render queue (`render:batch`) | `ADR-0006`, `SCOPE.md` |
