@@ -5,8 +5,10 @@ import {
   ArchetypeSchema,
   EpisodeIdSchema,
   EpisodeSchema,
+  VisualStyleIdSchema,
   type Archetype,
 } from '../src/schema/index.js';
+import { listVisualStyleIds } from '../src/styles/index.js';
 
 function parseFlag(args: string[], prefix: string): string | undefined {
   const match = args.find((arg) => arg.startsWith(prefix));
@@ -107,10 +109,11 @@ function main(): void {
   const episodeId = args.find((arg) => !arg.startsWith('--'));
   const brandId = parseFlag(args, '--brand=') ?? 'editorial-paper';
   const archetypeRaw = parseFlag(args, '--archetype=') ?? 'explainer-hook';
+  const styleRaw = parseFlag(args, '--style=') ?? 'neo-window';
 
   if (!episodeId) {
     console.error(
-      `Usage: npm run new:episode -- <episode-id> --brand=<${listBrandPackIds().join('|')}> --archetype=<explainer-hook|vs-comparison|spec-breakdown>`,
+      `Usage: npm run new:episode -- <episode-id> --brand=<${listBrandPackIds().join('|')}> --archetype=<explainer-hook|vs-comparison|spec-breakdown> --style=<${listVisualStyleIds().join('|')}>`,
     );
     process.exit(1);
   }
@@ -118,6 +121,7 @@ function main(): void {
   const parsedId = EpisodeIdSchema.parse(episodeId);
   const brand = getBrandPack(brandId);
   const archetype = ArchetypeSchema.parse(archetypeRaw);
+  const visualStyle = VisualStyleIdSchema.parse(styleRaw);
 
   const episodeDir = path.resolve(process.cwd(), 'content', 'episodes', parsedId);
   if (fs.existsSync(episodeDir)) {
@@ -130,6 +134,7 @@ function main(): void {
     id: parsedId,
     brandId: brand.id,
     archetype,
+    visualStyle,
     canvas: { width: 1080, height: 1920, fps: 30 },
     provenance: {
       voiceoverSource: 'human',

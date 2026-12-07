@@ -38,16 +38,29 @@ async function main(): Promise<void> {
 
     for (const sample of loadedSamples) {
       const timeline = buildEpisodeTimeline(sample.episode);
-      const midScene = timeline.sceneWindows[0];
+      const firstScene = timeline.sceneWindows[0];
+      const secondScene = timeline.sceneWindows[1];
       const checkpoints = [
         { name: 'hook', frame: Math.min(24, timeline.hookWindow.endFrame - 1) },
         {
-          name: 'mid',
-          frame: midScene ? midScene.startFrame + Math.floor(midScene.durationInFrames / 2) : 45,
+          name: 'scene1',
+          frame: firstScene
+            ? firstScene.startFrame + Math.floor(firstScene.durationInFrames / 2)
+            : 45,
         },
+        ...(secondScene
+          ? [
+              {
+                name: 'scene2',
+                frame: secondScene.startFrame + Math.floor(secondScene.durationInFrames / 2),
+              },
+            ]
+          : []),
         {
           name: 'cta',
-          frame: timeline.ctaWindow.startFrame + Math.min(20, timeline.ctaWindow.durationInFrames - 1),
+          frame:
+            timeline.ctaWindow.startFrame +
+            Math.min(20, timeline.ctaWindow.durationInFrames - 1),
         },
       ];
 

@@ -2,7 +2,7 @@
 
 **Document Type:** AI Session Recovery Guide
 **Authority:** Non-authoritative
-**Current Phase:** MVP `v0.1.0` COMPLETE (BUNDLE-003 VERIFIED DONE - Ready for Daily Creator Mode `/create-episode` Production)
+**Current Phase:** Phase 3.5 - Visual Engine Overhaul & Multi-Style Presets (`BUNDLE-004` VERIFIED DONE - Ready for Daily Multi-Style Creator Mode Production)
 
 > This file exists so any new human or AI session can recover exact project state
 > from the repository instead of relying on chat history.
@@ -56,3 +56,7 @@ Do not reconstruct requirements from memory or chat transcripts when repository 
 ### Checkpoint 003 - BUNDLE-003 MVP `v0.1.0` Verified Done (2026-12-07)
 - **Outcome:** Reelcraft MVP `v0.1.0` completed end-to-end (`AUDIO-001`..`003`, `ARCH-001`..`003`, `CLI-001`..`002`, `QA-001`..`002`, `OPS-001`). Full 6-stage `npm run verify` passed (35/35 tests, 6/6 PNG stills rendered & inspected, zero em dashes) and local MP4 render verified in 34s.
 - **Blocked / Waiting On:** Human push to `origin/main`; ready for daily Creator Mode (`/create-episode`) production.
+
+### Checkpoint 004 - BUNDLE-004 Visual Overhaul & Multi-Style Presets Verified Done (2026-12-07)
+- **Outcome:** Fixed Safe Zone overflow with clipped `CameraStage` + static `hudOverlay`, implemented 3 orthogonal visual styles (`neo-window`, `clean-showcase`, `punchy-kinetic`), upgraded all 3 archetypes + captions + CTA + interactive `/create-episode` style recommender, and verified 39/39 unit tests + 12/12 PNG stills + zero Safe Zone bleed.
+- **Blocked / Waiting On:** Human push to `origin/main`; ready for daily multi-style Creator Mode production.

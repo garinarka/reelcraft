@@ -2,7 +2,7 @@
 
 **Document Type:** Operational Snapshot
 **Authority:** Non-authoritative
-**Snapshot Phase:** Phase 3 - MVP `v0.1.0` COMPLETE: BUNDLE-003 VERIFIED DONE (Ready for Daily Creator Mode Production)
+**Snapshot Phase:** Phase 3.5 - Visual Engine Overhaul & Multi-Style Presets (`v0.2.0`): BUNDLE-004 VERIFIED DONE
 **Repository Branch:** main
 **Remote Origin:** `https://github.com/garinarka/reelcraft.git` (Private)
 **Canonical Working Tree:** `/home/garin/projects/reelcraft`
@@ -34,6 +34,7 @@ The local programmatic short-form video engine is fully operational: two WCAG AA
 4. `ADR-0004`: Hybrid Voiceover Pipeline and Mandatory AI Disclosure Provenance.
 5. `ADR-0005`: Zod Canonical Episode and Brand Pack Contract.
 6. `ADR-0006`: Local-First CLI Render Pipeline (Rp 0 fixed compute cost before optional cloud scaling).
+7. `ADR-0007`: Orthogonal Visual Style Presets (`neo-window`, `clean-showcase`, `punchy-kinetic`) independent of `BrandPack`.
 
 ## Completed Execution Lifecycles
 
@@ -41,6 +42,7 @@ The local programmatic short-form video engine is fully operational: two WCAG AA
 - **Phase 1 (`BUNDLE-001`: `FOUND-001`, `FOUND-002`, `SCHEMA-001`, `SCHEMA-002`, `SCHEMA-003`):** TypeScript/Remotion workspace, canonical Zod schemas, WCAG AA contrast check, path-traversal asset validator, compliance manifest generator, and `npm run verify` pipeline verified done.
 - **Phase 2 (`BUNDLE-002`: `BRAND-001`..`BRAND-003`, `MOTION-001`..`MOTION-004`):** Spec amendments for `FR-023` Creator Watermark & `OPS-001` Creator Mode, `editorial-paper` & `studio-slate` Brand Packs, Universal 9:16 Safe Zones, `CreatorWatermark` (`scene-shift` default), `CameraStage`, kinetic/data/CTA/hybrid media components, and `validate:brands` verified done.
 - **Phase 3 (`BUNDLE-003`: `AUDIO-001`..`AUDIO-003`, `ARCH-001`..`ARCH-003`, `CLI-001`, `CLI-002`, `QA-001`, `QA-002`, `OPS-001`):** Full MVP `v0.1.0` completed with `AudioMixer` + base WAV SFX, `DynamicCaptions`, pluggable TTS adapters, 3 archetypes + Remotion `Root.tsx`, local CLI tooling, 2 Indonesian reference samples, real PNG still-frame smoke test + 1080x1920 MP4 smoke render, 6-stage `npm run verify`, and Creator Mode (`/create-episode`).
+- **Phase 3.5 (`BUNDLE-004`: `STYLE-001`..`STYLE-004`, `ADR-0007`):** Zero-overflow `CameraStage` HUD/stage separation, 3 orthogonal `visualStyle` presets (`neo-window`, `clean-showcase`, `punchy-kinetic`), `TopWindowBar`, `TactileCard`, `StepIndicator`, `DiagonalWipe`, interactive style recommendation in `/create-episode`, 3 full reference samples, and 12 still frames visually verified with zero Safe Zone bleed.
 
 ## Current Execution Boundary
 
@@ -69,3 +71,8 @@ The local programmatic short-form video engine is fully operational: two WCAG AA
 - **Scope:** Implemented `timeline.ts`, `AudioMixer` (VO + ducked BGM + beat SFX), 4 original WAV micro-SFX stems (`public/sfx/`), `DynamicCaptions` (half-open word-highlight intervals), pluggable `TtsAdapter` (`edge-tts` + `.env` `elevenlabs`), 3 archetypes (`ExplainerHook`, `VsComparison`, `SpecBreakdown`), `ReelcraftEpisode`, `src/Root.tsx` (`calculateMetadata`), webpack ESM alias override, local CLIs (`new:episode`, `validate:episode`, `render`, `verify:stills`, `tts`), 2 Indonesian sample episodes (`editorial-paper` & `studio-slate`), and Creator Mode workflow (`.agents/workflows/create-episode.md`).
 - **Verification:** Full 6-stage `npm run verify` passed (`tsc --noEmit`, `eslint .`, `validate:all` 2/2 packs + 2/2 samples, 10 Vitest files / 35 tests passing, `verify:stills` 6/6 PNG stills rendered & visually inspected, `verify:hygiene` passing), end-to-end MP4 smoke render produced clean 2.43 MB `1080x1920` H.264/AAC `.mp4` + `publish-manifest.json` in 34s, and `git diff --check` clean.
 - **Next Gate:** Human push to `origin/main`; engine is now ready for daily Creator Mode (`/create-episode`) production.
+
+### Checkpoint 004 - Phase 3.5 Visual Engine Overhaul & Multi-Style Presets (`BUNDLE-004`, 2026-12-07)
+- **Scope:** Added `ADR-0007` (*Orthogonal Visual Style Presets*) and `src/styles/` (`neo-window`, `clean-showcase`, `punchy-kinetic`); fixed Safe Zone overflow via clipped `CameraStage` + `STAGE_INNER` + static `hudOverlay`; built `TopWindowBar`, `TactileCard`, `StepIndicator`, `DiagonalWipe`; upgraded `DynamicCaptions`, `CtaEndCard`, `CreatorWatermark`, and all 3 archetypes; added interactive style recommendation to `.agents/workflows/create-episode.md`; added 3rd sample (`2026-12-stand-laptop-review`) and `tests/styles.test.ts`.
+- **Verification:** Full 6-stage `npm run verify` passed (11 Vitest files / 39 tests passing, 3/3 samples validated, 12/12 PNG stills rendered & inspected including `SafeZoneOverlay` zero-bleed check, zero em dashes), upgraded `dana-darurat` MP4 rendered cleanly (2.43 MB), and `git diff --check` clean.
+- **Next Gate:** Human push to `origin/main`; ready for daily multi-style Creator Mode (`/create-episode`) production.

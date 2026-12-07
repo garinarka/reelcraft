@@ -68,6 +68,10 @@
 | `QA-001` | Phase 3 | P0 | `COMPLETE` | Hygiene verification script (`verify:hygiene`) and full `npm run verify` integration | `FR-009`, `NFR-003`, `NFR-004` |
 | `QA-002` | Phase 3 | P0 | `COMPLETE` | 2 Indonesian reference sample episodes (`editorial-paper` + `studio-slate`) and `verify:stills` visual smoke test | `FR-003`, `FR-005`, `FR-011`, `NFR-007` |
 | `OPS-001` | Phase 3 | P1 | `COMPLETE` | Creator Mode workflow (`.agents/workflows/create-episode.md`) for daily brain-dump-to-MP4 production | `LOCAL_PRODUCTION_WORKFLOW.md` |
+| `STYLE-001` | Phase 3.5 | P0 | `COMPLETE` | `ADR-0007`, `VisualStyleIdSchema`, style registry (`neo-window`, `clean-showcase`, `punchy-kinetic`), and interactive Creator Mode style picker | `ADR-0007`, `DESIGN.md` |
+| `STYLE-002` | Phase 3.5 | P0 | `COMPLETE` | Zero-overflow `CameraStage` HUD/stage separation, `STAGE_INNER` bleed containment, and `border-box` caption fix | `FR-010`, `FR-011`, `COMP-006` |
+| `STYLE-003` | Phase 3.5 | P0 | `COMPLETE` | Pro visual components (`TopWindowBar`, `TactileCard`, `StepIndicator`, `DiagonalWipe`) and multi-style upgrade across captions, CTA, and all 3 archetypes | `FR-012`, `FR-013`, `FR-017`, `FR-020` |
+| `STYLE-004` | Phase 3.5 | P0 | `COMPLETE` | CLI `--style` flag, 3 reference samples covering all 3 styles & archetypes, expanded `verify:stills`, and `tests/styles.test.ts` | `FR-005`, `NFR-007` |
 | `V1-001` | Phase 4 | P2 | `DEFERRED` | Local Whisper / forced-alignment CLI for automatic Human VO word timestamps | `ADR-0004`, `SCOPE.md` |
 | `V1-002` | Phase 4 | P2 | `DEFERRED` | Additional Brand Packs (`clean-botanical` skincare/wellness) & archetypes (`myth-vs-fact`, `top-3-curated`) | `ADR-0003`, `SCOPE.md` |
 | `V1-003` | Phase 4 | P2 | `DEFERRED` | Sequential local batch render queue (`render:batch`) | `ADR-0006`, `SCOPE.md` |

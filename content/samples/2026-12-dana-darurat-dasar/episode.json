@@ -3,6 +3,7 @@
   "id": "2026-12-dana-darurat-dasar",
   "brandId": "editorial-paper",
   "archetype": "explainer-hook",
+  "visualStyle": "neo-window",
   "canvas": {
     "width": 1080,
     "height": 1920,

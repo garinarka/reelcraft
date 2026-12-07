@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "1.0",
+  "id": "2026-12-stand-laptop-review",
+  "brandId": "studio-slate",
+  "archetype": "spec-breakdown",
+  "visualStyle": "punchy-kinetic",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "provenance": {
+    "voiceoverSource": "human",
+    "ttsProvider": null,
+    "visualSource": "code-motion",
+    "productClaimsVerified": true,
+    "notes": "Sample review spek stand laptop aluminium untuk smoke test archetype spec-breakdown + punchy-kinetic."
+  },
+  "hook": {
+    "durationSec": 2.6,
+    "kicker": "SETUP KERJA ANTI PEGAL",
+    "headline": "Leher pegal bukan salah kursimu, cek tinggi layar ini",
+    "highlightWord": "tinggi layar",
+    "sfxOnEnter": "riser"
+  },
+  "scenes": [
+    {
+      "id": "engsel-stabil",
+      "kind": "feature-spotlight",
+      "durationSec": 5.2,
+      "cameraMove": "push-in",
+      "sfxOnEnter": "whoosh",
+      "payload": {
+        "featureTag": "KONSTRUKSI",
+        "headline": "Rangka aluminium kokoh untuk laptop sampai 16 inci",
+        "metricText": "BEBAN 5 KG",
+        "detail": "Engsel ganda cukup kaku sehingga layar tetap stabil saat dipakai mengetik cepat."
+      }
+    },
+    {
+      "id": "pro-kontra-jujur",
+      "kind": "pros-cons",
+      "durationSec": 5.8,
+      "cameraMove": "steady-drift",
+      "sfxOnEnter": "pop",
+      "payload": {
+        "pros": [
+          "Lipatan tipis mudah masuk tas kerja",
+          "Sirkulasi udara bawah laptop jauh lebih lega"
+        ],
+        "cons": [
+          "Wajib pakai keyboard eksternal agar pergelangan nyaman"
+        ],
+        "whoShouldSkip": "Kurang pas kalau kamu selalu mengetik langsung di keyboard laptop."
+      }
+    }
+  ],
+  "audio": {
+    "voiceoverFile": null,
+    "voiceoverVolume": 1.0,
+    "bgmFile": null,
+    "bgmVolume": 0.14,
+    "bgmDuckedVolume": 0.05
+  },
+  "captions": {
+    "source": "inline",
+    "cues": [
+      {
+        "startSec": 0.0,
+        "endSec": 2.4,
+        "text": "Cek tinggi layar laptopmu",
+        "words": [
+          { "word": "Cek", "startSec": 0.0, "endSec": 0.5 },
+          { "word": "tinggi", "startSec": 0.5, "endSec": 1.0 },
+          { "word": "layar", "startSec": 1.0, "endSec": 1.6 },
+          { "word": "laptopmu", "startSec": 1.6, "endSec": 2.4 }
+        ]
+      },
+      {
+        "startSec": 2.8,
+        "endSec": 7.2,
+        "text": "Aluminium kokoh sampai 5 kg"
+      },
+      {
+        "startSec": 8.2,
+        "endSec": 13.0,
+        "text": "Wajib pakai keyboard eksternal"
+      },
+      {
+        "startSec": 13.8,
+        "endSec": 16.5,
+        "text": "Cek setup pilihan di Bio"
+      }
+    ]
+  },
+  "affiliateOffer": {
+    "funnelStage": "bofu-recommendation",
+    "ctaType": "link-bio",
+    "ctaDurationSec": 3.4,
+    "ctaHeadline": "Cek stand laptop pilihan di Link Bio",
+    "ctaSubtext": "Kategori: Desk Setup & Produktivitas",
+    "disclosureText": "Tautan afiliasi",
+    "referenceProductName": "Stand Laptop Aluminium Lipat"
+  }
+}
