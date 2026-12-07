@@ -57,17 +57,17 @@
 | `MOTION-002` | Phase 2 | P0 | `COMPLETE` | BangMotion core: `CameraStage`, spring presets, seeded PRNG, and staggered beat helpers | `FR-012`, `NFR-003`, `ADR-0002` |
 | `MOTION-003` | Phase 2 | P1 | `COMPLETE` | Kinetic & data primitives (`KineticHeadline`, `AnimatedBarCompare`, `VerdictBadge`, `CtaEndCard`) | `FR-012`, `FR-020`, `FUN-002`, `FUN-004` |
 | `MOTION-004` | Phase 2 | P1 | `COMPLETE` | `HybridMediaLayer` and `ProductFrame` (aspect-safe real B-roll & product framing) | `FR-014`, `COMP-001`, `COMP-004`, `FUN-003` |
-| `AUDIO-001` | Phase 3 | P0 | `PLANNED` | Multi-track `AudioMixer` (Human VO priority, BGM speech ducking, beat-synced SFX) + base SFX pack | `FR-002`, `FR-015`, `FR-016`, `ADR-0004` |
-| `AUDIO-002` | Phase 3 | P0 | `PLANNED` | Synchronized word-highlighted `DynamicCaptions` inside Safe Zone | `FR-017`, `COMP-006` |
-| `AUDIO-003` | Phase 3 | P1 | `PLANNED` | Pluggable `TtsAdapter` interface + zero-cost CLI adapter hook and `.env` ElevenLabs extension | `FR-015`, `NFR-005`, `ADR-0004` |
-| `ARCH-001` | Phase 3 | P0 | `PLANNED` | Archetype 1: `explainer-hook` + Remotion `Root.tsx` dynamic `calculateMetadata` dispatcher | `FR-002`, `FR-013`, `FUN-001` |
-| `ARCH-002` | Phase 3 | P1 | `PLANNED` | Archetype 2: `vs-comparison` (dual-metric showdown + honest verdict split) | `FR-013`, `FUN-001`, `FUN-005` |
-| `ARCH-003` | Phase 3 | P1 | `PLANNED` | Archetype 3: `spec-breakdown` (product/tool spotlight + pros/cons + hybrid media) | `FR-013`, `FR-014`, `FUN-001`, `FUN-005` |
-| `CLI-001` | Phase 3 | P0 | `PLANNED` | `new:episode` scaffolder and `validate:episode` / `validate:all` CLI commands | `FR-008`, `FR-021`, `FR-022`, `ADR-0005` |
-| `CLI-002` | Phase 3 | P0 | `PLANNED` | Local `render` CLI (forces `showSafeZone: false`, outputs clean `.mp4` + `publish-manifest.json`) | `FR-001`, `FR-003`, `FR-019`, `FR-022`, `ADR-0006` |
-| `QA-001` | Phase 3 | P0 | `PLANNED` | Hygiene verification script (`verify:hygiene`) and full `npm run verify` integration | `FR-009`, `NFR-003`, `NFR-004` |
-| `QA-002` | Phase 3 | P0 | `PLANNED` | 2 Indonesian reference sample episodes (`editorial-paper` + `studio-slate`) and `verify:stills` visual smoke test | `FR-003`, `FR-005`, `FR-011`, `NFR-007` |
-| `OPS-001` | Phase 3 | P1 | `PLANNED` | Creator Mode workflow (`.agents/workflows/create-episode.md`) for daily brain-dump-to-MP4 production | `LOCAL_PRODUCTION_WORKFLOW.md` |
+| `AUDIO-001` | Phase 3 | P0 | `COMPLETE` | Multi-track `AudioMixer` (Human VO priority, BGM speech ducking, beat-synced SFX) + base SFX pack | `FR-002`, `FR-015`, `FR-016`, `ADR-0004` |
+| `AUDIO-002` | Phase 3 | P0 | `COMPLETE` | Synchronized word-highlighted `DynamicCaptions` inside Safe Zone | `FR-017`, `COMP-006` |
+| `AUDIO-003` | Phase 3 | P1 | `COMPLETE` | Pluggable `TtsAdapter` interface + zero-cost CLI adapter hook and `.env` ElevenLabs extension | `FR-015`, `NFR-005`, `ADR-0004` |
+| `ARCH-001` | Phase 3 | P0 | `COMPLETE` | Archetype 1: `explainer-hook` + Remotion `Root.tsx` dynamic `calculateMetadata` dispatcher | `FR-002`, `FR-013`, `FUN-001` |
+| `ARCH-002` | Phase 3 | P1 | `COMPLETE` | Archetype 2: `vs-comparison` (dual-metric showdown + honest verdict split) | `FR-013`, `FUN-001`, `FUN-005` |
+| `ARCH-003` | Phase 3 | P1 | `COMPLETE` | Archetype 3: `spec-breakdown` (product/tool spotlight + pros/cons + hybrid media) | `FR-013`, `FR-014`, `FUN-001`, `FUN-005` |
+| `CLI-001` | Phase 3 | P0 | `COMPLETE` | `new:episode` scaffolder and `validate:episode` / `validate:all` CLI commands | `FR-008`, `FR-021`, `FR-022`, `ADR-0005` |
+| `CLI-002` | Phase 3 | P0 | `COMPLETE` | Local `render` CLI (forces `showSafeZone: false`, outputs clean `.mp4` + `publish-manifest.json`) | `FR-001`, `FR-003`, `FR-019`, `FR-022`, `ADR-0006` |
+| `QA-001` | Phase 3 | P0 | `COMPLETE` | Hygiene verification script (`verify:hygiene`) and full `npm run verify` integration | `FR-009`, `NFR-003`, `NFR-004` |
+| `QA-002` | Phase 3 | P0 | `COMPLETE` | 2 Indonesian reference sample episodes (`editorial-paper` + `studio-slate`) and `verify:stills` visual smoke test | `FR-003`, `FR-005`, `FR-011`, `NFR-007` |
+| `OPS-001` | Phase 3 | P1 | `COMPLETE` | Creator Mode workflow (`.agents/workflows/create-episode.md`) for daily brain-dump-to-MP4 production | `LOCAL_PRODUCTION_WORKFLOW.md` |
 | `V1-001` | Phase 4 | P2 | `DEFERRED` | Local Whisper / forced-alignment CLI for automatic Human VO word timestamps | `ADR-0004`, `SCOPE.md` |
 | `V1-002` | Phase 4 | P2 | `DEFERRED` | Additional Brand Packs (`clean-botanical` skincare/wellness) & archetypes (`myth-vs-fact`, `top-3-curated`) | `ADR-0003`, `SCOPE.md` |
 | `V1-003` | Phase 4 | P2 | `DEFERRED` | Sequential local batch render queue (`render:batch`) | `ADR-0006`, `SCOPE.md` |

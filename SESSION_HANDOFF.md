@@ -2,7 +2,7 @@
 
 **Document Type:** AI Session Recovery Guide
 **Authority:** Non-authoritative
-**Current Phase:** Phase 2 - Brand Packs, Creator Watermark & BangMotion Core Primitives: BUNDLE-002 VERIFIED DONE (Next: BUNDLE-003 Phase 3 MVP Release)
+**Current Phase:** MVP `v0.1.0` COMPLETE (BUNDLE-003 VERIFIED DONE - Ready for Daily Creator Mode `/create-episode` Production)
 
 > This file exists so any new human or AI session can recover exact project state
 > from the repository instead of relying on chat history.
@@ -29,16 +29,15 @@ Do not reconstruct requirements from memory or chat transcripts when repository 
 
 ## Current Project Position
 
-- Phase 0 specification and governance baseline (`DOC-001`..`DOC-006`) and Phase 1 (`BUNDLE-001`) are pushed on `origin/main`.
-- Phase 2 (`BUNDLE-002`: `BRAND-001`..`BRAND-003`, `MOTION-001`..`MOTION-004`) is VERIFIED DONE on `main`.
-- Architecture decisions `ADR-0001` through `ADR-0006` and spec amendment `FR-023` (`CreatorWatermark`) are implemented and enforced by the 5-stage `npm run verify` pipeline.
-- No task specification in `docs/10-planning/tasks/` is currently `READY`.
+- Phase 0 (`DOC-001`..`DOC-006`), Phase 1 (`BUNDLE-001`), Phase 2 (`BUNDLE-002`), and Phase 3 (`BUNDLE-003`) are ALL COMPLETE. Reelcraft MVP (`v0.1.0`) is operational end-to-end.
+- Full 6-stage `npm run verify` (typecheck, lint, validate:all, 35 unit tests, real Remotion still-frame smoke test, hygiene) passes cleanly.
+- Dual-mode agent routing is live: daily content creation ("bikin konten...") routes automatically to Creator Mode (`.agents/workflows/create-episode.md`), while engine/code upgrades route to Engineering Mode (`.agents/workflows/full-chat-workflow.md`).
 
-## Immediate Next Steps (Upon Human Approval)
+## Immediate Next Steps
 
-1. User pushes `BUNDLE-002` signed commits to `origin/main`.
-2. Draft master task specification `docs/10-planning/tasks/BUNDLE-003.md` covering Phase 3 MVP (`AUDIO-001`..`AUDIO-003`, `ARCH-001`..`ARCH-003`, `CLI-001`, `CLI-002`, `QA-001`, `QA-002`, `OPS-001`): `AudioMixer`, `DynamicCaptions`, `TtsAdapter` hook, `ExplainerHook`, `VsComparison`, `SpecBreakdown`, Remotion `Root.tsx`, `new:episode` / `validate:episode` / `render` / `verify:stills` CLIs, 2 reference Indonesian sample episodes, and Creator Mode `.agents/workflows/create-episode.md`.
-3. Present `BUNDLE-003` for explicit human approval before implementing Phase 3 MVP code.
+1. User pushes `BUNDLE-003` signed commits to `origin/main`.
+2. Start creating real social media & affiliate videos immediately using Creator Mode (`/create-episode`) by sharing raw topic ideas ("unek-unek").
+3. After publishing initial test episodes, use real retention and click data to prioritize V1 enhancements (`V1-001` Whisper alignment, `V1-002` new Brand Packs/archetypes, `V1-003` batch render queue).
 
 ## Recent Lifecycle Checkpoints
 
@@ -53,3 +52,7 @@ Do not reconstruct requirements from memory or chat transcripts when repository 
 ### Checkpoint 002 - BUNDLE-002 Verified Done (2026-12-07)
 - **Outcome:** Phase 2 Brand Packs, Creator Watermark (`scene-shift` anti-repost default), and BangMotion x Remotion core primitives (`BRAND-001`..`BRAND-003`, `MOTION-001`..`MOTION-004`) implemented and verified with 5-stage `npm run verify` (2/2 Brand Packs WCAG AA verified, 29/29 tests passing, zero lint/type/hygiene errors).
 - **Blocked / Waiting On:** Human push to `origin/main` and authorization to draft `BUNDLE-003` (Phase 3 MVP Release + Creator Mode `/create-episode`).
+
+### Checkpoint 003 - BUNDLE-003 MVP `v0.1.0` Verified Done (2026-12-07)
+- **Outcome:** Reelcraft MVP `v0.1.0` completed end-to-end (`AUDIO-001`..`003`, `ARCH-001`..`003`, `CLI-001`..`002`, `QA-001`..`002`, `OPS-001`). Full 6-stage `npm run verify` passed (35/35 tests, 6/6 PNG stills rendered & inspected, zero em dashes) and local MP4 render verified in 34s.
+- **Blocked / Waiting On:** Human push to `origin/main`; ready for daily Creator Mode (`/create-episode`) production.

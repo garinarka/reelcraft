@@ -2,7 +2,7 @@
 
 **Document Type:** Operational Snapshot
 **Authority:** Non-authoritative
-**Snapshot Phase:** Phase 2 - Brand Packs, Creator Watermark & BangMotion Core Primitives: BUNDLE-002 VERIFIED DONE (`v0.0.2`)
+**Snapshot Phase:** Phase 3 - MVP `v0.1.0` COMPLETE: BUNDLE-003 VERIFIED DONE (Ready for Daily Creator Mode Production)
 **Repository Branch:** main
 **Remote Origin:** `https://github.com/garinarka/reelcraft.git` (Private)
 **Canonical Working Tree:** `/home/garin/projects/reelcraft`
@@ -15,9 +15,9 @@
 
 ## Current Status
 
-Reelcraft has completed **Phase 0 (Specification & Governance Baseline)**, **Phase 1 (`BUNDLE-001`: Foundation & Canonical Contracts)**, and **Phase 2 (`BUNDLE-002`: Brand Packs, Creator Watermark & BangMotion Core Primitives)**.
+Reelcraft has completed its entire **MVP (`v0.1.0`) delivery lifecycle** across Phase 0 (`DOC-001`..`DOC-006`), Phase 1 (`BUNDLE-001`), Phase 2 (`BUNDLE-002`), and Phase 3 (`BUNDLE-003`).
 
-The repository now has two WCAG AA verified multi-niche Brand Packs (`editorial-paper` and `studio-slate`), `BrandContext`, deterministic BangMotion x Remotion primitives (`CameraStage`, spring profiles, seeded PRNG, `SafeZoneOverlay`, `CreatorWatermark` with anti-repost `scene-shift` default, `KineticHeadline`, `AnimatedBarCompare`, `VerdictBadge`, `CtaEndCard`, `ProductFrame`, and `HybridMediaLayer`), and a 5-stage `npm run verify` pipeline with 29 passing unit tests.
+The local programmatic short-form video engine is fully operational: two WCAG AA multi-niche Brand Packs (`editorial-paper`, `studio-slate`), anti-repost `CreatorWatermark` (`scene-shift` default), three narrative archetypes (`ExplainerHook`, `VsComparison`, `SpecBreakdown`), multi-track `AudioMixer` with speech ducking and 4 original WAV SFX stems, word-highlighted `DynamicCaptions`, pluggable TTS adapter CLI (`edge-tts` / `elevenlabs`), local `new:episode` / `validate:episode` / `render` / `verify:stills` CLIs, 2 Indonesian reference sample episodes, full 6-stage `npm run verify`, and Creator Mode (`.agents/workflows/create-episode.md`).
 
 ## Founding Decisions Locked (Human-Confirmed)
 
@@ -40,11 +40,12 @@ The repository now has two WCAG AA verified multi-niche Brand Packs (`editorial-
 - **Phase 0 (`DOC-001` through `DOC-006`):** Complete specification and governance baseline authored and signed.
 - **Phase 1 (`BUNDLE-001`: `FOUND-001`, `FOUND-002`, `SCHEMA-001`, `SCHEMA-002`, `SCHEMA-003`):** TypeScript/Remotion workspace, canonical Zod schemas, WCAG AA contrast check, path-traversal asset validator, compliance manifest generator, and `npm run verify` pipeline verified done.
 - **Phase 2 (`BUNDLE-002`: `BRAND-001`..`BRAND-003`, `MOTION-001`..`MOTION-004`):** Spec amendments for `FR-023` Creator Watermark & `OPS-001` Creator Mode, `editorial-paper` & `studio-slate` Brand Packs, Universal 9:16 Safe Zones, `CreatorWatermark` (`scene-shift` default), `CameraStage`, kinetic/data/CTA/hybrid media components, and `validate:brands` verified done.
+- **Phase 3 (`BUNDLE-003`: `AUDIO-001`..`AUDIO-003`, `ARCH-001`..`ARCH-003`, `CLI-001`, `CLI-002`, `QA-001`, `QA-002`, `OPS-001`):** Full MVP `v0.1.0` completed with `AudioMixer` + base WAV SFX, `DynamicCaptions`, pluggable TTS adapters, 3 archetypes + Remotion `Root.tsx`, local CLI tooling, 2 Indonesian reference samples, real PNG still-frame smoke test + 1080x1920 MP4 smoke render, 6-stage `npm run verify`, and Creator Mode (`/create-episode`).
 
 ## Current Execution Boundary
 
-- **Active READY Tasks:** None.
-- **Next Unblocked Workstream (Pending Human Approval):** Phase 3 (`BUNDLE-003`: `AUDIO-001`..`AUDIO-003`, `ARCH-001`..`ARCH-003`, `CLI-001`, `CLI-002`, `QA-001`, `QA-002`, `OPS-001` - Archetypes, AudioMixer, DynamicCaptions, Local CLI Render, Sample Episodes, Still-Frame QA & Creator Mode `/create-episode`).
+- **Active READY Tasks:** None (all MVP `P0`/`P1` backlog items are `COMPLETE`).
+- **Operational Mode:** Ready for daily Creator Mode (`/create-episode`) production; Phase 4 (`V1-001`..`V1-003`) remains deferred until live channel performance data justifies V1 expansion.
 
 ## Recent Lifecycle Checkpoints
 
@@ -63,3 +64,8 @@ The repository now has two WCAG AA verified multi-niche Brand Packs (`editorial-
 - **Scope:** Recorded human-approved spec amendments (`FR-023` First-Party Creator Watermark, `COMP-005` clarification, `OPS-001` Creator Mode in Phase 3); extended `BrandPackSchema` with `watermark` config (`scene-shift` default); implemented `editorial-paper` and `studio-slate` packs, `BrandContext`, `validate:brands`, Universal 9:16 `SAFE_ZONE`, `SafeZoneOverlay`, `CreatorWatermark`, `CameraStage`, `springs`, `seeded-random`, `KineticHeadline`, `AnimatedBarCompare`, `VerdictBadge`, `CtaEndCard`, `ProductFrame`, and `HybridMediaLayer`.
 - **Verification:** 5-stage `npm run verify` passed (`tsc --noEmit`, `eslint .`, `validate:brands` 2/2 packs WCAG AA verified, 7 Vitest files / 29 tests passing, `verify:hygiene` passing) and `git diff --check` clean.
 - **Next Gate:** Human push to `origin/main` and authorization to draft `BUNDLE-003` (Phase 3 MVP: Archetypes, Audio/Captions, Local CLI Render, Sample Episodes & Creator Mode `/create-episode`).
+
+### Checkpoint 003 - Phase 3 MVP `v0.1.0` Release & Creator Mode (`BUNDLE-003`, 2026-12-07)
+- **Scope:** Implemented `timeline.ts`, `AudioMixer` (VO + ducked BGM + beat SFX), 4 original WAV micro-SFX stems (`public/sfx/`), `DynamicCaptions` (half-open word-highlight intervals), pluggable `TtsAdapter` (`edge-tts` + `.env` `elevenlabs`), 3 archetypes (`ExplainerHook`, `VsComparison`, `SpecBreakdown`), `ReelcraftEpisode`, `src/Root.tsx` (`calculateMetadata`), webpack ESM alias override, local CLIs (`new:episode`, `validate:episode`, `render`, `verify:stills`, `tts`), 2 Indonesian sample episodes (`editorial-paper` & `studio-slate`), and Creator Mode workflow (`.agents/workflows/create-episode.md`).
+- **Verification:** Full 6-stage `npm run verify` passed (`tsc --noEmit`, `eslint .`, `validate:all` 2/2 packs + 2/2 samples, 10 Vitest files / 35 tests passing, `verify:stills` 6/6 PNG stills rendered & visually inspected, `verify:hygiene` passing), end-to-end MP4 smoke render produced clean 2.43 MB `1080x1920` H.264/AAC `.mp4` + `publish-manifest.json` in 34s, and `git diff --check` clean.
+- **Next Gate:** Human push to `origin/main`; engine is now ready for daily Creator Mode (`/create-episode`) production.

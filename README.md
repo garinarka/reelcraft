@@ -2,7 +2,7 @@
 
 **Multi-Niche Programmatic Short-Form Video & Affiliate Content Engine**
 
-**Current Phase:** Phase 0 - Specification & Governance Baseline (Pre-Code)
+**Current Phase:** MVP `v0.1.0` COMPLETE - Ready for Daily Creator Mode (`/create-episode`) Production
 
 ---
 
@@ -43,6 +43,26 @@ All development is governed by specification-driven engineering. Start with [AGE
 - `docs/09-ai/`: [AI Constitution](docs/09-ai/AI_CONSTITUTION.md) and [Task Protocol](docs/09-ai/TASK_PROTOCOL.md).
 - `docs/10-planning/`: [MVP](docs/10-planning/MVP.md), [Roadmap](docs/10-planning/ROADMAP.md), [Backlog](docs/10-planning/BACKLOG.md), and task specifications.
 
-## 4. Current Status
+## 4. Quick Start (Daily Production & Verification)
 
-Phase 0 (Specification & Governance Baseline) is complete and awaiting human review before authorizing the first Phase 1 implementation bundle (`FOUND-001`). No runtime code or dependencies have been installed yet.
+```bash
+# 1. Install dependencies
+npm install
+
+# 2. Scaffold a new episode
+npm run new:episode -- 2026-12-my-topic --brand=studio-slate --archetype=vs-comparison
+
+# 3. Validate episode schema, assets, contrast, and copy hygiene
+npm run validate:episode -- 2026-12-my-topic
+
+# 4. Preview interactively with SafeZoneOverlay in Remotion Studio
+npm run studio
+
+# 5. Render clean 1080x1920 H.264 MP4 + publish-manifest.json
+npm run render -- 2026-12-my-topic
+
+# 6. Run full 6-stage engineering verification pipeline
+npm run verify
+```
+
+For daily brain-dump-to-MP4 production assisted by an AI agent, invoke Creator Mode (`.agents/workflows/create-episode.md`).
