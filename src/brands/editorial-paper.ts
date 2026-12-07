@@ -1,4 +1,5 @@
 import { BrandPackSchema, type BrandPack } from '../schema/brand.schema.js';
+import { BRAND_FONT_STACKS } from './fonts.js';
 
 export const editorialPaperBrand: BrandPack = BrandPackSchema.parse({
   id: 'editorial-paper',
@@ -21,9 +22,9 @@ export const editorialPaperBrand: BrandPack = BrandPackSchema.parse({
     danger: '#B91C1C',
   },
   typography: {
-    displayFont: 'Fraunces, Georgia, Cambria, serif',
-    bodyFont: 'Plus Jakarta Sans, Inter, system-ui, sans-serif',
-    monoFont: 'JetBrains Mono, ui-monospace, monospace',
+    displayFont: BRAND_FONT_STACKS.fraunces,
+    bodyFont: BRAND_FONT_STACKS.plusJakartaSans,
+    monoFont: BRAND_FONT_STACKS.jetBrainsMono,
   },
   motion: {
     profile: 'editorial',

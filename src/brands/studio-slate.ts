@@ -1,4 +1,5 @@
 import { BrandPackSchema, type BrandPack } from '../schema/brand.schema.js';
+import { BRAND_FONT_STACKS } from './fonts.js';
 
 export const studioSlateBrand: BrandPack = BrandPackSchema.parse({
   id: 'studio-slate',
@@ -21,9 +22,9 @@ export const studioSlateBrand: BrandPack = BrandPackSchema.parse({
     danger: '#EF4444',
   },
   typography: {
-    displayFont: 'Space Grotesk, Inter, system-ui, sans-serif',
-    bodyFont: 'Inter, Plus Jakarta Sans, system-ui, sans-serif',
-    monoFont: 'JetBrains Mono, ui-monospace, monospace',
+    displayFont: BRAND_FONT_STACKS.spaceGrotesk,
+    bodyFont: BRAND_FONT_STACKS.inter,
+    monoFont: BRAND_FONT_STACKS.jetBrainsMono,
   },
   motion: {
     profile: 'snappy',
