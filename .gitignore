@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Rendered media and build artifacts
+out/
+dist/
+build/
+.remotion/
+coverage/
+
+# Local environment secrets (never commit)
+.env
+.env.local
+.env.*.local
+
+# Episode scratch/raw media overrides (keep content/samples/ tracked)
+content/episodes/*/assets/*.mp4
+content/episodes/*/assets/*.mov
+content/episodes/*/assets/*.wav
+content/episodes/*/assets/*.mp3
+content/episodes/*/assets/*.m4a
+
+# Temporary and editor files
+commit_msg.txt
+scratch_*.md
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
