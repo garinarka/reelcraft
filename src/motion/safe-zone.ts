@@ -15,6 +15,25 @@ export const SAFE_ZONE = {
   height: 1200,
 } as const;
 
+// 24px inner bleed guarantees camera scale (<=1.018) and pan (<=8px) never cross SAFE_ZONE.
+export const STAGE_INSET = 24;
+
+export const STAGE_INNER = {
+  left: SAFE_ZONE.left + STAGE_INSET,
+  right: SAFE_ZONE.right - STAGE_INSET,
+  top: 344,
+  bottom: 1140,
+  width: SAFE_ZONE.width - STAGE_INSET * 2,
+  height: 796,
+} as const;
+
+export const TOP_CHROME_BAND = {
+  left: SAFE_ZONE.left + 8,
+  top: SAFE_ZONE.top + 14,
+  width: SAFE_ZONE.width - 16,
+  height: 68,
+} as const;
+
 export const STAGE_BANDS = {
   header: { top: 260, bottom: 340, height: 80 },
   main: { top: 360, bottom: 1140, height: 780 },
@@ -33,7 +52,7 @@ export interface WatermarkAnchor {
 }
 
 export const WATERMARK_ANCHORS: readonly WatermarkAnchor[] = [
-  { slot: 'top-left', x: SAFE_ZONE.left, y: 248, align: 'left' },
+  { slot: 'top-left', x: SAFE_ZONE.left + 8, y: 248, align: 'left' },
   { slot: 'top-right', x: SAFE_ZONE.right - 8, y: 248, align: 'right' },
   { slot: 'above-caption-right', x: SAFE_ZONE.right - 8, y: 1152, align: 'right' },
 ] as const;
@@ -41,9 +60,13 @@ export const WATERMARK_ANCHORS: readonly WatermarkAnchor[] = [
 export function getWatermarkAnchor(
   mode: WatermarkMode,
   sceneIndex: number,
+  reserveTopChrome = false,
 ): WatermarkAnchor | null {
   if (mode === 'off') {
     return null;
+  }
+  if (reserveTopChrome) {
+    return WATERMARK_ANCHORS[2]!;
   }
   if (mode === 'corner-safe') {
     return WATERMARK_ANCHORS[0]!;

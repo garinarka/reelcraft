@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { BrandIdSchema } from './brand.schema.js';
 import { CaptionsBlockSchema } from './caption.schema.js';
 import { findEmDashes } from './hygiene.js';
+import { VisualStyleIdSchema } from './style.schema.js';
 
 export const EpisodeIdSchema = z
   .string()
@@ -210,6 +211,7 @@ export const EpisodeSchema = z
     id: EpisodeIdSchema,
     brandId: BrandIdSchema,
     archetype: ArchetypeSchema,
+    visualStyle: VisualStyleIdSchema.default('neo-window'),
     canvas: CanvasSchema,
     provenance: ProvenanceSchema,
     hook: HookSchema,

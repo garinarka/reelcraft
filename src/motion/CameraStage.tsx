@@ -16,6 +16,8 @@ export interface CameraStageProps {
   sceneIndex?: number;
   episodeProgress?: number;
   showSafeZone?: boolean;
+  reserveTopChrome?: boolean;
+  hudOverlay?: React.ReactNode;
   children: React.ReactNode;
 }
 
@@ -34,9 +36,9 @@ function renderAtmosphere(
       <AbsoluteFill
         style={{
           pointerEvents: 'none',
-          opacity: 0.055,
+          opacity: 0.06,
           backgroundImage: `linear-gradient(to right, ${inkPrimary} 1px, transparent 1px), linear-gradient(to bottom, ${inkPrimary} 1px, transparent 1px)`,
-          backgroundSize: '72px 72px',
+          backgroundSize: '64px 64px',
         }}
       />
     );
@@ -57,9 +59,9 @@ function renderAtmosphere(
     <AbsoluteFill
       style={{
         pointerEvents: 'none',
-        opacity: 0.045,
-        backgroundImage: `radial-gradient(${inkPrimary} 1px, transparent 1px)`,
-        backgroundSize: '20px 20px',
+        opacity: 0.06,
+        backgroundImage: `linear-gradient(to right, ${inkPrimary} 1px, transparent 1px), linear-gradient(to bottom, ${inkPrimary} 1px, transparent 1px)`,
+        backgroundSize: '56px 56px',
       }}
     />
   );
@@ -71,6 +73,8 @@ export const CameraStage: React.FC<CameraStageProps> = ({
   sceneIndex = 0,
   episodeProgress,
   showSafeZone = false,
+  reserveTopChrome = false,
+  hudOverlay,
   children,
 }) => {
   const brand = useBrand();
@@ -81,28 +85,28 @@ export const CameraStage: React.FC<CameraStageProps> = ({
   const progress = Math.min(1, Math.max(0, frame / safeDuration));
   const barProgress = episodeProgress ?? progress;
 
-  // Deterministic micro-variance prevents visually identical drift vectors across scenes.
-  const driftBias = seededRange(`${seed}-drift`, -6, 6);
+  const driftBias = seededRange(`${seed}-drift`, -3, 3);
 
+  // Motion amplitude stays strictly below STAGE_INSET (24px) to guarantee zero Safe Zone bleed.
   let scale = 1;
   let translateX = 0;
   let translateY = 0;
 
   if (cameraMove === 'push-in') {
-    scale = interpolate(progress, [0, 1], [1.0, 1.04]);
-    translateY = interpolate(progress, [0, 1], [0, -8 + driftBias * 0.4]);
-  } else if (cameraMove === 'pull-back') {
-    scale = interpolate(progress, [0, 1], [1.045, 1.0]);
-    translateY = interpolate(progress, [0, 1], [-6, 4]);
-  } else if (cameraMove === 'pan-left') {
-    scale = 1.03;
-    translateX = interpolate(progress, [0, 1], [14, -14]);
-  } else if (cameraMove === 'pan-right') {
-    scale = 1.03;
-    translateX = interpolate(progress, [0, 1], [-14, 14]);
-  } else {
     scale = interpolate(progress, [0, 1], [1.0, 1.018]);
-    translateX = interpolate(progress, [0, 1], [-4, 4 + driftBias * 0.5]);
+    translateY = interpolate(progress, [0, 1], [0, -5 + driftBias * 0.4]);
+  } else if (cameraMove === 'pull-back') {
+    scale = interpolate(progress, [0, 1], [1.018, 1.0]);
+    translateY = interpolate(progress, [0, 1], [-4, 3]);
+  } else if (cameraMove === 'pan-left') {
+    scale = 1.01;
+    translateX = interpolate(progress, [0, 1], [7, -7]);
+  } else if (cameraMove === 'pan-right') {
+    scale = 1.01;
+    translateX = interpolate(progress, [0, 1], [-7, 7]);
+  } else {
+    scale = interpolate(progress, [0, 1], [1.0, 1.012]);
+    translateX = interpolate(progress, [0, 1], [-3, 3 + driftBias * 0.4]);
   }
 
   return (
@@ -121,15 +125,32 @@ export const CameraStage: React.FC<CameraStageProps> = ({
         brand.colors.canvas,
       )}
 
-      <AbsoluteFill
+      {/* Camera Layer: strictly clipped inside SAFE_ZONE so scene transforms never bleed over HUD rails. */}
+      <div
         style={{
-          transform: `translate3d(${translateX.toFixed(2)}px, ${translateY.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`,
-          transformOrigin: '50% 45%',
+          position: 'absolute',
+          left: SAFE_ZONE.left,
+          top: SAFE_ZONE.top,
+          width: SAFE_ZONE.width,
+          height: SAFE_ZONE.height,
+          overflow: 'hidden',
+          boxSizing: 'border-box',
         }}
       >
-        {children}
-      </AbsoluteFill>
+        <div
+          style={{
+            position: 'relative',
+            width: '100%',
+            height: '100%',
+            transform: `translate3d(${translateX.toFixed(2)}px, ${translateY.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`,
+            transformOrigin: '50% 45%',
+          }}
+        >
+          {children}
+        </div>
+      </div>
 
+      {/* Static HUD Layer: progress bar, TopWindowBar, DynamicCaptions, CreatorWatermark, SafeZoneOverlay. */}
       <div
         style={{
           position: 'absolute',
@@ -150,7 +171,9 @@ export const CameraStage: React.FC<CameraStageProps> = ({
         />
       </div>
 
-      <CreatorWatermark sceneIndex={sceneIndex} />
+      {hudOverlay}
+
+      <CreatorWatermark sceneIndex={sceneIndex} reserveTopChrome={reserveTopChrome} />
       <SafeZoneOverlay visible={showSafeZone} />
     </AbsoluteFill>
   );
