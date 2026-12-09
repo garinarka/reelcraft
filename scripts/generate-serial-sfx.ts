@@ -112,8 +112,7 @@ function buildGlitch(): Float32Array {
     const t = i / SAMPLE_RATE;
     const norm = i / len;
     // Sample-and-hold decimation creates crisp digital static texture.
-    const step = i % 19 === 0;
-    if (step) {
+    if (i % 19 === 0) {
       hold = noise();
     }
     const gate = Math.sin(2 * Math.PI * 34 * t) > -0.25 ? 1 : 0.18;
@@ -159,19 +158,90 @@ function buildBreath(): Float32Array {
   return out;
 }
 
-function buildDronePart1(): Float32Array {
+function buildDoorChain(): Float32Array {
+  const len = Math.round(SAMPLE_RATE * 0.85);
+  const out = new Float32Array(len);
+  const noise = createNoise(4102);
+  const clinks = [0.05, 0.16, 0.28, 0.44, 0.58];
+  for (let i = 0; i < len; i += 1) {
+    const t = i / SAMPLE_RATE;
+    let sum = 0;
+    for (let c = 0; c < clinks.length; c += 1) {
+      const dt = t - (clinks[c] ?? 0);
+      if (dt >= 0) {
+        const ring =
+          Math.sin(2 * Math.PI * (2420 + c * 210) * dt) * 0.32 +
+          Math.sin(2 * Math.PI * (3810 + c * 170) * dt) * 0.22;
+        sum += (ring + noise() * 0.25) * Math.exp(-dt * 42);
+      }
+    }
+    const creak = Math.sin(2 * Math.PI * (195 + 40 * Math.sin(2 * Math.PI * 4 * t)) * t) * 0.14;
+    const creakEnv = t > 0.22 ? Math.exp(-(t - 0.22) * 3.8) : 0;
+    out[i] = (sum * 0.72 + creak * creakEnv) * 0.82;
+  }
+  return out;
+}
+
+function buildDoorSlam(): Float32Array {
+  const len = Math.round(SAMPLE_RATE * 0.65);
+  const out = new Float32Array(len);
+  const noise = createNoise(8812);
+  let lp = 0;
+  for (let i = 0; i < len; i += 1) {
+    const t = i / SAMPLE_RATE;
+    lp += 0.18 * (noise() - lp);
+    const subBoom = Math.sin(2 * Math.PI * 64 * t) * Math.exp(-t * 9.5) * 0.88;
+    const woodCrack = Math.sin(2 * Math.PI * 192 * t) * Math.exp(-t * 22) * 0.45;
+    const latch = t > 0.14 ? Math.sin(2 * Math.PI * 1850 * (t - 0.14)) * Math.exp(-(t - 0.14) * 55) * 0.35 : 0;
+    const attack = Math.min(1, t / 0.002);
+    out[i] = (subBoom + woodCrack + lp * Math.exp(-t * 24) * 0.65 + latch) * attack * 0.92;
+  }
+  return out;
+}
+
+function buildRingtone(): Float32Array {
+  // Cold minimalist thriller phone ring burst (1.1s).
+  const len = Math.round(SAMPLE_RATE * 1.1);
+  const out = new Float32Array(len);
+  for (let i = 0; i < len; i += 1) {
+    const t = i / SAMPLE_RATE;
+    const pulse = (t < 0.36 || (t >= 0.48 && t < 0.88)) ? 1 : 0;
+    const tremolo = 0.7 + 0.3 * Math.sin(2 * Math.PI * 22 * t);
+    const carrier =
+      Math.sin(2 * Math.PI * 523.25 * t) * 0.42 +
+      Math.sin(2 * Math.PI * 783.99 * t) * 0.32 +
+      Math.sin(2 * Math.PI * 1046.5 * t) * 0.14;
+    const edge = Math.min(1, t / 0.015) * Math.min(1, (1.1 - t) / 0.05);
+    out[i] = carrier * tremolo * pulse * edge * 0.66;
+  }
+  return out;
+}
+
+function buildCallConnect(): Float32Array {
+  const len = Math.round(SAMPLE_RATE * 0.35);
+  const out = new Float32Array(len);
+  for (let i = 0; i < len; i += 1) {
+    const t = i / SAMPLE_RATE;
+    const a = Math.sin(2 * Math.PI * 660 * t) * Math.exp(-t * 16) * 0.45;
+    const b = t > 0.07 ? Math.sin(2 * Math.PI * 990 * (t - 0.07)) * Math.exp(-(t - 0.07) * 14) * 0.52 : 0;
+    out[i] = (a + b) * 0.72;
+  }
+  return out;
+}
+
+function buildDrone(baseHz: number, detuneHz: number, seed: number): Float32Array {
   // Seamless 12-second loop using integer cycle counts so looping never clicks.
   const durationSec = 12;
   const len = SAMPLE_RATE * durationSec;
   const out = new Float32Array(len);
-  const noise = createNoise(2200);
+  const noise = createNoise(seed);
   let lp = 0;
 
   for (let i = 0; i < len; i += 1) {
     const t = i / SAMPLE_RATE;
-    const sub1 = Math.sin(2 * Math.PI * 55 * t) * 0.42;
-    const sub2 = Math.sin(2 * Math.PI * 55.25 * t) * 0.28;
-    const fifth = Math.sin(2 * Math.PI * 82.5 * t) * 0.16;
+    const sub1 = Math.sin(2 * Math.PI * baseHz * t) * 0.42;
+    const sub2 = Math.sin(2 * Math.PI * (baseHz + detuneHz) * t) * 0.28;
+    const fifth = Math.sin(2 * Math.PI * (baseHz * 1.5) * t) * 0.16;
     const swell = 0.78 + 0.22 * Math.sin(2 * Math.PI * (t / durationSec));
     lp += 0.012 * (noise() - lp);
     out[i] = (sub1 + sub2 + fifth + lp * 0.35) * swell * 0.65;
@@ -190,9 +260,15 @@ function main(): void {
   writeMonoWav(path.join(outDir, 'glitch.wav'), buildGlitch());
   writeMonoWav(path.join(outDir, 'knock.wav'), buildKnock());
   writeMonoWav(path.join(outDir, 'breath.wav'), buildBreath());
-  writeMonoWav(path.join(outDir, 'drone-p1.wav'), buildDronePart1());
+  writeMonoWav(path.join(outDir, 'door-chain.wav'), buildDoorChain());
+  writeMonoWav(path.join(outDir, 'door-slam.wav'), buildDoorSlam());
+  writeMonoWav(path.join(outDir, 'ringtone.wav'), buildRingtone());
+  writeMonoWav(path.join(outDir, 'call-connect.wav'), buildCallConnect());
+  writeMonoWav(path.join(outDir, 'drone-p1.wav'), buildDrone(55, 0.25, 2200));
+  writeMonoWav(path.join(outDir, 'drone-p2.wav'), buildDrone(52, 0.5, 2202));
+  writeMonoWav(path.join(outDir, 'drone-p3.wav'), buildDrone(48, 0.75, 2203));
 
-  console.log(`Generated 8 original serial thriller WAV stems in ${outDir}`);
+  console.log(`Generated 14 original serial thriller WAV stems in ${outDir}`);
 }
 
 main();

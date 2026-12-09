@@ -17,7 +17,7 @@ export const NotificationScene: React.FC<NotificationSceneProps> = ({ scene, clo
     return null;
   }
 
-  const notifEnterFrame = Math.round(0.15 * fps);
+  const notifEnterFrame = Math.round((scene.startSec + 0.15) * fps);
   const notifSpring = spring({
     frame: Math.max(0, frame - notifEnterFrame),
     fps,
@@ -42,31 +42,33 @@ export const NotificationScene: React.FC<NotificationSceneProps> = ({ scene, clo
     extrapolateRight: 'clamp',
   });
 
+  const isDanger = config.accent === 'danger';
+  const accentColor = isDanger ? SERIAL_PALETTE.accentDanger : SERIAL_PALETTE.accentNomorA;
+  const accentText = isDanger ? SERIAL_PALETTE.accentDangerText : SERIAL_PALETTE.accentNomorA;
+
   return (
     <div
       style={{
         position: 'absolute',
-        left: SERIAL_SAFE_BOUNDS.left,
-        top: SERIAL_SAFE_BOUNDS.top,
-        width: SERIAL_SAFE_BOUNDS.width,
-        height: SERIAL_SAFE_BOUNDS.height,
+        left: SERIAL_SAFE_BOUNDS.upperLeft,
+        top: SERIAL_SAFE_BOUNDS.top + 110,
+        width: SERIAL_SAFE_BOUNDS.upperWidth,
         display: 'flex',
         flexDirection: 'column',
-        justifyContent: 'center',
         gap: 64,
         boxSizing: 'border-box',
       }}
     >
-      {/* Lockscreen SMS banner from own number */}
+      {/* Symmetric Upper-Band lockscreen notification banner (clears right rail vertically). */}
       <div
         style={{
           transform: `translateY(${notifY}px)`,
           opacity: notifOpacity,
           backgroundColor: SERIAL_PALETTE.bubbleIncoming,
-          border: `1px solid ${SERIAL_PALETTE.bubbleIncomingBorder}`,
-          borderLeft: `5px solid ${SERIAL_PALETTE.accentNomorA}`,
+          border: `1px solid ${isDanger ? 'rgba(255, 59, 78, 0.45)' : SERIAL_PALETTE.bubbleIncomingBorder}`,
+          borderLeft: `5px solid ${accentColor}`,
           borderRadius: 18,
-          padding: '26px 30px',
+          padding: '28px 32px',
           boxShadow: '0 22px 48px rgba(0, 0, 0, 0.55)',
           boxSizing: 'border-box',
         }}
@@ -85,7 +87,7 @@ export const NotificationScene: React.FC<NotificationSceneProps> = ({ scene, clo
                 width: 12,
                 height: 12,
                 borderRadius: 999,
-                backgroundColor: SERIAL_PALETTE.accentNomorA,
+                backgroundColor: accentColor,
               }}
             />
             <span
@@ -93,12 +95,12 @@ export const NotificationScene: React.FC<NotificationSceneProps> = ({ scene, clo
                 fontFamily: SERIAL_FONTS.mono,
                 fontSize: 22,
                 fontWeight: 600,
-                color: SERIAL_PALETTE.accentNomorA,
+                color: accentText,
                 letterSpacing: '0.06em',
                 textTransform: 'uppercase',
               }}
             >
-              SMS MASUK
+              {config.badgeLabel}
             </span>
           </div>
           <span
@@ -136,11 +138,12 @@ export const NotificationScene: React.FC<NotificationSceneProps> = ({ scene, clo
         </div>
       </div>
 
-      {/* Opening 3-second hook headline */}
+      {/* Opening hook headline constrained to lowerWidth so it stays clear if extending past y=840. */}
       <div
         style={{
           transform: `translateY(${heroY}px)`,
           opacity: heroOpacity,
+          maxWidth: SERIAL_SAFE_BOUNDS.lowerWidth,
           textAlign: 'left',
         }}
       >

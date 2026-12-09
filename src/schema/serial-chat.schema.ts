@@ -24,6 +24,18 @@ export const SerialEffectSchema = z.enum([
   'vignette_pulse',
 ]);
 
+export const SerialRoomStateSchema = z.enum([
+  'bed-lamp-on',
+  'bed-lamp-off',
+  'lamp-flicker',
+  'window-freeze',
+  'door-crack',
+  'hallway-silhouette',
+  'camera-behind',
+  'sent-folder-twist',
+  'none',
+]);
+
 export const SerialMessageSchema = z.object({
   from: SerialMessageSenderSchema,
   text: z.string().min(1).max(200),
@@ -63,14 +75,17 @@ export const SerialCountdownConfigSchema = z.object({
   from: z.number().int().min(1).max(10),
   startSec: z.number().min(0),
   endSec: z.number().positive(),
+  label: z.string().max(64).optional(),
 });
 
 export const SerialEndCardConfigSchema = z.object({
   questionText: z.string().min(1).max(120),
   questionAtSec: z.number().min(0),
-  ctaText: z.string().min(1).max(220),
+  continuationLabel: z.string().min(1).max(64).default('BERSAMBUNG'),
+  nextPartTitle: z.string().min(1).max(80).optional(),
+  ctaText: z.string().max(220).optional(),
   ctaAtSec: z.number().min(0),
-  nextScheduleLabel: z.string().max(80).optional(),
+  mode: z.enum(['linear', 'finale']).default('linear'),
 });
 
 export const SerialNotificationConfigSchema = z.object({
@@ -78,6 +93,41 @@ export const SerialNotificationConfigSchema = z.object({
   previewLabel: z.string().min(1).max(80),
   heroText: z.string().min(1).max(120),
   heroAtSec: z.number().min(0),
+  badgeLabel: z.string().min(1).max(32).default('SMS MASUK'),
+  accent: z.enum(['cyan', 'danger']).default('cyan'),
+});
+
+export const SerialVoiceNoteConfigSchema = z.object({
+  senderName: z.string().min(1).max(48),
+  durationLabel: z.string().min(1).max(16),
+  playingAtSec: z.number().min(0),
+  endAtSec: z.number().positive(),
+  accent: z.enum(['cyan', 'danger']).default('cyan'),
+  statusNote: z.string().max(80).optional(),
+});
+
+export const SerialOperatorAppConfigSchema = z.object({
+  carrierName: z.string().min(1).max(40).default('LOG JARINGAN SIM'),
+  realClock: z.string().regex(/^\d{2}\.\d{2}$/),
+  frozenClock: z.string().regex(/^\d{2}\.\d{2}$/),
+  activeSenderLabel: z.string().min(1).max(64),
+  duplicateSenderLabel: z.string().min(1).max(64),
+  distanceText: z.string().min(1).max(80),
+  alertText: z.string().min(1).max(120),
+  revealAtSec: z.number().min(0),
+});
+
+export const SerialVideoCallConfigSchema = z.object({
+  callerName: z.string().min(1).max(48),
+  callerSubtext: z.string().min(1).max(64),
+  autoAnswerAtSec: z.number().min(0),
+  viewLabel: z.string().min(1).max(64),
+  revealBehindAtSec: z.number().min(0),
+});
+
+export const SerialClockStepSchema = z.object({
+  atSec: z.number().min(0),
+  clock: z.string().regex(/^\d{2}\.\d{2}$/),
 });
 
 export const SerialSceneSchema = z.object({
@@ -86,6 +136,11 @@ export const SerialSceneSchema = z.object({
   endSec: z.number().positive(),
   type: SerialSceneTypeSchema,
   label: z.string().max(64).optional(),
+  clockOverride: z
+    .string()
+    .regex(/^\d{2}\.\d{2}$/)
+    .optional(),
+  clockSteps: z.array(SerialClockStepSchema).optional(),
   messages: z.array(SerialMessageSchema).default([]),
   typingGhosts: z.array(SerialTypingGhostSchema).default([]),
   narration: SerialSpokenLineSchema.optional(),
@@ -93,12 +148,13 @@ export const SerialSceneSchema = z.object({
   sfx: z.array(SerialSfxCueSchema).default([]),
   effects: z.array(SerialEffectSchema).default([]),
   notification: SerialNotificationConfigSchema.optional(),
+  voicenote: SerialVoiceNoteConfigSchema.optional(),
+  operatorApp: SerialOperatorAppConfigSchema.optional(),
+  videoCall: SerialVideoCallConfigSchema.optional(),
   countdown: SerialCountdownConfigSchema.optional(),
   windowClue: SerialWindowClueSchema.optional(),
   endcard: SerialEndCardConfigSchema.optional(),
-  roomState: z
-    .enum(['bed-lamp-on', 'bed-lamp-off', 'lamp-flicker', 'window-freeze', 'none'])
-    .optional(),
+  roomState: SerialRoomStateSchema.optional(),
   reactionNote: z.string().max(80).optional(),
   backgroundMedia: z.string().min(1).optional(),
 });
@@ -123,7 +179,7 @@ export const SerialPartSchema = z
     seriesId: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
     seriesTitle: z.string().min(1).max(120),
     part: z.number().int().min(1).max(20),
-    totalParts: z.number().int().min(1).max(20).default(5),
+    totalParts: z.number().int().min(1).max(20).default(3),
     partTitle: z.string().min(1).max(120),
     fps: z.literal(30),
     width: z.literal(1080),
@@ -176,6 +232,7 @@ export type SerialEffect = z.infer<typeof SerialEffectSchema>;
 export type SerialSfxCue = z.infer<typeof SerialSfxCueSchema>;
 export type SerialSpokenLine = z.infer<typeof SerialSpokenLineSchema>;
 export type SerialTypingGhost = z.infer<typeof SerialTypingGhostSchema>;
+export type SerialRoomState = z.infer<typeof SerialRoomStateSchema>;
 
 export function getSerialDurationSec(part: SerialPart): number {
   return part.scenes.reduce((maxEnd, scene) => Math.max(maxEnd, scene.endSec), 0);
@@ -183,4 +240,17 @@ export function getSerialDurationSec(part: SerialPart): number {
 
 export function getSerialDurationInFrames(part: SerialPart): number {
   return Math.max(1, Math.round(getSerialDurationSec(part) * part.fps));
+}
+
+export function resolveSerialClock(part: SerialPart, scene: SerialScene, currentSec: number): string {
+  if (scene.clockSteps && scene.clockSteps.length > 0) {
+    let activeClock = scene.clockOverride ?? part.clock;
+    for (const step of scene.clockSteps) {
+      if (currentSec >= step.atSec) {
+        activeClock = step.clock;
+      }
+    }
+    return activeClock;
+  }
+  return scene.clockOverride ?? part.clock;
 }

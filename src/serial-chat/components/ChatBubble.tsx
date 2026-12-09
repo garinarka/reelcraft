@@ -1,7 +1,7 @@
 import React from 'react';
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import type { SerialMessage } from '../../schema/serial-chat.schema.js';
-import { SERIAL_FONTS, SERIAL_PALETTE } from '../theme.js';
+import { SERIAL_FONTS, SERIAL_PALETTE, SERIAL_SAFE_BOUNDS } from '../theme.js';
 
 export interface ChatBubbleProps {
   message: SerialMessage;
@@ -32,6 +32,7 @@ export const ChatBubble: React.FC<ChatBubbleProps> = ({
   const isOutgoing = message.from === 'rani';
   const isNomorB = message.from === 'nomor_b';
   const accentColor = isNomorB ? SERIAL_PALETTE.accentDanger : SERIAL_PALETTE.accentNomorA;
+  const labelColor = isNomorB ? SERIAL_PALETTE.accentDangerText : SERIAL_PALETTE.accentNomorA;
 
   const translateY = interpolate(progress, [0, 1], [22, 0]);
   const scale = interpolate(progress, [0, 1], [0.96, 1]);
@@ -47,6 +48,8 @@ export const ChatBubble: React.FC<ChatBubbleProps> = ({
         flexDirection: 'column',
         alignItems: isOutgoing ? 'flex-end' : 'flex-start',
         width: '100%',
+        // Keep outgoing bubbles clear of the 180px lower-right action rail.
+        paddingRight: isOutgoing ? SERIAL_SAFE_BOUNDS.rightRailClearance : 0,
         transform: `translateY(${translateY}px) scale(${scale})`,
         transformOrigin: isOutgoing ? 'right bottom' : 'left bottom',
         opacity,
@@ -59,7 +62,7 @@ export const ChatBubble: React.FC<ChatBubbleProps> = ({
             fontFamily: SERIAL_FONTS.sans,
             fontSize: 22,
             fontWeight: 600,
-            color: accentColor,
+            color: labelColor,
             marginBottom: 8,
             paddingLeft: 6,
             letterSpacing: '0.01em',
@@ -71,11 +74,13 @@ export const ChatBubble: React.FC<ChatBubbleProps> = ({
 
       <div
         style={{
-          maxWidth: '86%',
+          maxWidth: isOutgoing ? 760 : 780,
           backgroundColor: isOutgoing
             ? SERIAL_PALETTE.bubbleOutgoing
             : SERIAL_PALETTE.bubbleIncoming,
-          border: isOutgoing ? 'none' : `1px solid ${SERIAL_PALETTE.bubbleIncomingBorder}`,
+          border: isOutgoing
+            ? 'none'
+            : `1px solid ${isNomorB ? 'rgba(255, 59, 78, 0.48)' : SERIAL_PALETTE.bubbleIncomingBorder}`,
           // Semantic left accent marks incoming sender identity (Nomor A cyan vs Nomor B red).
           borderLeft: isOutgoing ? 'none' : `4px solid ${accentColor}`,
           borderRadius: isOutgoing ? '22px 22px 6px 22px' : '22px 22px 22px 6px',

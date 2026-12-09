@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   CANVAS,
+  SAFE_BANDS,
   SAFE_ZONE,
   SPRING_PROFILES,
   STAGE_BANDS,
@@ -23,6 +24,14 @@ describe('BangMotion Primitives & Safe Zone Invariants', () => {
       expect(band.bottom).toBeLessThanOrEqual(SAFE_ZONE.bottom);
       expect(band.bottom - band.top).toBe(band.height);
     }
+
+    // Two-band L-shaped Safe Zone invariants: symmetric upper band, lower right-rail clearance, true center.
+    expect(SAFE_BANDS.upper.left).toBe(CANVAS.width - SAFE_BANDS.upper.right);
+    expect((SAFE_BANDS.upper.left + SAFE_BANDS.upper.right) / 2).toBe(CANVAS.width / 2);
+    expect(SAFE_BANDS.lower.right).toBe(CANVAS.width - SAFE_BANDS.rightRailWidth);
+    expect(SAFE_BANDS.trueCenter.centerX).toBe(CANVAS.width / 2);
+    expect((SAFE_BANDS.trueCenter.left + SAFE_BANDS.trueCenter.right) / 2).toBe(CANVAS.width / 2);
+    expect(SAFE_BANDS.trueCenter.right).toBeLessThanOrEqual(SAFE_BANDS.lower.right);
   });
 
   it('produces deterministic seeded values across repeated calls', () => {

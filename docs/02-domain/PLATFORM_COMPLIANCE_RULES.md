@@ -42,6 +42,7 @@ Cross-posting a video carrying a TikTok, CapCut, Instagram, Shopee, or Douyin wa
 ### `COMP-006` Mobile Legibility & Safe-Zone Compliance
 Obscured captions, unreadable micro-text, or product callouts hidden behind TikTok's yellow basket or Like/Comment buttons destroy watch retention and viewer trust.
 - **Engine Mandate:** All informative text, charts, captions, and CTAs must reside strictly inside the Active Safe Content Box (`x: 64..920`, `y: 240..1440` on `1080x1920`), with minimum `>= 4.5:1` contrast ratio for all primary copy and captions.
+- **Human-Approved Two-Band (L-Shaped) Clarification (`BUNDLE-007`):** Because TikTok, IG Reels, and YouTube Shorts right-hand engagement rails begin in the lower half of the viewport (`y >= 840`), compositions using the Two-Band L-Shaped Safe Zone (`SAFE_BANDS`) may span symmetrically in the Upper Band (`y: 220..840`, `x: 56..1024`, center `540px`) and render full-bleed (`0..1080`) decorative UI chrome bars (such as mobile chat headers) with safe inner text padding (`>= 56px`), while strictly reserving the Lower Right Action Rail (`x <= 900` for `y: 840..1440`) and Bottom Safe Margin (`y <= 1440`).
 
 ### `COMP-007` Anti-Slop Copy & Zero Em Dashes
 - **Engine Mandate:** Episode validation rejects em dash characters (`\u2014`) in on-screen text and captions.

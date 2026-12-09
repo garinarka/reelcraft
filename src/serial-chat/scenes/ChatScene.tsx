@@ -35,6 +35,9 @@ export const ChatScene: React.FC<ChatSceneProps> = ({
     .filter((msg) => frame >= Math.round(msg.atSec * fps))
     .slice(-4);
 
+  const latestMessage = deliveredMessages[deliveredMessages.length - 1];
+  const isDangerThread = latestMessage?.from === 'nomor_b';
+
   let activeTyping: { from: SerialMessage['from']; startFrame: number } | null = null;
 
   for (const msg of allMessages) {
@@ -68,48 +71,53 @@ export const ChatScene: React.FC<ChatSceneProps> = ({
       )
     : 0;
 
+  const firstSceneMsgAt = activeScene.messages[0]?.atSec;
+  const reactionRevealSec =
+    firstSceneMsgAt !== undefined ? firstSceneMsgAt + 0.65 : activeScene.startSec + 0.8;
+
+  const headerAccent =
+    isDangerThread || activeTyping?.from === 'nomor_b'
+      ? SERIAL_PALETTE.accentDanger
+      : SERIAL_PALETTE.accentNomorA;
+  const headerAccentText =
+    isDangerThread || activeTyping?.from === 'nomor_b'
+      ? SERIAL_PALETTE.accentDangerText
+      : SERIAL_PALETTE.accentNomorA;
+
   return (
-    <div
-      style={{
-        position: 'absolute',
-        left: SERIAL_SAFE_BOUNDS.left,
-        top: SERIAL_SAFE_BOUNDS.chatTop,
-        width: SERIAL_SAFE_BOUNDS.width,
-        height: SERIAL_SAFE_BOUNDS.chatBottom - SERIAL_SAFE_BOUNDS.chatTop,
-        display: 'flex',
-        flexDirection: 'column',
-        boxSizing: 'border-box',
-      }}
-    >
-      {/* Compact phone chat thread header */}
+    <>
+      {/* Full-bleed edge-to-edge phone chat header inside symmetric Upper Band (56px inner padding). */}
       <div
         style={{
+          position: 'absolute',
+          left: 0,
+          top: SERIAL_SAFE_BOUNDS.contactHeaderTop,
+          width: SERIAL_SAFE_BOUNDS.canvasWidth,
+          padding: `18px ${SERIAL_SAFE_BOUNDS.upperLeft}px`,
+          backgroundColor: 'rgba(15, 19, 28, 0.94)',
+          borderTop: `1px solid ${isDangerThread ? 'rgba(255, 59, 78, 0.45)' : SERIAL_PALETTE.bubbleIncomingBorder}`,
+          borderBottom: `1px solid ${isDangerThread ? 'rgba(255, 59, 78, 0.45)' : SERIAL_PALETTE.bubbleIncomingBorder}`,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          padding: '18px 24px',
-          backgroundColor: 'rgba(18, 22, 32, 0.92)',
-          border: `1px solid ${SERIAL_PALETTE.bubbleIncomingBorder}`,
-          borderRadius: 16,
-          marginBottom: 24,
           boxSizing: 'border-box',
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
           <div
             style={{
-              width: 52,
-              height: 52,
+              width: 54,
+              height: 54,
               borderRadius: 999,
               backgroundColor: SERIAL_PALETTE.bubbleIncoming,
-              border: `2px solid ${SERIAL_PALETTE.accentNomorA}`,
+              border: `2px solid ${headerAccent}`,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               fontFamily: SERIAL_FONTS.sans,
               fontSize: 24,
               fontWeight: 700,
-              color: SERIAL_PALETTE.accentNomorA,
+              color: headerAccentText,
             }}
           >
             R
@@ -130,11 +138,15 @@ export const ChatScene: React.FC<ChatSceneProps> = ({
               style={{
                 fontFamily: SERIAL_FONTS.mono,
                 fontSize: 20,
-                color: activeTyping ? SERIAL_PALETTE.accentNomorA : SERIAL_PALETTE.textMuted,
+                color: activeTyping || isDangerThread ? headerAccentText : SERIAL_PALETTE.textMuted,
                 marginTop: 2,
               }}
             >
-              {activeTyping ? 'mengetik...' : 'Nomor sendiri'}
+              {activeTyping
+                ? 'mengetik...'
+                : isDangerThread
+                  ? 'Sinyal duplikat aktif'
+                  : 'Nomor sendiri'}
             </div>
           </div>
         </div>
@@ -146,7 +158,7 @@ export const ChatScene: React.FC<ChatSceneProps> = ({
               fontFamily: SERIAL_FONTS.mono,
               fontSize: 22,
               fontWeight: 700,
-              color: SERIAL_PALETTE.accentDanger,
+              color: SERIAL_PALETTE.accentDangerText,
               letterSpacing: '0.06em',
             }}
           >
@@ -155,61 +167,84 @@ export const ChatScene: React.FC<ChatSceneProps> = ({
         )}
       </div>
 
-      {/* Chat message feed flows top-down like a real SMS inbox */}
+      {/* Chat message feed flows top-down; incoming stops well left of right rail, outgoing clears 180px rail. */}
       <div
         style={{
-          flex: 1,
+          position: 'absolute',
+          left: SERIAL_SAFE_BOUNDS.upperLeft,
+          top: SERIAL_SAFE_BOUNDS.chatFeedTop,
+          width: SERIAL_SAFE_BOUNDS.upperWidth,
+          height: SERIAL_SAFE_BOUNDS.chatBottom - SERIAL_SAFE_BOUNDS.chatFeedTop,
           display: 'flex',
           flexDirection: 'column',
-          justifyContent: 'flex-start',
-          gap: 22,
-          overflow: 'hidden',
-          paddingTop: 8,
-          paddingBottom: 12,
+          boxSizing: 'border-box',
         }}
       >
-        {deliveredMessages.map((msg, idx) => (
-          <ChatBubble
-            key={`${msg.from}-${msg.atSec}-${idx}`}
-            message={msg}
-            senderDisplayName={msg.from === 'nomor_b' ? 'Nomor B' : contactNameA}
-            clockLabel={clock}
-          />
-        ))}
-
-        {activeTyping && (
-          <TypingIndicator
-            visible
-            startFrame={activeTyping.startFrame}
-            senderName={activeTyping.from === 'nomor_b' ? 'Nomor B' : contactNameA}
-            accentColor={
-              activeTyping.from === 'nomor_b'
-                ? SERIAL_PALETTE.accentDanger
-                : SERIAL_PALETTE.accentNomorA
-            }
-          />
-        )}
-      </div>
-
-      {/* Subtle atmospheric reaction cue in Scene 2 */}
-      {activeScene.reactionNote && currentSec >= 10.2 && currentSec <= activeScene.endSec && (
         <div
           style={{
-            marginTop: 6,
-            fontFamily: SERIAL_FONTS.sans,
-            fontSize: 24,
-            fontStyle: 'italic',
-            color: SERIAL_PALETTE.textMuted,
-            textAlign: 'right',
-            opacity: interpolate(currentSec, [10.2, 10.6], [0, 0.9], {
-              extrapolateLeft: 'clamp',
-              extrapolateRight: 'clamp',
-            }),
+            flex: 1,
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'flex-start',
+            gap: 22,
+            overflow: 'hidden',
+            paddingTop: 4,
+            paddingBottom: 12,
           }}
         >
-          {activeScene.reactionNote}
+          {deliveredMessages.map((msg, idx) => (
+            <ChatBubble
+              key={`${msg.from}-${msg.atSec}-${idx}`}
+              message={msg}
+              senderDisplayName={msg.from === 'nomor_b' ? `${contactNameA} - Duplikat` : contactNameA}
+              clockLabel={clock}
+            />
+          ))}
+
+          {activeTyping && (
+            <TypingIndicator
+              visible
+              startFrame={activeTyping.startFrame}
+              senderName={
+                activeTyping.from === 'nomor_b' ? `${contactNameA} - Duplikat` : contactNameA
+              }
+              accentColor={
+                activeTyping.from === 'nomor_b'
+                  ? SERIAL_PALETTE.accentDanger
+                  : SERIAL_PALETTE.accentNomorA
+              }
+            />
+          )}
         </div>
-      )}
-    </div>
+
+        {/* Left-aligned atmospheric reaction cue keeps clear of lower-right platform icons. */}
+        {activeScene.reactionNote &&
+          currentSec >= reactionRevealSec &&
+          currentSec <= activeScene.endSec && (
+            <div
+              style={{
+                marginTop: 6,
+                maxWidth: SERIAL_SAFE_BOUNDS.lowerWidth - 24,
+                fontFamily: SERIAL_FONTS.sans,
+                fontSize: 24,
+                fontStyle: 'italic',
+                color: SERIAL_PALETTE.textMuted,
+                textAlign: 'left',
+                opacity: interpolate(
+                  currentSec,
+                  [reactionRevealSec, reactionRevealSec + 0.4],
+                  [0, 0.92],
+                  {
+                    extrapolateLeft: 'clamp',
+                    extrapolateRight: 'clamp',
+                  },
+                ),
+              }}
+            >
+              {activeScene.reactionNote}
+            </div>
+          )}
+      </div>
+    </>
   );
 };

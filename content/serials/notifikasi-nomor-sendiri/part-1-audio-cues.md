@@ -1,7 +1,7 @@
-# Part 1/5 ("Dua Aku"): Daftar SFX, Musik, dan Audio Cue Sheet
+# Part 1/3 ("Dua Aku"): Daftar SFX, Musik, dan Audio Cue Sheet
 
 - **Serial:** Notifikasi dari Nomor Sendiri
-- **Part:** 1/5 ("Dua Aku")
+- **Part:** 1/3 ("Dua Aku")
 - **Durasi:** 55 detik (`1650` frame @ `30 fps`)
 - **Jam di Layar:** `21.47` (konstan sepanjang Part 1)
 - **Format Canvas:** `1080x1920` (9:16 vertikal)
@@ -53,8 +53,8 @@
 
 ## 4. Rencana Distribusi Part 1 (Siap Salin)
 
-- **Jadwal tayang:** Hari 1 pukul 19.00 (kelompokkan ke fitur Series).
-- **Caption:** `Dua 'aku' di balik pintu. Part 2 besok jam 19.00.`
+- **Format Serial:** 3 Part Linear (masukkan ke fitur Series / Playlist berurutan).
+- **Caption:** `Dua 'aku' di balik pintu. Perhatikan pantulan kaca di detik 0:41 sebelum lanjut ke Part 2.`
 - **Hashtag:** `#ceritaanimasi #misteri #thriller #bersambung #fyp`
-- **Komentar sematan:** `Buka pintu atau jangan? Tulis BUKA atau JANGAN di komentar. Pilihan terbanyak jadi alur Part 2 besok jam 19.00.`
-- **Pancingan tonton ulang:** Cek lagi pantulan jendela di detik `0:41` sebelum Part 2 tayang.
+- **Komentar sematan:** `Perhatikan pantulan kaca di detik 0:41. Menurutmu siapa yang di balik pintu, dan siapa yang mengirim SMS? Tulis teorimu di bawah.`
+- **Pancingan tonton ulang:** Cek angka merah samar di pantulan kaca jendela pada detik `0:41`.

@@ -2,7 +2,7 @@
   "seriesId": "notifikasi-nomor-sendiri",
   "seriesTitle": "Notifikasi dari Nomor Sendiri",
   "part": 1,
-  "totalParts": 5,
+  "totalParts": 3,
   "partTitle": "Dua Aku",
   "fps": 30,
   "width": 1080,
@@ -357,9 +357,10 @@
       "endcard": {
         "questionText": "Dua 'aku'. Mana yang asli?",
         "questionAtSec": 49,
-        "ctaText": "Part 2 besok jam 19.00. Buka pintu atau jangan? Tulis BUKA atau JANGAN. Pilihan terbanyak jadi alur Part 2.",
-        "ctaAtSec": 51.8,
-        "nextScheduleLabel": "Part 2 besok jam 19.00"
+        "continuationLabel": "BERSAMBUNG KE PART 2/3",
+        "nextPartTitle": "Part 2: Celah Pintu",
+        "ctaAtSec": 51.4,
+        "mode": "linear"
       },
       "roomState": "none"
     }

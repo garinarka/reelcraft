@@ -1,0 +1,327 @@
+{
+  "seriesId": "notifikasi-nomor-sendiri",
+  "seriesTitle": "Notifikasi dari Nomor Sendiri",
+  "part": 3,
+  "totalParts": 3,
+  "partTitle": "Pukul 22.00",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "clock": "21.59",
+  "contactNameA": "Rani (Aku)",
+  "vignetteLevel": 0.54,
+  "provenance": {
+    "voiceoverSource": "none",
+    "ttsProvider": null,
+    "visualSource": "code-motion",
+    "notes": "Audio Part 3 memakai SFX dan drone prosedural orisinal + subtitle kata-per-kata. Siap menerima VO ElevenLabs Web atau rekaman manusia sesuai part-3-audio-cues.md."
+  },
+  "music": {
+    "file": "sfx/serial/drone-p3.wav",
+    "startSec": 0.4,
+    "volume": 0.3,
+    "duckedVolume": 0.13,
+    "description": "Drone sub-bass terdalam (48 Hz) menuju klimaks pukul 22.00."
+  },
+  "scenes": [
+    {
+      "id": "p3-s1",
+      "startSec": 0,
+      "endSec": 15.0,
+      "type": "videocall",
+      "label": "Video Call Terangkat Sendiri",
+      "messages": [
+        {
+          "from": "nomor_a",
+          "text": "Jangan menoleh! Matikan lampu sebelum 22.00.",
+          "atSec": 11.4
+        }
+      ],
+      "typingGhosts": [],
+      "videoCall": {
+        "callerName": "Rani (Aku)",
+        "callerSubtext": "Sinyal Duplikat - 0 meter",
+        "autoAnswerAtSec": 4.4,
+        "viewLabel": "KAMERA BELAKANG - AKTIF",
+        "revealBehindAtSec": 4.5
+      },
+      "narration": {
+        "text": "Panggilan video itu terangkat sendiri. Kameranya menyorot punggungku dari sudut gelap kamar.",
+        "atSec": 5.0,
+        "endSec": 10.8,
+        "speakerLabel": "Rani"
+      },
+      "sfx": [
+        {
+          "file": "sfx/serial/ringtone.wav",
+          "atSec": 0.15,
+          "volume": 0.85,
+          "note": "Dering pertama video call masuk"
+        },
+        {
+          "file": "sfx/serial/ringtone.wav",
+          "atSec": 2.1,
+          "volume": 0.88,
+          "note": "Dering kedua sebelum terangkat otomatis"
+        },
+        {
+          "file": "sfx/serial/call-connect.wav",
+          "atSec": 4.4,
+          "volume": 0.9,
+          "note": "Panggilan video terangkat sendiri tanpa disentuh"
+        },
+        {
+          "file": "sfx/serial/glitch.wav",
+          "atSec": 4.45,
+          "volume": 0.72,
+          "note": "Glitch pembuka POV kamera belakang"
+        },
+        {
+          "file": "sfx/serial/breath.wav",
+          "atSec": 7.6,
+          "volume": 0.65,
+          "note": "Napas tercekat melihat punggung sendiri di layar"
+        },
+        {
+          "file": "sfx/serial/vibrate.wav",
+          "atSec": 11.35,
+          "volume": 0.86,
+          "note": "Getar SMS darurat Nomor A"
+        },
+        {
+          "file": "sfx/serial/notif.wav",
+          "atSec": 11.4,
+          "volume": 0.9,
+          "note": "SMS darurat larangan menoleh"
+        }
+      ],
+      "effects": [
+        "glitch_red",
+        "shake"
+      ],
+      "roomState": "camera-behind"
+    },
+    {
+      "id": "p3-s2",
+      "startSec": 15.0,
+      "endSec": 23.5,
+      "type": "chat",
+      "label": "Instruksi Terakhir Nomor A",
+      "messages": [
+        {
+          "from": "nomor_a",
+          "text": "Di gelap dia tidak bisa meniru bayanganmu.",
+          "atSec": 15.8,
+          "typingSec": 0.6
+        },
+        {
+          "from": "nomor_a",
+          "text": "Sekarang! 3 detik menuju 22.00!",
+          "atSec": 19.6,
+          "typingSec": 0.9
+        }
+      ],
+      "typingGhosts": [],
+      "sfx": [
+        {
+          "file": "sfx/serial/notif.wav",
+          "atSec": 15.8,
+          "volume": 0.88,
+          "note": "Instruksi mematikan lampu"
+        },
+        {
+          "file": "sfx/serial/vibrate.wav",
+          "atSec": 19.55,
+          "volume": 0.9,
+          "note": "Getar mendesak 3 detik tersisa"
+        },
+        {
+          "file": "sfx/serial/notif.wav",
+          "atSec": 19.6,
+          "volume": 0.92,
+          "note": "Pesan terakhir sebelum 22.00"
+        },
+        {
+          "file": "sfx/serial/glitch.wav",
+          "atSec": 19.65,
+          "volume": 0.62,
+          "note": "Glitch sinyal lintas waktu mulai melemah"
+        }
+      ],
+      "effects": [
+        "glitch",
+        "shake"
+      ],
+      "roomState": "bed-lamp-on"
+    },
+    {
+      "id": "p3-s3",
+      "startSec": 23.5,
+      "endSec": 28.0,
+      "type": "countdown",
+      "label": "Hitung Mundur 22.00",
+      "messages": [],
+      "typingGhosts": [],
+      "countdown": {
+        "from": 3,
+        "startSec": 24.0,
+        "endSec": 27.6,
+        "label": "MENUJU 22.00"
+      },
+      "sfx": [
+        {
+          "file": "sfx/serial/tick.wav",
+          "atSec": 24.0,
+          "volume": 0.82,
+          "note": "Hitung mundur 3"
+        },
+        {
+          "file": "sfx/serial/breath.wav",
+          "atSec": 24.2,
+          "volume": 0.75,
+          "note": "Napas terburu-buru menuju saklar"
+        },
+        {
+          "file": "sfx/serial/tick.wav",
+          "atSec": 25.2,
+          "volume": 0.88,
+          "note": "Hitung mundur 2"
+        },
+        {
+          "file": "sfx/serial/tick.wav",
+          "atSec": 26.4,
+          "volume": 0.95,
+          "note": "Hitung mundur 1"
+        }
+      ],
+      "effects": [
+        "vignette_pulse"
+      ],
+      "roomState": "bed-lamp-on"
+    },
+    {
+      "id": "p3-s4",
+      "startSec": 28.0,
+      "endSec": 34.0,
+      "type": "blackout",
+      "label": "Blackout dan Jam Bergerak",
+      "clockSteps": [
+        {
+          "atSec": 28.0,
+          "clock": "21.59"
+        },
+        {
+          "atSec": 30.2,
+          "clock": "22.00"
+        },
+        {
+          "atSec": 32.2,
+          "clock": "22.01"
+        }
+      ],
+      "messages": [],
+      "typingGhosts": [],
+      "narration": {
+        "text": "Saklar kupencet tepat waktu. Jam akhirnya bergerak.",
+        "atSec": 30.3,
+        "endSec": 33.7,
+        "speakerLabel": "Rani"
+      },
+      "sfx": [
+        {
+          "file": "sfx/serial/lamp-off.wav",
+          "atSec": 28.0,
+          "volume": 0.96,
+          "note": "Saklar lampu dimatikan tepat di batas 22.00"
+        },
+        {
+          "file": "sfx/serial/glitch.wav",
+          "atSec": 29.0,
+          "volume": 0.85,
+          "note": "Ledakan glitch merah terakhir saat anomali memudar"
+        },
+        {
+          "file": "sfx/serial/tick.wav",
+          "atSec": 30.2,
+          "volume": 0.7,
+          "note": "Jam bergerak melewati 22.00"
+        }
+      ],
+      "effects": [
+        "blackout",
+        "glitch_red"
+      ],
+      "roomState": "bed-lamp-off"
+    },
+    {
+      "id": "p3-s5",
+      "startSec": 34.0,
+      "endSec": 45.5,
+      "type": "blackout",
+      "label": "Twist Folder Terkirim",
+      "clockOverride": "22.01",
+      "messages": [],
+      "typingGhosts": [],
+      "narration": {
+        "text": "Kamarku kembali kosong. Tapi di folder terkirim, HP-ku baru saja mengirim pesan ke pukul 21.47 kemarin.",
+        "atSec": 34.6,
+        "endSec": 42.2,
+        "speakerLabel": "Rani"
+      },
+      "sfx": [
+        {
+          "file": "sfx/serial/notif.wav",
+          "atSec": 34.3,
+          "volume": 0.62,
+          "note": "Konfirmasi pesan otomatis terkirim"
+        },
+        {
+          "file": "sfx/serial/breath.wav",
+          "atSec": 42.4,
+          "volume": 0.72,
+          "note": "Hening dingin saat pantulan layar berkedip terlambat"
+        },
+        {
+          "file": "sfx/serial/glitch.wav",
+          "atSec": 44.6,
+          "volume": 0.58,
+          "note": "Glitch halus penutup putaran waktu"
+        }
+      ],
+      "effects": [
+        "glitch_red"
+      ],
+      "roomState": "sent-folder-twist"
+    },
+    {
+      "id": "p3-s6",
+      "startSec": 45.5,
+      "endSec": 55.0,
+      "type": "endcard",
+      "label": "Finale dan Tamat",
+      "clockOverride": "22.01",
+      "messages": [],
+      "typingGhosts": [],
+      "sfx": [
+        {
+          "file": "sfx/serial/glitch.wav",
+          "atSec": 45.6,
+          "volume": 0.6,
+          "note": "Potongan hitam ke kalimat penutup finale"
+        }
+      ],
+      "effects": [
+        "glitch"
+      ],
+      "endcard": {
+        "questionText": "Kalau aku yang mengirim pesan itu, siapa yang tadi mengetuk pintu?",
+        "questionAtSec": 45.8,
+        "continuationLabel": "TAMAT (3/3)",
+        "nextPartTitle": "Notifikasi dari Nomor Sendiri",
+        "ctaAtSec": 49.8,
+        "mode": "finale"
+      },
+      "roomState": "none"
+    }
+  ]
+}

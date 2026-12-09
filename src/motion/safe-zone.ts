@@ -15,6 +15,37 @@ export const SAFE_ZONE = {
   height: 1200,
 } as const;
 
+// Two-band L-shaped model matching real TikTok/Reels/Shorts overlays:
+// upper half stays symmetric (56px edges), lower half reserves 180px for the right action rail.
+export const SAFE_BANDS = {
+  topUnsafeHeight: 220,
+  bottomUnsafeTop: 1440,
+  rightRailTop: 840,
+  rightRailWidth: 180,
+  upper: {
+    left: 56,
+    right: 1024,
+    top: 220,
+    bottom: 840,
+    width: 968,
+    height: 620,
+  },
+  lower: {
+    left: 56,
+    right: 900,
+    top: 840,
+    bottom: 1440,
+    width: 844,
+    height: 600,
+  },
+  trueCenter: {
+    left: 180,
+    right: 900,
+    width: 720,
+    centerX: 540,
+  },
+} as const;
+
 // 24px inner bleed guarantees camera scale (<=1.018) and pan (<=8px) never cross SAFE_ZONE.
 export const STAGE_INSET = 24;
 

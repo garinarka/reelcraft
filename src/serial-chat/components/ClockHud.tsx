@@ -18,9 +18,9 @@ export const ClockHud: React.FC<ClockHudProps> = ({
     <div
       style={{
         position: 'absolute',
-        left: SERIAL_SAFE_BOUNDS.left,
+        left: SERIAL_SAFE_BOUNDS.upperLeft,
         top: SERIAL_SAFE_BOUNDS.headerTop,
-        width: SERIAL_SAFE_BOUNDS.width,
+        width: SERIAL_SAFE_BOUNDS.upperWidth,
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
@@ -35,7 +35,7 @@ export const ClockHud: React.FC<ClockHudProps> = ({
           gap: 12,
           padding: '8px 16px',
           borderRadius: 10,
-          backgroundColor: 'rgba(11, 13, 18, 0.82)',
+          backgroundColor: 'rgba(11, 13, 18, 0.84)',
           border: `1px solid ${dangerPulse ? SERIAL_PALETTE.accentDanger : SERIAL_PALETTE.bubbleIncomingBorder}`,
         }}
       >
@@ -46,7 +46,7 @@ export const ClockHud: React.FC<ClockHudProps> = ({
             fontWeight: 700,
             fontVariantNumeric: 'tabular-nums',
             letterSpacing: '0.04em',
-            color: dangerPulse ? SERIAL_PALETTE.accentDanger : SERIAL_PALETTE.textPrimary,
+            color: dangerPulse ? SERIAL_PALETTE.accentDangerText : SERIAL_PALETTE.textPrimary,
           }}
         >
           {clock}
@@ -60,9 +60,10 @@ export const ClockHud: React.FC<ClockHudProps> = ({
           fontWeight: 600,
           fontVariantNumeric: 'tabular-nums',
           color: SERIAL_PALETTE.textMuted,
-          padding: '8px 14px',
+          padding: '8px 16px',
           borderRadius: 10,
-          backgroundColor: 'rgba(11, 13, 18, 0.72)',
+          backgroundColor: 'rgba(11, 13, 18, 0.78)',
+          border: `1px solid ${SERIAL_PALETTE.bubbleIncomingBorder}`,
         }}
       >
         PART {partNumber}/{totalParts}

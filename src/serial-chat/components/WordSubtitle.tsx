@@ -35,7 +35,7 @@ export const WordSubtitle: React.FC<WordSubtitleProps> = ({
     Math.floor((elapsed / totalSpokenFrames) * words.length),
   );
 
-  // Show crisp 5-word mobile chunks so subtitle never exceeds 2 lines inside Safe Zone.
+  // 5-word chunks stay strictly within 2 lines inside the 720px true-center safe band.
   const chunkSize = 5;
   const chunkIndex = Math.floor(activeWordIndex / chunkSize);
   const chunkStart = chunkIndex * chunkSize;
@@ -47,15 +47,15 @@ export const WordSubtitle: React.FC<WordSubtitleProps> = ({
   });
 
   const highlightColor =
-    variant === 'door' ? SERIAL_PALETTE.accentDanger : SERIAL_PALETTE.accentNomorA;
+    variant === 'door' ? SERIAL_PALETTE.accentDangerText : SERIAL_PALETTE.accentNomorA;
 
   return (
     <div
       style={{
         position: 'absolute',
-        left: SERIAL_SAFE_BOUNDS.left,
+        left: SERIAL_SAFE_BOUNDS.centerLeft,
         top: SERIAL_SAFE_BOUNDS.subtitleTop,
-        width: SERIAL_SAFE_BOUNDS.width,
+        width: SERIAL_SAFE_BOUNDS.centerWidth,
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
@@ -84,9 +84,9 @@ export const WordSubtitle: React.FC<WordSubtitleProps> = ({
       <div
         style={{
           backgroundColor: SERIAL_PALETTE.subtitleBackdrop,
-          border: `1px solid ${variant === 'door' ? 'rgba(255, 59, 78, 0.45)' : SERIAL_PALETTE.bubbleIncomingBorder}`,
+          border: `1px solid ${variant === 'door' ? 'rgba(255, 59, 78, 0.48)' : SERIAL_PALETTE.bubbleIncomingBorder}`,
           borderRadius: 16,
-          padding: '18px 26px',
+          padding: '18px 24px',
           maxWidth: '100%',
           textAlign: 'center',
           boxSizing: 'border-box',
@@ -99,7 +99,7 @@ export const WordSubtitle: React.FC<WordSubtitleProps> = ({
             justifyContent: 'center',
             gap: '8px 12px',
             fontFamily: SERIAL_FONTS.sans,
-            fontSize: 44,
+            fontSize: 42,
             fontWeight: 700,
             lineHeight: 1.24,
           }}

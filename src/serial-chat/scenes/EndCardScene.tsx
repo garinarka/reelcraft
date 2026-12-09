@@ -20,16 +20,16 @@ export const EndCardScene: React.FC<EndCardSceneProps> = ({ scene }) => {
   const questionStartFrame = Math.round(endcard.questionAtSec * fps);
   const ctaStartFrame = Math.round(endcard.ctaAtSec * fps);
 
-  // Beat 1 (45.0s..49.0s): Door voice behind closed kos door with eerie soundwave bars.
-  if (frame < questionStartFrame) {
+  // Optional dramatic pre-endcard beat (e.g., Part 1 muffled voice behind closed door).
+  if (frame < questionStartFrame && scene.doorVoice) {
     const waveBars = [0.35, 0.72, 0.5, 0.92, 0.64, 0.85, 0.42, 0.76, 0.48];
     return (
       <div
         style={{
           position: 'absolute',
-          left: SERIAL_SAFE_BOUNDS.left,
+          left: SERIAL_SAFE_BOUNDS.centerLeft,
           top: SERIAL_SAFE_BOUNDS.top,
-          width: SERIAL_SAFE_BOUNDS.width,
+          width: SERIAL_SAFE_BOUNDS.centerWidth,
           height: SERIAL_SAFE_BOUNDS.height - 220,
           display: 'flex',
           flexDirection: 'column',
@@ -38,7 +38,6 @@ export const EndCardScene: React.FC<EndCardSceneProps> = ({ scene }) => {
           gap: 36,
         }}
       >
-        {/* Minimalist closed door crack with faint hallway rim light */}
         <div
           style={{
             width: 240,
@@ -74,7 +73,6 @@ export const EndCardScene: React.FC<EndCardSceneProps> = ({ scene }) => {
           />
         </div>
 
-        {/* Acoustic door-voice equalizer driven deterministically by frame */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, height: 64 }}>
           {waveBars.map((weight, idx) => {
             const amp = Math.abs(Math.sin(frame * 0.24 + idx * 0.9)) * weight;
@@ -96,7 +94,11 @@ export const EndCardScene: React.FC<EndCardSceneProps> = ({ scene }) => {
     );
   }
 
-  // Beat 2 (49.0s..51.8s): Pitch black screen, crisp white cliffhanger question.
+  // Wait silently while RoomBackdrop handles any pre-endcard visual twist (e.g., Part 3 sent folder).
+  if (frame < questionStartFrame) {
+    return null;
+  }
+
   const qSpring = spring({
     frame: Math.max(0, frame - questionStartFrame),
     fps,
@@ -108,33 +110,37 @@ export const EndCardScene: React.FC<EndCardSceneProps> = ({ scene }) => {
     extrapolateRight: 'clamp',
   });
 
-  // Beat 3 (51.8s..55.0s): Voting CTA block appears cleanly beneath the question.
-  const showCta = currentSec >= endcard.ctaAtSec;
+  const showContinuation = currentSec >= endcard.ctaAtSec;
   const ctaSpring = spring({
     frame: Math.max(0, frame - ctaStartFrame),
     fps,
     config: { damping: 20, stiffness: 190, mass: 0.9 },
   });
-  const ctaY = interpolate(ctaSpring, [0, 1], [28, 0]);
-  const ctaOpacity = showCta
+  const ctaY = interpolate(ctaSpring, [0, 1], [24, 0]);
+  const ctaOpacity = showContinuation
     ? interpolate(frame, [ctaStartFrame, ctaStartFrame + 8], [0, 1], {
         extrapolateLeft: 'clamp',
         extrapolateRight: 'clamp',
       })
     : 0;
 
+  const isFinale = endcard.mode === 'finale';
+  const badgeBorder = isFinale ? SERIAL_PALETTE.accentDanger : SERIAL_PALETTE.accentNomorA;
+  const badgeColor = isFinale ? SERIAL_PALETTE.accentDangerText : SERIAL_PALETTE.accentNomorA;
+
   return (
     <div
       style={{
         position: 'absolute',
-        left: SERIAL_SAFE_BOUNDS.left,
+        left: SERIAL_SAFE_BOUNDS.centerLeft,
         top: SERIAL_SAFE_BOUNDS.top,
-        width: SERIAL_SAFE_BOUNDS.width,
+        width: SERIAL_SAFE_BOUNDS.centerWidth,
         height: SERIAL_SAFE_BOUNDS.height,
         display: 'flex',
         flexDirection: 'column',
+        alignItems: 'center',
         justifyContent: 'center',
-        gap: 54,
+        gap: 44,
         boxSizing: 'border-box',
       }}
     >
@@ -144,9 +150,9 @@ export const EndCardScene: React.FC<EndCardSceneProps> = ({ scene }) => {
           opacity: qOpacity,
           textAlign: 'center',
           fontFamily: SERIAL_FONTS.sans,
-          fontSize: 68,
+          fontSize: 64,
           fontWeight: 800,
-          lineHeight: 1.14,
+          lineHeight: 1.15,
           letterSpacing: '-0.02em',
           color: SERIAL_PALETTE.textPrimary,
         }}
@@ -154,74 +160,64 @@ export const EndCardScene: React.FC<EndCardSceneProps> = ({ scene }) => {
         {endcard.questionText}
       </div>
 
-      {showCta && (
+      {showContinuation && (
         <div
           style={{
             transform: `translateY(${ctaY}px)`,
             opacity: ctaOpacity,
-            backgroundColor: SERIAL_PALETTE.bubbleIncoming,
-            border: `1px solid ${SERIAL_PALETTE.bubbleIncomingBorder}`,
-            borderRadius: 18,
-            padding: '30px 32px',
             display: 'flex',
             flexDirection: 'column',
-            gap: 24,
-            boxSizing: 'border-box',
+            alignItems: 'center',
+            gap: 18,
           }}
         >
           <div
             style={{
-              display: 'flex',
-              justifyContent: 'center',
-              gap: 20,
-            }}
-          >
-            <div
-              style={{
-                flex: 1,
-                textAlign: 'center',
-                padding: '16px 12px',
-                borderRadius: 12,
-                backgroundColor: SERIAL_PALETTE.bg,
-                border: `2px solid ${SERIAL_PALETTE.accentDanger}`,
-                fontFamily: SERIAL_FONTS.mono,
-                fontSize: 32,
-                fontWeight: 700,
-                color: SERIAL_PALETTE.accentDanger,
-              }}
-            >
-              BUKA
-            </div>
-            <div
-              style={{
-                flex: 1,
-                textAlign: 'center',
-                padding: '16px 12px',
-                borderRadius: 12,
-                backgroundColor: SERIAL_PALETTE.bg,
-                border: `2px solid ${SERIAL_PALETTE.accentNomorA}`,
-                fontFamily: SERIAL_FONTS.mono,
-                fontSize: 32,
-                fontWeight: 700,
-                color: SERIAL_PALETTE.accentNomorA,
-              }}
-            >
-              JANGAN
-            </div>
-          </div>
-
-          <div
-            style={{
-              fontFamily: SERIAL_FONTS.sans,
-              fontSize: 30,
-              fontWeight: 600,
-              lineHeight: 1.38,
-              color: SERIAL_PALETTE.textPrimary,
+              padding: '14px 28px',
+              borderRadius: 12,
+              backgroundColor: SERIAL_PALETTE.surfaceChrome,
+              border: `1.5px solid ${badgeBorder}`,
+              fontFamily: SERIAL_FONTS.mono,
+              fontSize: 26,
+              fontWeight: 700,
+              letterSpacing: '0.08em',
+              color: badgeColor,
               textAlign: 'center',
             }}
           >
-            {endcard.ctaText}
+            {endcard.continuationLabel}
           </div>
+
+          {endcard.nextPartTitle && (
+            <div
+              style={{
+                fontFamily: SERIAL_FONTS.sans,
+                fontSize: 30,
+                fontWeight: 600,
+                color: SERIAL_PALETTE.textMuted,
+                textAlign: 'center',
+                letterSpacing: '0.01em',
+              }}
+            >
+              {endcard.nextPartTitle}
+            </div>
+          )}
+
+          {endcard.ctaText && (
+            <div
+              style={{
+                fontFamily: SERIAL_FONTS.sans,
+                fontSize: 26,
+                fontWeight: 500,
+                lineHeight: 1.38,
+                color: SERIAL_PALETTE.textMuted,
+                textAlign: 'center',
+                maxWidth: 640,
+              }}
+            >
+              {endcard.ctaText}
+            </div>
+          )}
         </div>
       )}
     </div>

@@ -11,7 +11,8 @@ This directory holds master bundle specifications (`BUNDLE-NNN.md`) governed by 
   - [BUNDLE-004.md](BUNDLE-004.md): `DONE` - Phase 3.5 Visual Engine Overhaul, Multi-Style Presets (`neo-window`, `clean-showcase`, `punchy-kinetic`), Zero-Overflow Containment & Interactive Creator Mode (`STYLE-001`..`STYLE-004`, `ADR-0007`).
   - [BUNDLE-005.md](BUNDLE-005.md): `DONE` - Phase 3.6 Production Readiness Polish (`v0.3.0`): Real Google Fonts (`@remotion/google-fonts@4.0.548`), Auto-Audio Duration & SRT/VTT Caption Sync (`captions:sync`, `edge-tts`), and Zod `4.6.7` Zero-Warning CLI (`POLISH-001`..`POLISH-003`).
   - [BUNDLE-006.md](BUNDLE-006.md): `DONE` - Phase 4.1 Serial Chat Thriller Engine & Part 1 ("Dua Aku") of *Notifikasi dari Nomor Sendiri* (`SERIAL-001`..`SERIAL-003`).
-- **Active `READY` Tasks:** None. Ready to produce Part 2..5 or daily Creator Mode (`/create-episode`) episodes.
+  - [BUNDLE-007.md](BUNDLE-007.md): `DONE` - Phase 4.2 Two-Band L-Shaped Safe Zone, Linear Evergreen EndCard, New Scene Renderers (`voicenote`, `operator_app`, `videocall`) & Complete 3-Part Arc (`SERIAL-004`..`SERIAL-006`).
+- **Active `READY` Tasks:** None. All 3 parts of *Notifikasi dari Nomor Sendiri* are rendered and verified; ready for Part 2/3 VO recording drop-in or new Creator Mode (`/create-episode`) episodes.
 - **Deferred V1 Workstreams (Evidence-Driven Post-MVP):** `V1-001` (Whisper forced alignment), `V1-002` (additional Brand Packs/archetypes), `V1-003` (batch render queue).
 
 Do not begin implementation until a task specification exists in this directory and has been explicitly approved by the human (`READY`).

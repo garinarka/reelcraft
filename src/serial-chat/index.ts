@@ -8,3 +8,6 @@ export * from './components/WordSubtitle.js';
 export * from './components/RoomBackdrop.js';
 export * from './components/PhoneShakeStage.js';
 export * from './components/SerialChatAudio.js';
+export * from './scenes/VoiceNoteScene.js';
+export * from './scenes/OperatorAppScene.js';
+export * from './scenes/VideoCallScene.js';

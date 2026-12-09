@@ -2,7 +2,7 @@
 
 **Document Type:** AI Session Recovery Guide
 **Authority:** Non-authoritative
-**Current Phase:** Phase 4.1 - Serial Chat Thriller Engine & Part 1 ("Dua Aku") (`BUNDLE-006` VERIFIED DONE)
+**Current Phase:** Phase 4.2 - Two-Band L-Shaped Safe Zone, Linear Serial EndCard & Complete 3-Part Arc (`BUNDLE-007` VERIFIED DONE)
 
 > This file exists so any new human or AI session can recover exact project state
 > from the repository instead of relying on chat history.
@@ -68,3 +68,7 @@ Do not reconstruct requirements from memory or chat transcripts when repository 
 ### Checkpoint 006 - BUNDLE-006 Serial Chat Thriller Engine & Part 1 ("Dua Aku") Verified Done (2026-12-07)
 - **Outcome:** Implemented vertical 9:16 serial chat-thriller module (`src/schema/serial-chat.schema.ts`, `src/serial-chat/**`, `SerialChatPart` in `src/Root.tsx`, `scripts/generate-serial-sfx.ts`, `scripts/tts-serial.ts`, `scripts/render-serial.ts`, `scripts/lib/render-profile.ts`) and executed Part 1 ("Dua Aku") of *Notifikasi dari Nomor Sendiri* (`content/serials/notifikasi-nomor-sendiri/part-1.json`, `part-1-audio-cues.md`, 8 procedural thriller WAV stems + 3 synced Indonesian ElevenLabs VO clips with behind-door acoustic filter). Verified 53/53 unit tests, 12/12 existing stills + 8/8 Part 1 stills visually inspected (including exact 12-frame `"22.00"` window reflection at frames `1230..1241`), fast RAM-safe MP4 render (`54.1s` draft / `88.4s` Full HD `4.79 MB`) + `publish-manifest.json`, and zero em dashes.
 - **Blocked / Waiting On:** Human SSH-signed local commit (and optional push) + go-ahead for Part 2 ("Yang di Lorong").
+
+### Checkpoint 007 - BUNDLE-007 Two-Band Safe Zone, Linear EndCard & Complete 3-Part Arc Verified Done (2026-12-09)
+- **Outcome:** Implemented Two-Band L-Shaped Safe Zone (`SAFE_BANDS`, `SafeZoneOverlay mode="l-shaped"`, `COMP-006` clarification), full-bleed mobile chat chrome, true-center overlays, evergreen linear `EndCardScene` (zero voting UI), 3 new thriller scene renderers (`VoiceNoteScene`, `OperatorAppScene`, `VideoCallScene`), dynamic `resolveSerialClock()`, 4 noir `RoomBackdrop` states, and 14 procedural thriller WAV stems. Revised Part 1 (`PART 1/3`) and delivered complete Part 2 ("Celah Pintu") and Part 3 ("Pukul 22.00" Finale) with audio cue sheets, visual PNG still QA across all 3 parts, Full HD MP4 renders (`4.76 MB`, `4.59 MB`, `6.46 MB`), and uninterrupted 6-stage `npm run verify` (54/54 tests).
+- **Blocked / Waiting On:** Optional human drop-in of ElevenLabs Web / human VO clips for Parts 2 & 3 (7 lines documented in `part-2-audio-cues.md` & `part-3-audio-cues.md`) and `git push` to `origin/main`.

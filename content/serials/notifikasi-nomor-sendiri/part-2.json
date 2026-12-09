@@ -1,0 +1,293 @@
+{
+  "seriesId": "notifikasi-nomor-sendiri",
+  "seriesTitle": "Notifikasi dari Nomor Sendiri",
+  "part": 2,
+  "totalParts": 3,
+  "partTitle": "Celah Pintu",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "clock": "21.47",
+  "contactNameA": "Rani (Aku)",
+  "vignetteLevel": 0.48,
+  "provenance": {
+    "voiceoverSource": "none",
+    "ttsProvider": null,
+    "visualSource": "code-motion",
+    "notes": "Audio Part 2 memakai SFX dan drone prosedural orisinal + subtitle kata-per-kata. Siap menerima VO ElevenLabs Web atau rekaman manusia sesuai part-2-audio-cues.md."
+  },
+  "music": {
+    "file": "sfx/serial/drone-p2.wav",
+    "startSec": 0.5,
+    "volume": 0.28,
+    "duckedVolume": 0.13,
+    "description": "Drone sub-bass tegang lebih rendah (52 Hz) untuk eskalasi Part 2."
+  },
+  "scenes": [
+    {
+      "id": "p2-s1",
+      "startSec": 0,
+      "endSec": 5.5,
+      "type": "blackout",
+      "label": "Hook - Celah Rantai Pintu",
+      "messages": [],
+      "typingGhosts": [],
+      "narration": {
+        "text": "Aku tidak percaya begitu saja. Kupasang rantai pintu, lalu kubuka celah sedikit.",
+        "atSec": 0.4,
+        "endSec": 5.1,
+        "speakerLabel": "Rani"
+      },
+      "sfx": [
+        {
+          "file": "sfx/serial/door-chain.wav",
+          "atSec": 0.2,
+          "volume": 0.92,
+          "note": "Rantai pengaman pintu kos dipasang lalu pintu dibuka sedikit"
+        },
+        {
+          "file": "sfx/serial/breath.wav",
+          "atSec": 2.4,
+          "volume": 0.65,
+          "note": "Napas tertahan saat celah lorong terbuka"
+        }
+      ],
+      "effects": [
+        "vignette_pulse"
+      ],
+      "roomState": "door-crack"
+    },
+    {
+      "id": "p2-s2",
+      "startSec": 5.5,
+      "endSec": 15.5,
+      "type": "blackout",
+      "label": "Lorong - Siluet Kaos Garis",
+      "messages": [],
+      "typingGhosts": [],
+      "narration": {
+        "text": "Lorong kos kosong. Kecuali satu orang di ujung sana. Kaos garis abu-abunya persis punyaku.",
+        "atSec": 6.0,
+        "endSec": 12.6,
+        "speakerLabel": "Rani"
+      },
+      "sfx": [
+        {
+          "file": "sfx/serial/glitch.wav",
+          "atSec": 9.8,
+          "volume": 0.52,
+          "note": "Desis singkat saat siluet di ujung lorong berbalik"
+        },
+        {
+          "file": "sfx/serial/door-slam.wav",
+          "atSec": 13.4,
+          "volume": 0.96,
+          "note": "Rani membanting dan mengunci pintu kos dengan panik"
+        },
+        {
+          "file": "sfx/serial/vibrate.wav",
+          "atSec": 14.3,
+          "volume": 0.85,
+          "note": "Getar HP menandakan pesan suara masuk"
+        },
+        {
+          "file": "sfx/serial/notif.wav",
+          "atSec": 14.4,
+          "volume": 0.88,
+          "note": "Notifikasi voice note dari nomor sendiri"
+        }
+      ],
+      "effects": [
+        "shake",
+        "glitch"
+      ],
+      "roomState": "hallway-silhouette"
+    },
+    {
+      "id": "p2-s3",
+      "startSec": 15.5,
+      "endSec": 28.5,
+      "type": "voicenote",
+      "label": "Voice Note Panik Nomor A",
+      "messages": [],
+      "typingGhosts": [],
+      "voicenote": {
+        "senderName": "Rani (Aku)",
+        "durationLabel": "0:06",
+        "playingAtSec": 17.0,
+        "endAtSec": 24.5,
+        "accent": "cyan",
+        "statusNote": "Pesan suara diputar dari nomor sendiri"
+      },
+      "narration": {
+        "text": "Kenapa kamu buka pintunya? Celah sekecil itu sudah cukup buat dia meniru sinyalmu!",
+        "atSec": 17.1,
+        "endSec": 24.2,
+        "speakerLabel": "Voice Note - Rani (Aku)"
+      },
+      "sfx": [
+        {
+          "file": "sfx/serial/tick.wav",
+          "atSec": 16.9,
+          "volume": 0.72,
+          "note": "Sentuhan tombol putar voice note"
+        },
+        {
+          "file": "sfx/serial/breath.wav",
+          "atSec": 25.0,
+          "volume": 0.72,
+          "note": "Napas gugup setelah rekaman selesai"
+        },
+        {
+          "file": "sfx/serial/glitch.wav",
+          "atSec": 27.9,
+          "volume": 0.6,
+          "note": "Transisi glitch ke halaman log operator"
+        }
+      ],
+      "effects": [
+        "glitch"
+      ],
+      "roomState": "bed-lamp-on"
+    },
+    {
+      "id": "p2-s4",
+      "startSec": 28.5,
+      "endSec": 40.5,
+      "type": "operator_app",
+      "label": "Log Jaringan Operator",
+      "messages": [],
+      "typingGhosts": [],
+      "operatorApp": {
+        "carrierName": "LOG JARINGAN SIM",
+        "frozenClock": "21.47",
+        "realClock": "21.58",
+        "activeSenderLabel": "Rani (Aku) - Sinyal Jauh",
+        "duplicateSenderLabel": "Rani (Aku) - Duplikat Aktif",
+        "distanceText": "0 meter. Di dalam kamar.",
+        "alertText": "Sinyal duplikat terdeteksi dari ruangan yang sama.",
+        "revealAtSec": 33.4
+      },
+      "narration": {
+        "text": "Kucek log operator. Jam jaringannya sudah 21.58, dan ada sinyal duplikat di dalam kamarku.",
+        "atSec": 29.0,
+        "endSec": 36.2,
+        "speakerLabel": "Rani"
+      },
+      "sfx": [
+        {
+          "file": "sfx/serial/tick.wav",
+          "atSec": 28.8,
+          "volume": 0.65,
+          "note": "Membuka log jaringan SIM"
+        },
+        {
+          "file": "sfx/serial/glitch.wav",
+          "atSec": 33.4,
+          "volume": 0.8,
+          "note": "Node duplikat merah terdeteksi"
+        },
+        {
+          "file": "sfx/serial/vibrate.wav",
+          "atSec": 34.3,
+          "volume": 0.85,
+          "note": "Peringatan lokasi 0 meter muncul"
+        }
+      ],
+      "effects": [
+        "glitch_red",
+        "shake"
+      ],
+      "roomState": "none"
+    },
+    {
+      "id": "p2-s5",
+      "startSec": 40.5,
+      "endSec": 47.5,
+      "type": "chat",
+      "label": "Pesan Merah Nomor B",
+      "messages": [
+        {
+          "from": "nomor_b",
+          "text": "Pintumu tadi tidak tertutup rapat.",
+          "atSec": 41.3,
+          "typingSec": 0.7
+        },
+        {
+          "from": "nomor_b",
+          "text": "Tinggal dua menit menuju 22.00.",
+          "atSec": 44.6,
+          "typingSec": 1.0
+        }
+      ],
+      "typingGhosts": [],
+      "sfx": [
+        {
+          "file": "sfx/serial/vibrate.wav",
+          "atSec": 41.25,
+          "volume": 0.85,
+          "note": "Getar pesan merah pertama"
+        },
+        {
+          "file": "sfx/serial/notif.wav",
+          "atSec": 41.3,
+          "volume": 0.92,
+          "note": "Notifikasi Nomor B duplikat"
+        },
+        {
+          "file": "sfx/serial/glitch.wav",
+          "atSec": 41.35,
+          "volume": 0.65,
+          "note": "Glitch merah saat sinyal dibajak"
+        },
+        {
+          "file": "sfx/serial/vibrate.wav",
+          "atSec": 44.55,
+          "volume": 0.88,
+          "note": "Getar peringatan 22.00"
+        },
+        {
+          "file": "sfx/serial/notif.wav",
+          "atSec": 44.6,
+          "volume": 0.92,
+          "note": "Pesan hitung mundur 2 menit menuju 22.00"
+        }
+      ],
+      "effects": [
+        "glitch_red",
+        "shake"
+      ],
+      "roomState": "bed-lamp-on",
+      "reactionNote": "Layar tetap di 21.47, tapi napas terasa di tengkuk."
+    },
+    {
+      "id": "p2-s6",
+      "startSec": 47.5,
+      "endSec": 53.0,
+      "type": "endcard",
+      "label": "Cliffhanger Part 2",
+      "messages": [],
+      "typingGhosts": [],
+      "sfx": [
+        {
+          "file": "sfx/serial/glitch.wav",
+          "atSec": 47.55,
+          "volume": 0.65,
+          "note": "Potongan hitam ke cliffhanger Part 2"
+        }
+      ],
+      "effects": [
+        "glitch_red"
+      ],
+      "endcard": {
+        "questionText": "Sinyalnya di dalam kamar. Tapi kamarku kosong.",
+        "questionAtSec": 47.6,
+        "continuationLabel": "BERSAMBUNG KE PART 3/3",
+        "nextPartTitle": "Part 3: Pukul 22.00 (Final)",
+        "ctaAtSec": 50.0,
+        "mode": "linear"
+      },
+      "roomState": "none"
+    }
+  ]
+}

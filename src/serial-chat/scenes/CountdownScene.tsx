@@ -83,22 +83,39 @@ export const CountdownScene: React.FC<CountdownSceneProps> = ({
         />
       </div>
 
+      {/* Centered strictly on x = 540 (True Center) so countdown never drifts left. */}
       <div
         style={{
           position: 'absolute',
-          left: SERIAL_SAFE_BOUNDS.left,
+          left: SERIAL_SAFE_BOUNDS.centerLeft,
           top: SERIAL_SAFE_BOUNDS.top,
-          width: SERIAL_SAFE_BOUNDS.width,
+          width: SERIAL_SAFE_BOUNDS.centerWidth,
           height: SERIAL_SAFE_BOUNDS.height,
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
           background:
-            'radial-gradient(circle at 50% 50%, rgba(11, 13, 18, 0.78) 0%, rgba(11, 13, 18, 0) 62%)',
+            'radial-gradient(circle at 50% 50%, rgba(11, 13, 18, 0.82) 0%, rgba(11, 13, 18, 0) 68%)',
           pointerEvents: 'none',
         }}
       >
+        {countdown.label && (
+          <div
+            style={{
+              fontFamily: SERIAL_FONTS.mono,
+              fontSize: 26,
+              fontWeight: 700,
+              letterSpacing: '0.12em',
+              color: isFinalSecond ? SERIAL_PALETTE.accentDangerText : SERIAL_PALETTE.textMuted,
+              marginBottom: 18,
+              textTransform: 'uppercase',
+            }}
+          >
+            {countdown.label}
+          </div>
+        )}
+
         <div
           style={{
             fontFamily: SERIAL_FONTS.mono,

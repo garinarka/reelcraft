@@ -8,7 +8,10 @@ import type {
   SerialScene,
   SerialTypingGhost,
 } from '../schema/serial-chat.schema.js';
-import { getSerialDurationInFrames } from '../schema/serial-chat.schema.js';
+import {
+  getSerialDurationInFrames,
+  resolveSerialClock,
+} from '../schema/serial-chat.schema.js';
 import { ClockHud } from './components/ClockHud.js';
 import { GlitchOverlay } from './components/GlitchOverlay.js';
 import { PhoneShakeStage } from './components/PhoneShakeStage.js';
@@ -24,6 +27,9 @@ import { ChatScene } from './scenes/ChatScene.js';
 import { CountdownScene } from './scenes/CountdownScene.js';
 import { EndCardScene } from './scenes/EndCardScene.js';
 import { NotificationScene } from './scenes/NotificationScene.js';
+import { OperatorAppScene } from './scenes/OperatorAppScene.js';
+import { VideoCallScene } from './scenes/VideoCallScene.js';
+import { VoiceNoteScene } from './scenes/VoiceNoteScene.js';
 import { SERIAL_PALETTE } from './theme.js';
 
 export type SerialChatCompositionProps = {
@@ -51,7 +57,13 @@ export function computeSerialGlitchState(
   let redDominant = false;
 
   for (const scene of part.scenes) {
-    if (scene.id === 'p1-s3b' && currentSec >= scene.startSec + 1.0 && currentSec < scene.endSec) {
+    if (
+      scene.type === 'blackout' &&
+      scene.roomState === 'bed-lamp-off' &&
+      scene.effects.includes('glitch_red') &&
+      currentSec >= scene.startSec + 1.0 &&
+      currentSec < scene.endSec
+    ) {
       intensity = Math.max(intensity, 0.88);
       redDominant = true;
     }
@@ -93,6 +105,7 @@ export const SerialChatComposition: React.FC<SerialChatCompositionProps> = ({
   const currentSec = frame / fps;
 
   const activeScene = findActiveScene(part.scenes, currentSec);
+  const activeClock = resolveSerialClock(part, activeScene, currentSec);
 
   const allMessages: SerialMessage[] = [];
   const allTypingGhosts: SerialTypingGhost[] = [];
@@ -100,11 +113,14 @@ export const SerialChatComposition: React.FC<SerialChatCompositionProps> = ({
   const knockFrames: number[] = [];
 
   for (const scene of part.scenes) {
-    allMessages.push(...scene.messages);
+    // VideoCall rescue banners stay scoped to their call scene rather than polluting prior chat feeds.
+    if (scene.type !== 'videocall') {
+      allMessages.push(...scene.messages);
+    }
     allTypingGhosts.push(...scene.typingGhosts);
     for (const cue of scene.sfx) {
       const f = Math.round(cue.atSec * fps);
-      if (cue.file.includes('vibrate')) {
+      if (cue.file.includes('vibrate') || cue.file.includes('door-slam')) {
         shakeFrames.push(f);
       }
       if (cue.file.includes('knock')) {
@@ -125,6 +141,20 @@ export const SerialChatComposition: React.FC<SerialChatCompositionProps> = ({
     currentSec - activeScene.startSec >= 1.0
   ) {
     roomState = 'lamp-flicker';
+  }
+  if (
+    activeScene.type === 'videocall' &&
+    activeScene.videoCall &&
+    currentSec < activeScene.videoCall.autoAnswerAtSec
+  ) {
+    roomState = 'none';
+  }
+  if (
+    activeScene.type === 'endcard' &&
+    activeScene.endcard &&
+    currentSec >= activeScene.endcard.questionAtSec
+  ) {
+    roomState = 'none';
   }
 
   const glitch = computeSerialGlitchState(part, frame, fps);
@@ -152,13 +182,15 @@ export const SerialChatComposition: React.FC<SerialChatCompositionProps> = ({
       >
         <RoomBackdrop
           roomState={roomState}
+          sceneStartSec={activeScene.startSec}
+          sceneEndSec={activeScene.endSec}
           windowClue={activeScene.windowClue}
           backgroundMedia={activeScene.backgroundMedia}
           knockFrames={knockFrames}
         />
 
         {activeScene.type === 'notification' && (
-          <NotificationScene scene={activeScene} clock={part.clock} />
+          <NotificationScene scene={activeScene} clock={activeClock} />
         )}
 
         {activeScene.type === 'chat' && (
@@ -167,9 +199,19 @@ export const SerialChatComposition: React.FC<SerialChatCompositionProps> = ({
             allMessages={allMessages}
             allTypingGhosts={allTypingGhosts}
             contactNameA={part.contactNameA}
-            clock={part.clock}
+            clock={activeClock}
             knockFrames={knockFrames}
           />
+        )}
+
+        {activeScene.type === 'voicenote' && (
+          <VoiceNoteScene scene={activeScene} clock={activeClock} />
+        )}
+
+        {activeScene.type === 'operator_app' && <OperatorAppScene scene={activeScene} />}
+
+        {activeScene.type === 'videocall' && (
+          <VideoCallScene scene={activeScene} clock={activeClock} />
         )}
 
         {activeScene.type === 'countdown' && (
@@ -178,7 +220,7 @@ export const SerialChatComposition: React.FC<SerialChatCompositionProps> = ({
             allMessages={allMessages}
             allTypingGhosts={allTypingGhosts}
             contactNameA={part.contactNameA}
-            clock={part.clock}
+            clock={activeClock}
           />
         )}
 
@@ -191,10 +233,14 @@ export const SerialChatComposition: React.FC<SerialChatCompositionProps> = ({
 
       {showClock && (
         <ClockHud
-          clock={part.clock}
+          clock={activeClock}
           partNumber={part.part}
           totalParts={part.totalParts}
-          dangerPulse={glitch.redDominant && glitch.intensity > 0.25}
+          dangerPulse={
+            (glitch.redDominant && glitch.intensity > 0.25) ||
+            activeScene.type === 'operator_app' ||
+            activeScene.type === 'videocall'
+          }
         />
       )}
 
@@ -210,7 +256,7 @@ export const SerialChatComposition: React.FC<SerialChatCompositionProps> = ({
 
       {includeAudio && <SerialChatAudio part={part} />}
 
-      <SafeZoneOverlay visible={showSafeZone} />
+      <SafeZoneOverlay visible={showSafeZone} mode="l-shaped" />
     </AbsoluteFill>
   );
 };

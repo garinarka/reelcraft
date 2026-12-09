@@ -110,16 +110,37 @@ async function main(): Promise<void> {
   if (includeStills) {
     const stillsDir = path.join(outDir, 'stills');
     fs.mkdirSync(stillsDir, { recursive: true });
-    const checkpoints = [
-      { name: '01-hook', frame: 45 },
-      { name: '02-setup-chat', frame: 305 },
-      { name: '03-countdown', frame: 468 },
-      { name: '04-blackout-glitch', frame: 528 },
-      { name: '05-escalation-typing', frame: 775 },
-      { name: '06-window-clue-2200', frame: 1235 },
-      { name: '07-door-voice', frame: 1385 },
-      { name: '08-cliffhanger-cta', frame: 1590 },
-    ].filter((cp) => cp.frame < composition.durationInFrames);
+
+    // Derive representative frames per scene automatically so Parts 1..N all capture key moments.
+    const checkpoints: Array<{ name: string; frame: number }> = [];
+    for (let idx = 0; idx < part.scenes.length; idx += 1) {
+      const scene = part.scenes[idx]!;
+      const num = String(idx + 1).padStart(2, '0');
+      let targetSec = scene.startSec + (scene.endSec - scene.startSec) * 0.55;
+
+      if (scene.windowClue) {
+        targetSec = scene.windowClue.atSec + 5 / part.fps;
+      } else if (scene.countdown) {
+        targetSec = scene.countdown.startSec + (scene.countdown.endSec - scene.countdown.startSec) * 0.72;
+      } else if (scene.operatorApp) {
+        targetSec = Math.min(scene.endSec - 0.5, scene.operatorApp.revealAtSec + 1.4);
+      } else if (scene.videoCall) {
+        targetSec = Math.min(scene.endSec - 0.8, scene.videoCall.autoAnswerAtSec + 2.5);
+      } else if (scene.voicenote) {
+        targetSec = scene.voicenote.playingAtSec + 1.2;
+      } else if (scene.endcard) {
+        targetSec = Math.min(scene.endSec - 0.35, scene.endcard.ctaAtSec + 1.0);
+      } else if (scene.type === 'chat' && scene.messages.length > 0) {
+        const lastMsg = scene.messages[scene.messages.length - 1]!;
+        targetSec = Math.min(scene.endSec - 0.25, lastMsg.atSec + 0.8);
+      }
+
+      const targetFrame = Math.max(
+        0,
+        Math.min(composition.durationInFrames - 1, Math.round(targetSec * part.fps)),
+      );
+      checkpoints.push({ name: `${num}-${scene.id}`, frame: targetFrame });
+    }
 
     for (const cp of checkpoints) {
       const output = path.join(stillsDir, `${cp.name}.png`);

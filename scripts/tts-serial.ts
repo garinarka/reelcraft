@@ -8,7 +8,9 @@ import {
   type SerialScene,
   type SerialSpokenLine,
 } from '../src/schema/serial-chat.schema.js';
+import { EdgeTtsAdapter } from './tts/edge-tts.adapter.js';
 import { ElevenLabsTtsAdapter } from './tts/elevenlabs.adapter.js';
+import type { TtsAdapter } from './tts/types.js';
 
 function loadLocalEnvIfPresent(repoRoot: string): void {
   const envPath = path.join(repoRoot, '.env');
@@ -121,7 +123,14 @@ function parseFlag(args: string[], prefix: string): string | undefined {
   return found ? found.slice(prefix.length) : undefined;
 }
 
-function pickVoiceId(line: SerialSpokenLine, voiceOverride?: string): string | undefined {
+function pickVoiceId(
+  provider: string,
+  line: SerialSpokenLine,
+  voiceOverride?: string,
+): string | undefined {
+  if (provider === 'edge-tts') {
+    return voiceOverride ?? 'id-ID-GadisNeural';
+  }
   const speaker = line.speakerLabel?.toLowerCase() ?? '';
   if (speaker.includes('dimas') && process.env.ELEVENLABS_VOICE_DIMAS?.trim()) {
     return process.env.ELEVENLABS_VOICE_DIMAS.trim();
@@ -136,12 +145,16 @@ async function main(): Promise<void> {
   const args = process.argv.slice(2);
   const targetArg = args.find((arg) => !arg.startsWith('--')) ?? 'part-1';
   const voiceOverride = parseFlag(args, '--voice=');
+  const providerArg = parseFlag(args, '--provider=');
+  const provider =
+    providerArg ?? (process.env.ELEVENLABS_API_KEY?.trim() ? 'elevenlabs' : 'edge-tts');
   const jsonPath = resolveSerialJsonPath(repoRoot, targetArg);
 
   const raw = JSON.parse(fs.readFileSync(jsonPath, 'utf8')) as unknown;
   const part: SerialPart = SerialPartSchema.parse(raw);
 
-  const adapter = new ElevenLabsTtsAdapter();
+  const adapter: TtsAdapter =
+    provider === 'edge-tts' ? new EdgeTtsAdapter() : new ElevenLabsTtsAdapter();
   let synthesizedCount = 0;
 
   for (const scene of part.scenes) {
@@ -161,12 +174,12 @@ async function main(): Promise<void> {
       fs.mkdirSync(path.dirname(outPath), { recursive: true });
 
       console.log(
-        `[ElevenLabs] Synthesizing ${scene.id} (${kind}) -> public/${line.audioFile}...`,
+        `[${provider}] Synthesizing ${scene.id} (${kind}) -> public/${line.audioFile}...`,
       );
       await adapter.synthesize({
         text: line.text,
         outputAudioPath: outPath,
-        voice: pickVoiceId(line, voiceOverride),
+        voice: pickVoiceId(provider, line, voiceOverride),
       });
 
       const maxWindowSec = computeMaxWindowSec(scene, line, kind);
@@ -181,16 +194,15 @@ async function main(): Promise<void> {
   }
 
   part.provenance.voiceoverSource = 'tts';
-  part.provenance.ttsProvider = 'elevenlabs';
-  part.provenance.notes =
-    'VO Part 1 memakai ElevenLabs (eleven_multilingual_v2) + SFX dan drone prosedural orisinal.';
+  part.provenance.ttsProvider = provider;
+  part.provenance.notes = `VO Part ${part.part} memakai preview TTS (${provider}) + SFX dan drone prosedural orisinal.`;
 
   const validated = SerialPartSchema.parse(part);
   fs.writeFileSync(jsonPath, `${JSON.stringify(validated, null, 2)}\n`, 'utf8');
 
   console.log('');
   console.log(
-    `ElevenLabs serial TTS complete (${synthesizedCount} clip(s) synthesized and synced to ${path.relative(repoRoot, jsonPath)}).`,
+    `Serial TTS (${provider}) complete (${synthesizedCount} clip(s) synthesized and synced to ${path.relative(repoRoot, jsonPath)}).`,
   );
 }
 
